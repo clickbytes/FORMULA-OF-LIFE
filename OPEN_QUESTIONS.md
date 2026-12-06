@@ -16,20 +16,21 @@ Generated from the question records in `questions/`: where the thinking forks, w
 
 **What would close it.** A graded series searched with one detector, the appearance rate of new units plotted against biological density with closure and fresh supply subtracted: a rate that rises from zero where p0 is zero favours the additive term.
 
-## Q-0005 · What is the observable counterpart of the fidelity q in systems that inherit composition rather than sequence?
-
-**Status:** open · **Needs:** data · [record](questions/Q-0005.md)
-
-**What would close it.** A definition of q from repeated readings of the same unit and its descendants, tested on the Project LIFE FR2 data, with the passive carry-over null.
-
 ## Q-0007 · Which added observable separates R just below one from just above it: more readings per window, lower noise, the age distribution of the stock, or replicate settings?
 
 **Status:** open · **Needs:** data · [record](questions/Q-0007.md)
 
 **What would close it.** For each candidate, the compiled fit study with that observable added and a prediction fixed first; the first that reaches 80 percent at both values with a cost that a real measurement could meet closes it for, and none doing so closes it against.
 
+## Q-0008 · Do the Project LIFE vesicle data show the copy-number signature of compositional fidelity?
+
+**Status:** open · **Needs:** data · [record](questions/Q-0008.md)
+
+**What would close it.** Fit the FR2 descendant readings with the copy-number model against the passive carry-over null of that project, with a prediction fixed first; a better fit of the copy-number model at stated noise closes it for, no difference closes it against.
+
 ## Settled
 
 - [Q-0001](questions/Q-0001.md) · What is the hypothesis, stated so that an observation could refute it? · answered by D-0002
 - [Q-0002](questions/Q-0002.md) · Does the falsifier survive realistic noise, a saturating stock and unknown pool parameters, tested by fitting simulated data? · answered by D-0003
+- [Q-0005](questions/Q-0005.md) · What is the observable counterpart of the fidelity q in systems that inherit composition rather than sequence? · answered by D-0005
 - [Q-0006](questions/Q-0006.md) · Does a longer window after the drive cut, or another observable, separate R just below one from just above it? · answered by D-0004
