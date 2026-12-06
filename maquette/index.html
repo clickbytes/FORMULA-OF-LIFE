@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>FORMULA-OF-LIFE · maquette</title>
+  <meta name="description" content="An interactive maquette of the balance equation of FORMULA-OF-LIFE: when does organised matter keep itself?">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <p class="kicker">FORMULA-OF-LIFE · maquette of version 0.1</p>
+    <h1>When does organised matter keep itself?</h1>
+    <p class="lede">One balance for every kind of organised material: what is present is what was supplied, what arrived already old, and what existing material made, less what was lost. A pattern that cannot make more of itself lasts only while it is supplied. One that can, keeps itself once <b>R = r · q · τ</b> exceeds one.</p>
+    <p class="warn">A maquette of a research hypothesis, unpublished and not peer reviewed. The simulator uses synthetic values; nothing on this page is an observation of nature, and nothing here is a detection of life or of its origin.</p>
+  </header>
+
+  <nav class="tabs" role="tablist" aria-label="Views">
+    <button role="tab" id="tab-sim" aria-controls="view-sim" aria-selected="true">Simulator</button>
+    <button role="tab" id="tab-ident" aria-controls="view-ident" aria-selected="false" tabindex="-1">What can be measured</button>
+    <button role="tab" id="tab-params" aria-controls="view-params" aria-selected="false" tabindex="-1">How many parameters</button>
+    <button role="tab" id="tab-eq" aria-controls="view-eq" aria-selected="false" tabindex="-1">The equation</button>
+  </nav>
+
+  <main>
+    <section id="view-sim" role="tabpanel" aria-labelledby="tab-sim">
+      <div class="sim">
+        <form id="controls" class="controls" aria-label="Parameters of the test model"></form>
+        <div class="plotbox">
+          <div id="verdict" class="verdict" aria-live="polite"></div>
+          <svg id="plot" role="img" aria-label="Pool, heritable units and error copies over time"></svg>
+          <p class="note">The drive runs from the start and is cut at the dashed line. Lines: pool P below the self-producing rung, heritable units N, material copied with errors W. The model is the one fixed in iteration I-0001 and has no saturation, so above R = 1 the heritable stock grows without bound.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="view-ident" role="tabpanel" aria-labelledby="tab-ident" hidden>
+      <h2>Which measurements fix the decisive parameters</h2>
+      <p class="lede">Five measurements were designed in iteration I-0001: D1 the stock, D2 a lifetime clock, D3 a series after the drive is cut, D4 repeated readings of one unit's descendants, D5 closure (influx set to zero). The table gives the relative standard error of r, q and τ, and of log R. An empty cell means the quantity is not identifiable from that design.</p>
+      <div class="chips" id="rchips" role="group" aria-label="True value of R"></div>
+      <h3>Supply and influx known (the best case the iteration fixed in advance)</h3>
+      <div class="table-wrap"><table id="best"></table></div>
+      <h3>Supply and influx unknown (a check added after the first result)</h3>
+      <div class="table-wrap"><table id="free"></table></div>
+      <p class="note" id="identnote"></p>
+    </section>
+
+    <section id="view-params" role="tabpanel" aria-labelledby="tab-params" hidden>
+      <h2>How many parameters the balance has, and how many are measured</h2>
+      <div id="levels" class="levels"></div>
+      <h3>The inventory of six lab projects, by term and by provenance</h3>
+      <div class="table-wrap"><table id="inv"></table></div>
+      <h3>The measured parameters of production by existing material</h3>
+      <ul id="betalist" class="list"></ul>
+      <h3>Organisation rungs</h3>
+      <ol id="rungs" class="rungs"></ol>
+    </section>
+
+    <section id="view-eq" role="tabpanel" aria-labelledby="tab-eq" hidden>
+      <h2>The equation</h2>
+      <pre class="eq">∂n/∂t + ∂n/∂a = −λ(x, a, E)·n + I(x, a, E)
+n(x, 0, t)    = J(x, E) + ∬ β(x | x′, a′, E)·n(x′, a′, t) dx′ da′
+
+β(x | x′, a′, E) = r(x′, E)·s(a′)·[ q·δ(x − x′) + (1 − q)·m(x) ]</pre>
+      <dl class="terms">
+        <dt>n(x, a, t)</dt><dd>organised material in organisation state x and age a</dd>
+        <dt>λ</dt><dd>loss: decay, washout, dilution, consumption, escape</dd>
+        <dt>J</dt><dd>fresh supply, entering at age zero</dd>
+        <dt>I</dt><dd>influx of material that arrives already organised and old; closure sets it to zero</dd>
+        <dt>β</dt><dd>new material made by existing material: rate r, survival s, fidelity q, and a non-inherited part m shaped like fresh supply</dd>
+        <dt>R = r·q·τ</dt><dd>the threshold: below one a pattern lasts only while supplied, above one it keeps itself</dd>
+      </dl>
+      <p class="note">The full statement, its assumptions and its falsifier are in <a href="../HYPOTHESIS.md">HYPOTHESIS.md</a> and decision <a href="../decisions/D-0002.md">D-0002</a>; the test of refutability in iteration <a href="../iterations/I-0001.md">I-0001</a>.</p>
+    </section>
+  </main>
+
+  <footer>
+    <p>Repository: <a href="https://github.com/clickbytes/FORMULA-OF-LIFE">clickbytes/FORMULA-OF-LIFE</a>. Every number on this page comes from <code>maquette/data.js</code>, generated by <code>analysis/maquette_data.py</code>. Texts CC-BY-4.0, code MIT.</p>
+  </footer>
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
