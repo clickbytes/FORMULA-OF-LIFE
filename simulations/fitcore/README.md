@@ -12,17 +12,16 @@ simulations/fitcore/build/fitcore --reps 100 --sat 1 --window 30 --out results.j
 simulations/fitcore/build/fitcore_cuda --reps 10000 --sat 1 --window 120 --out results.json # GPU, if built
 ```
 
-The CUDA target is built only when CMake finds a CUDA compiler. The default architecture is 86 (RTX 30xx, such as the author's 3070 Ti). Override it with `-DCMAKE_CUDA_ARCHITECTURES=...`. The CUDA backend has been **compiled but never run**. The machine this was written on has only Intel graphics.
+The CUDA target is built only when CMake finds a CUDA compiler. The default architecture is 86 (RTX 30xx, such as the author's 3070 Ti). Override it with `-DCMAKE_CUDA_ARCHITECTURES=...`. The CUDA backend was **first run on 2026-12-07** on the author's RTX 3070 Ti, for the window of 12 lifetimes of I-0003 (`--reps 1000 --sat 1 --window 120 --seed 3000`, file `tests/cuda_120.json`). Every figure equals the CPU run with the same arguments (`analysis/q0006/window_120.json`) to six significant digits, and every share on the correct side of one is identical. `tests/test_fitcore_cuda.py` holds the comparison. The GPU and CPU use the same counter-based random numbers and the same code.
 
-`tools/check_cuda_compile.sh` builds it for sm_86 without nvcc and without a GPU. It uses clang's CUDA front end plus the headers, ptxas and libdevice from PyPI wheels. On 2026-12-07 the kernel `fol::k_replicates` compiled to PTX and sm_86 machine code with these figures:
+The GPU was slower than the CPU: 53 to 55 seconds per condition on the 3070 Ti, against 9 seconds on 16 CPU threads. Two reasons, recalled rather than measured here:
 
-- 162 registers;
-- a 2,896-byte stack frame;
-- no spills.
+- consumer Ampere cards run double precision at 1/64 of their single-precision rate;
+- 1,000 threads of 162 registers each do not fill the card.
 
-The host side compiled as well. With 162 registers at most about 400 threads stay resident per multiprocessor, so the GPU pays off at thousands of replicates, not hundreds. The large stack comes from the per-thread Nelder–Mead simplex and the observation buffers.
+The GPU would pay off only with single precision or with far more replicates.
 
-Before the GPU results are used, its first run on a CUDA machine must reproduce the CPU results within sampling error.
+`tools/check_cuda_compile.sh` builds the backend for sm_86 without nvcc or a GPU, using clang's CUDA front end and the headers, ptxas and libdevice from PyPI wheels. It reported 162 registers, a 2,896-byte stack and no spills.
 
 ## What is checked
 
