@@ -6,6 +6,8 @@ Version numbers: `0.Y.Z`, where `Y` is the iteration and `Z` an erratum to it. W
 
 ## Unreleased
 
+## 0.5.0 (2026-12-07)
+
 - [neutral] First test on measured data (Project LIFE FR2 vesicle wells). A discrete 27 to 37 percent of transfers carry no donor dependence, and a two-component mixture fits better than a heavy-tailed regression by the margin fixed in advance (C-0018). Those readings do not fall to the background of fresh wells (C-0019): they lose the donor's signal, not the state. That is not the all-or-none loss copy-number fidelity predicts for few copies, and many-vesicle wells were not expected to show it (D-0006). The criterion's weakness, a lost level not tied to background, was found after the result and is recorded.
 - [neutral] The CUDA backend of `simulations/fitcore`, run on an RTX 3070 Ti, reproduces the CPU results of I-0003 at 12 lifetimes to six significant digits; it is slower than 16 CPU threads for this double-precision workload.
 ## 0.4.0 (2026-12-07)
