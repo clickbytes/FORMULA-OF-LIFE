@@ -1,0 +1,36 @@
+cmake_minimum_required(VERSION 3.20)
+project(fitcore LANGUAGES CXX)
+set(CMAKE_CXX_STANDARD 20)
+set(CMAKE_CXX_STANDARD_REQUIRED ON)
+if(NOT CMAKE_BUILD_TYPE)
+  set(CMAKE_BUILD_TYPE Release)
+endif()
+
+option(FOL_CUDA "Build the CUDA backend (needs nvcc)" AUTO)
+include(CheckLanguage)
+check_language(CUDA)
+find_package(Threads REQUIRED)
+
+add_library(fol_model INTERFACE)
+target_include_directories(fol_model INTERFACE include)
+
+add_executable(fitcore src/main.cpp src/backend_cpu.cpp)
+target_link_libraries(fitcore PRIVATE fol_model Threads::Threads)
+
+if(CMAKE_CUDA_COMPILER AND NOT FOL_CUDA STREQUAL "OFF")
+  enable_language(CUDA)
+  if(NOT DEFINED CMAKE_CUDA_ARCHITECTURES)
+    set(CMAKE_CUDA_ARCHITECTURES 86)   # RTX 30xx (Ampere); override with -DCMAKE_CUDA_ARCHITECTURES=...
+  endif()
+  add_executable(fitcore_cuda src/main.cpp src/backend_cuda.cu)
+  set_source_files_properties(src/main.cpp PROPERTIES LANGUAGE CXX)
+  target_link_libraries(fitcore_cuda PRIVATE fol_model)
+  message(STATUS "fitcore: CUDA backend enabled")
+else()
+  message(STATUS "fitcore: no CUDA compiler, CPU backend only")
+endif()
+
+enable_testing()
+add_executable(test_model tests/test_model.cpp)
+target_link_libraries(test_model PRIVATE fol_model)
+add_test(NAME model COMMAND test_model ${CMAKE_CURRENT_SOURCE_DIR}/tests/reference.json)

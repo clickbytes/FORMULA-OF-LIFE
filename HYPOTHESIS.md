@@ -1,6 +1,6 @@
 # FORMULA-OF-LIFE: the hypothesis
 
-**Version:** 0.2.0
+**Version:** 0.3.0
 
 **Status:** a research programme, not a confirmed theory. Unpublished and not peer reviewed.
 
@@ -33,7 +33,7 @@ Written on 2026-12-06, before any measurement of a natural setting (D-0002):
 
 ## What remains
 
-1. Q-0006: can a longer window or another observable separate R just below one from just above it? It decides whether the threshold itself can be tested.
-2. Q-0003: which natural setting can carry the five measurements on one unit.
+1. Q-0007: which added observable separates R just below one from just above it; a longer window does not (C-0013). It decides whether the threshold itself can be tested.
+2. Q-0003: which natural setting can carry the measurements on one unit.
 3. Q-0004: additive or multiplicative production, on a graded series.
 4. Q-0005: the counterpart of fidelity for compositional inheritance.

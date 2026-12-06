@@ -22,13 +22,14 @@ Generated from the question records in `questions/`: where the thinking forks, w
 
 **What would close it.** A definition of q from repeated readings of the same unit and its descendants, tested on the Project LIFE FR2 data, with the passive carry-over null.
 
-## Q-0006 · Does a longer window after the drive cut, or another observable, separate R just below one from just above it?
+## Q-0007 · Which added observable separates R just below one from just above it: more readings per window, lower noise, the age distribution of the stock, or replicate settings?
 
-**Status:** open · **Needs:** data · [record](questions/Q-0006.md)
+**Status:** open · **Needs:** data · [record](questions/Q-0007.md)
 
-**What would close it.** Rerun the saturating fit study with windows of 6 and 12 lifetimes and with an added age-distribution observable, and report the share of replicates on the correct side of one. At least 80 percent at R = 0.9 and 1.1 closes it for that design; below that for every design tried closes it the other way. The Python study takes about 20 minutes per condition set, so a compiled version (C++ with threads) is the first step.
+**What would close it.** For each candidate, the compiled fit study with that observable added and a prediction fixed first; the first that reaches 80 percent at both values with a cost that a real measurement could meet closes it for, and none doing so closes it against.
 
 ## Settled
 
 - [Q-0001](questions/Q-0001.md) · What is the hypothesis, stated so that an observation could refute it? · answered by D-0002
 - [Q-0002](questions/Q-0002.md) · Does the falsifier survive realistic noise, a saturating stock and unknown pool parameters, tested by fitting simulated data? · answered by D-0003
+- [Q-0006](questions/Q-0006.md) · Does a longer window after the drive cut, or another observable, separate R just below one from just above it? · answered by D-0004

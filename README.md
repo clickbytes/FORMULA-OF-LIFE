@@ -11,17 +11,17 @@ The full formulation, with what is assumed and what would refute it, is in [`HYP
 
 ## State
 
-**Version 0.2.0**, released 2026-12-07.
+**Version 0.3.0**, released 2026-12-07.
 
 ## What is happening now
 
-- Last closed iteration: [I-0002](iterations/I-0002.md) Does the falsifier of D-0002 survive fitting simulated noisy data with saturation and all parameters free?
-  - Question: [Q-0002](questions/Q-0002.md) Does the falsifier survive realistic noise, a saturating stock and unknown pool parameters, tested by fitting simulated data?
-  - Decision: C-0011 and C-0012 recorded as computed.
+- Last closed iteration: [I-0003](iterations/I-0003.md) Does a longer window after the drive cut separate R just below one from just above it?
+  - Question: [Q-0006](questions/Q-0006.md) Does a longer window after the drive cut, or another observable, separate R just below one from just above it?
+  - Decision: C-0013 recorded as computed.
   - Direction of its changes: against
-- Recommended next: [Q-0006](questions/Q-0006.md) Does a longer window after the drive cut, or another observable, separate R just below one from just above it?
+- Recommended next: [Q-0007](questions/Q-0007.md) Which added observable separates R just below one from just above it: more readings per window, lower noise, the age distribution of the stock, or replicate settings?
   - Needs: data
-  - To be worked on the branch `version/0.3`
+  - To be worked on the branch `version/0.4`
 
 ## What has been overturned
 
@@ -29,7 +29,7 @@ Nothing has been refuted yet.
 
 ## What stands
 
-12 claims stand: 3 assumed, 1 reported, 8 computed.
+13 claims stand: 3 assumed, 1 reported, 9 computed.
 
 No claim is derived yet.
 
@@ -45,18 +45,20 @@ No claim is derived yet.
 - [C-0010](claims/C-0010.md) · computation, computed · In the test model of I-0001, a stock that counts the material copied with errors (D1) together with the clock and the drive-cut series separates r from q without repeated readings; without the stock (D2 + D3 only) r and q stay confounded a…
 - [C-0011](claims/C-0011.md) · computation, computed · When the true system saturates (production multiplied by 1 − (N + W)/K, K = 40) and the fitted model does not, the fitted R is biased downward: at a true R of 1.1 it falls below one in 99 of 100 replicates with all five designs of I-0001 (…
 - [C-0012](claims/C-0012.md) · computation, computed · With saturation in the fitted model and the capacity K free, the medians of the fitted R are within 3 percent of the truth at R = 0.9 and 1.1, but each replicate lands on the correct side of one in only 68 percent (R = 0.9) and 71 percent…
+- [C-0013](claims/C-0013.md) · computation, computed · With the saturating fitted model, all parameters free, ten readings after the drive cut and 1,000 replicates per condition, the share of replicates on the correct side of one with all five designs rises from 0.658 (R = 0.9) and 0.669 (R =…
 
 ## What is open, and who has to move it
 
 | Needs | Open |
 | --- | --- |
-| data (the project can do these unaided) | Q-0003 Which natural setting can carry the five measurements on one and the same unit?<br>Q-0004 In a graded series from sterile brine to biofilm, does an additive production term or the multiplicative rate model of recurrent-abiogenesis fit better?<br>Q-0005 What is the observable counterpart of the fidelity q in systems that inherit composition rather than sequence?<br>Q-0006 Does a longer window after the drive cut, or another observable, separate R just below one from just above it? |
+| data (the project can do these unaided) | Q-0003 Which natural setting can carry the five measurements on one and the same unit?<br>Q-0004 In a graded series from sterile brine to biofilm, does an additive production term or the multiplicative rate model of recurrent-abiogenesis fit better?<br>Q-0005 What is the observable counterpart of the fidelity q in systems that inherit composition rather than sequence?<br>Q-0007 Which added observable separates R just below one from just above it: more readings per window, lower noise, the age distribution of the stock, or replicate settings? |
 | field | Q-0003 Which natural setting can carry the five measurements on one and the same unit? |
 
 ## Recent versions
 
 | Version | Released | Iteration | Question | Decision | Formulation changed | Cut | Tag | Release |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| 0.3.0 | 2026-12-07 | [I-0003](iterations/I-0003.md) | Q-0006 Does a longer window after the drive cut, or another observable, separate R just below one from just above it? | C-0013 recorded as computed. | no | against | [v0.3.0](https://github.com/clickbytes/FORMULA-OF-LIFE/tree/v0.3.0) | [notes](https://github.com/clickbytes/FORMULA-OF-LIFE/releases/tag/v0.3.0) |
 | 0.2.0 | 2026-12-07 | [I-0002](iterations/I-0002.md) | Q-0002 Does the falsifier survive realistic noise, a saturating stock and unknown pool parameters, tested by fitting simulated data? | C-0011 and C-0012 recorded as computed. | yes | against | [v0.2.0](https://github.com/clickbytes/FORMULA-OF-LIFE/tree/v0.2.0) | [notes](https://github.com/clickbytes/FORMULA-OF-LIFE/releases/tag/v0.2.0) |
 | 0.1.0 | 2026-12-06 | [I-0001](iterations/I-0001.md) | Q-0001 What is the hypothesis, stated so that an observation could refute it? | C-0008, C-0009 and C-0010 are recorded as computed, C-0004 to C-0007 from the inventory, C-0001 to C-0003 as assumptions. | yes | against | [v0.1.0](https://github.com/clickbytes/FORMULA-OF-LIFE/tree/v0.1.0) | [notes](https://github.com/clickbytes/FORMULA-OF-LIFE/releases/tag/v0.1.0) |
 

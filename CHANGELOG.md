@@ -6,6 +6,9 @@ Version numbers: `0.Y.Z`, where `Y` is the iteration and `Z` an erratum to it. W
 
 ## Unreleased
 
+## 0.3.0 (2026-12-07)
+
+- [against] A longer window after the drive cut does not test the threshold: the share of replicates on the correct side of one rises to 79 and 74 percent at 12 lifetimes and stays there at 24 (C-0013). The falsifier stays as narrowed (D-0004); the next route is another observable (Q-0007). The fit study is now compiled (`simulations/fitcore`, CPU threads and CUDA), about 650 times faster than the Python reference.
 ## 0.2.0 (2026-12-07)
 
 - [against] A fit that leaves out saturation puts a system above threshold below it in 99 of 100 replicates (C-0011); with saturation the bias goes, but R = 0.9 and 1.1 are told apart in only 68 to 71 percent of replicates (C-0012). The falsifier of D-0002 is narrowed to settings whose measured R excludes one (D-0003); whether the threshold itself can be tested is Q-0006.
