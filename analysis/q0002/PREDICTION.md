@@ -18,3 +18,26 @@ Predictions:
 
 Decision rule: D-0002's falsifier survives if prediction 1 holds. If the rate with all five designs is below 80 percent
 it fails and the formulation needs a longer window or a different observable.
+
+## Result (100 replicates per condition, run 2026-12-06, seeds 0..99)
+
+Results in `results.json`. Medians of the fitted R, and the share of replicates on the correct side of R = 1:
+
+| True R | Designs | Median R_hat | 16th to 84th percentile | Correct side |
+| --- | --- | --- | --- | --- |
+| 0.9 | all five | 0.723 | 0.591 to 0.806 | 0.92 |
+| 0.9 | D2+D3+D4 | 0.655 | 0.414 to 0.786 | 0.92 |
+| 1.1 | all five | 0.830 | 0.748 to 0.872 | 0.01 |
+| 1.1 | D2+D3+D4 | 0.798 | 0.666 to 0.864 | 0.01 |
+
+Against the predictions:
+1. **Failed.** At R = 1.1 the fitted R is on the correct side in 1% of replicates, not at least 90%. The rule that the falsifier survives if prediction 1 holds is therefore not met.
+2. Not evaluated as stated: D2+D3+D4 alone gives the same side-of-one rate as all five designs, so the stock does not rescue the test here.
+3. **Held.** Saturation biases R downward: the median is below the true value in every condition, and the shortfall at R = 1.1 is about 0.27.
+4. Not reported in this table; the spreads of J, u and τP are in `results.json`, and all three are wide (relative spread above 0.5 in every condition), as predicted.
+
+## What it means for D-0002
+
+The falsifier of D-0002 depends on fitting the unsaturated model to data that come from a saturating system. Under that misspecification it cannot tell R = 0.9 from R = 1.1, and it would call a system above threshold subcritical. The decisive quantity is therefore not identifiable by a fit that ignores saturation. Either the fitted model must include saturation, which is what the truth has, or the claim C-0008 holds only for the linear model it was computed in.
+
+This is a result against the formulation as recorded, and it has to be recorded as one: a decision that changes the falsifier, not an edit of the prediction.
