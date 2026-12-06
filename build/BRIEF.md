@@ -2,7 +2,7 @@
 
 # Brief
 
-**Version 0.4.0** · a research programme, not peer reviewed
+**Version 0.5.0** · a research programme, not peer reviewed
 
 The state of the project in computed numbers, for a reviewer or an agent that starts cold. Nothing here is typed by hand.
 
@@ -11,7 +11,7 @@ The state of the project in computed numbers, for a reviewer or an agent that st
 | Claims | 17: 3 assumed, 1 reported, 13 computed |
 | Questions | 4 open or proposed, of 8 |
 | Decisions | 5 in force, 0 superseded |
-| Iterations | 4: 4 closed |
+| Iterations | 5: 1 running, 4 closed |
 | Sources | 7: 7 extract |
 | Open tasks | 0, of which 0 wait for a decision or for someone outside |
 | Changes, by the way each cut | 4 against, 2 for, 2 neutral |
@@ -51,7 +51,7 @@ Nothing yet.
 
 ## Iterations under way
 
-None.
+- [I-0005](../iterations/I-0005.md) · running · Do the Project LIFE vesicle wells show the all-or-none loss that copy-number fidelity predicts? · on Q-0008
 
 ## What waits for a decision or for someone outside
 

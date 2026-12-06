@@ -11,7 +11,7 @@ The full formulation, with what is assumed and what would refute it, is in [`HYP
 
 ## State
 
-**Version 0.4.0**, released 2026-12-07.
+**Version 0.5.0**, in progress, draft: this is not a release. The last released version is 0.4.0, on 2026-12-07.
 
 ## What is happening now
 
@@ -19,9 +19,10 @@ The full formulation, with what is assumed and what would refute it, is in [`HYP
   - Question: [Q-0005](questions/Q-0005.md) What is the observable counterpart of the fidelity q in systems that inherit composition rather than sequence?
   - Decision: C-0014 and C-0015 recorded as computed, C-0016 and C-0017 as exploratory computations.
   - Direction of its changes: for
-- Recommended next: [Q-0008](questions/Q-0008.md) Do the Project LIFE vesicle data show the copy-number signature of compositional fidelity?
+- Under way: [I-0005](iterations/I-0005.md) Do the Project LIFE vesicle wells show the all-or-none loss that copy-number fidelity predicts? · running · on the branch `version/0.5`
+- Recommended next: [Q-0007](questions/Q-0007.md) Which added observable separates R just below one from just above it: more readings per window, lower noise, the age distribution of the stock, or replicate settings?
   - Needs: data
-  - To be worked on the branch `version/0.5`
+  - To be worked on the branch `version/0.6`
 
 ## What has been overturned
 
