@@ -1,0 +1,124 @@
+{
+ "budget_self_copying_ribozyme": {
+  "environment_penalty_dex_if_rate_first_order_in_nucleotides": [
+   3.3,
+   3.9
+  ],
+  "from_fidelity_at_most_dex": 1.1884669457734403,
+  "gap_to_threshold_dex": 5.693732361797462,
+  "left_for_rate_and_lifetime_dex": 4.505265416024022,
+  "log10_R": -5.693732361797462,
+  "rate_gain_of_cross_catalytic_pair_dex": 5.777339203524032,
+  "sensitivities": {
+   "d_log10R_per_decade_of_concentration_per_reaction_order": 1.0,
+   "d_log10R_per_decade_of_lifetime": 1.0,
+   "d_log10R_per_nucleotide_of_length": -0.026410376572743116
+  }
+ },
+ "compartment_fidelity_q": {
+  "rows_essential_types_k_cols_copies_m": {
+   "10": {
+    "1": 0.0009765625,
+    "10": 0.9902771787762996,
+    "2": 0.056313514709472656,
+    "20": 0.9999904632977631,
+    "5": 0.7279761566721286
+   },
+   "2": {
+    "1": 0.25,
+    "10": 0.9980478286743164,
+    "2": 0.5625,
+    "20": 0.9999980926522767,
+    "5": 0.9384765625
+   },
+   "20": {
+    "1": 9.5367431640625e-07,
+    "10": 0.9806488908051472,
+    "2": 0.0031712119389339932,
+    "20": 0.9999809266864749,
+    "5": 0.5299492846831235
+   },
+   "5": {
+    "1": 0.03125,
+    "10": 0.9951267149344849,
+    "2": 0.2373046875,
+    "20": 0.9999952316375129,
+    "5": 0.8532151877880096
+   }
+  }
+ },
+ "cooperation": {
+  "cycle_of_4_with_one_weak_link": 0.9457416090031758,
+  "cycle_rule": "for a cycle of n types with no self-copying, rho = (k1 * k2 * ... * kn) ** (1/n)",
+  "self_copiers_alone": {
+   "K": [
+    [
+     0.3,
+     0
+    ],
+    [
+     0,
+     0.3
+    ]
+   ],
+   "rho": 0.3
+  },
+  "two_that_make_each_other": {
+   "K": [
+    [
+     0,
+     2.0
+    ],
+    [
+     0.8,
+     0
+    ]
+   ],
+   "rho": 1.2649110640673518
+  },
+  "weak_self_plus_weak_cross": {
+   "K": [
+    [
+     0.5,
+     0.6
+    ],
+    [
+     0.6,
+     0.5
+    ]
+   ],
+   "rho": 1.1
+  }
+ },
+ "cooperative_nucleation": {
+  "chance_pool_exceeds_Nc": {
+   "mean 2, N_c 10": 4.6498075017109564e-05,
+   "mean 2, N_c 5": 0.052653017343711084,
+   "mean 5, N_c 10": 0.03182805730620475,
+   "mean 5, N_c 20": 3.452135820536384e-07
+  },
+  "rule": "production a*N^2, loss N/tau: below N_c = 1/(a*tau) the stock decays, above it grows"
+ },
+ "establishment_probability": {
+  "by_R": {
+   "0.9": 0.0,
+   "1.0": 0.0,
+   "1.1": 0.09090909090909094,
+   "1.5": 0.33333333333333337,
+   "10": 0.9,
+   "2": 0.5
+  },
+  "rule": "one founder in a linear birth-death process with R > 1 establishes with probability 1 - 1/R (recalled result)"
+ },
+ "share_of_sites_above_threshold": {
+  "by_spread_dex": {
+   "0.5": 2.4141719719195377e-30,
+   "1": 6.214593314746745e-09,
+   "2": 0.0022075958960560715,
+   "3": 0.028853917552662676,
+   "4": 0.07730532280376308
+  },
+  "mean_log10_R": -5.693732361797462,
+  "rule": "if log10 R varies across microsites as a normal law with mean m and spread s, the share above threshold is Phi(m/s)"
+ }
+}
