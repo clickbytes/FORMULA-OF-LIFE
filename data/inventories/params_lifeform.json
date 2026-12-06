@@ -1,7 +1,7 @@
 {
   "repo": {
     "name": "lifeform-wannabies (Project LIFE)",
-    "path": "/home/ppotepa/git/lab/projects/life/lifeform-wannabies",
+    "path": "lifeform-wannabies:",
     "inventory_date": "2026-12-06",
     "scope": "All 13 directories under simulations/ (plus the Go gel-network model that lives inside simulations/microgel-chamber/native/network), the simulation register simulations/questions.json, STATUS.md, RESULTS.md, SIBLING-MODELS.md, the three overlooked-observation cards, decision D-0003, RESEARCH_PROGRAM.md and the heredity-related sections of life.md.",
     "conventions": {
