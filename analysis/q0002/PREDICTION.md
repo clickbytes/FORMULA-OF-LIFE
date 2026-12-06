@@ -41,3 +41,15 @@ Against the predictions:
 The falsifier of D-0002 depends on fitting the unsaturated model to data that come from a saturating system. Under that misspecification it cannot tell R = 0.9 from R = 1.1, and it would call a system above threshold subcritical. The decisive quantity is therefore not identifiable by a fit that ignores saturation. Either the fitted model must include saturation, which is what the truth has, or the claim C-0008 holds only for the linear model it was computed in.
 
 This is a result against the formulation as recorded, and it has to be recorded as one: a decision that changes the falsifier, not an edit of the prediction.
+
+## Second run: the fitted model has saturation too. Prediction written before the run (2026-12-06)
+
+The first run answered what happens under misspecification. It did not answer whether the threshold is identifiable when the fitted model has the right form. Same truth, data, seeds, noise and optimiser; the fitted model now carries the saturation factor with the capacity K as an eighth free parameter (`python analysis/q0002/fit_study.py 100 sat`, results in `results_sat.json`).
+
+Predictions:
+5. With all five designs, the fitted R is on the correct side of one in at least 80 percent of replicates at both true values.
+6. The median fitted R is within 10 percent of the truth at both true values (the downward bias of the first run goes away).
+7. The capacity K is recovered poorly at R = 0.9, where the stock never comes near it (relative spread above 0.5), and better at R = 1.1.
+8. Without the stock and closure (D2+D3+D4) the correct-side rate at R = 1.1 is lower than with all five.
+
+Decision rule: if 5 holds, the falsifier of D-0002 can be kept with the fitted model changed to the saturating form; if it fails, the threshold near one is not identifiable from these five measurements in this window even with the right model, and the falsifier needs another observable.
