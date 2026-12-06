@@ -64,5 +64,5 @@ gap = {k: [round(__import__("math").log10(c * 1e-3 / v), 1) for c in copy_mM] fo
 out = {"axes": {"rungs": RUNGS, "grades": GRADE, "age_bins": AGE_BINS, "drives": DRIVES, "lenses": LENSES},
        "K": K, "A": A, "M": M, "level1": level1, "level2": level2, "level3": level3,
        "identifiable_per_rung": identifiable_per_rung, "copy_gap_orders": gap}
-json.dump(out, open(pathlib.Path(__file__).resolve().parent / "results" / "balance_model.json", "w"), indent=1, sort_keys=True)
+json.dump(out, open(pathlib.Path(__file__).resolve().parent / "results" / "balance_model.json", "w", encoding="utf-8"), indent=1, sort_keys=True)
 print(json.dumps({k: out[k] for k in ("K", "A", "M", "level1", "level2", "level3", "copy_gap_orders")}, indent=1))

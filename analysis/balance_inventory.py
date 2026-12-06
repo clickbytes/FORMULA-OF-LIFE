@@ -67,7 +67,7 @@ def measured_of(doc):
 def main():
     rows, meas, ident = [], [], []
     for f in sorted(SRC.glob("params_*.json")):
-        doc = json.load(open(f))
+        doc = json.load(open(f, encoding="utf-8"))
         rows += [dict(zip(("repo", "name", "term", "provenance", "value", "model"), r)) for r in params_of(doc)]
         meas += [dict(zip(("repo", "quantity", "term"), m)) for m in measured_of(doc)]
         ident += [dict(i, file=f.name) for i in doc.get("identifiability_statements", []) or []]
@@ -90,7 +90,7 @@ def main():
         "beta_measured_numbers": [m for m in meas if m["term"] == "beta"],
         "identifiability": ident,
     }
-    json.dump(out, open(OUT, "w"), indent=1, default=str, sort_keys=True)
+    json.dump(out, open(OUT, "w", encoding="utf-8"), indent=1, default=str, sort_keys=True)
     print(json.dumps({k: out[k] for k in ("parameters_total", "by_term", "measured_numbers_total",
                                           "measured_by_term", "identifiability_statements")}, indent=1))
 

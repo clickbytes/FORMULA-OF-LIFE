@@ -12,7 +12,7 @@ import identifiability as M  # noqa: E402
 
 
 def rows(name):
-    with open(RES / name) as fh:
+    with open(RES / name, encoding="utf-8") as fh:
         return list(csv.DictReader(fh))
 
 
@@ -23,9 +23,9 @@ def pick(table, R, design):
 class Identifiability(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
-        cls.saved = {f: (RES / f).read_text() for f in ("identifiability.csv", "identifiability_null.csv")}
+        cls.saved = {f: (RES / f).read_text(encoding="utf-8") for f in ("identifiability.csv", "identifiability_null.csv")}
         subprocess.run([sys.executable, "-I", str(ROOT / "analysis" / "identifiability.py")], check=True, capture_output=True)
-        cls.regenerated = {f: (RES / f).read_text() for f in cls.saved}
+        cls.regenerated = {f: (RES / f).read_text(encoding="utf-8") for f in cls.saved}
         cls.best = rows("identifiability.csv")
         cls.free = rows("identifiability_null.csv")
 
@@ -70,11 +70,18 @@ class Identifiability(unittest.TestCase):
             self.assertLess(2 * float(pick(self.free, R, "all five")["free_JI_se_log_R"]), delta)
 
     def test_pool_parameters_stay_confounded(self):
+        """With all five designs the unidentifiable part lies in the pool parameters J, u, tauP only."""
         for R in M.R_VALUES:
-            nulls = pick(self.free, R, "all five")["null_directions"]
-            self.assertTrue(nulls)
-            for token in nulls.replace("|", " ").split():
-                self.assertTrue(any(token.endswith("*" + n) for n in ("J", "u", "tauP", "I")), token)
+            row = pick(self.free, R, "all five")
+            self.assertGreaterEqual(int(row["null_dimension"]), 1)
+            names = [item.split()[0] for item in row["null_loadings"].split(", ")]
+            self.assertTrue(set(names) <= {"J", "u", "tauP"}, names)
+
+    def test_without_stock_the_unidentifiable_part_includes_r_and_q(self):
+        for R in M.R_VALUES:
+            names = [item.split()[0] for item in pick(self.free, R, "D2+D3")["null_loadings"].split(", ")]
+            self.assertIn("r", names)
+            self.assertIn("q", names)
 
     def test_no_influx_no_self_production_gives_stock_equal_flux_times_lifetime(self):
         """Without beta and influx, the heritable stock at long times is the inflow times the lifetime."""

@@ -152,13 +152,13 @@ def analyse(R):
 
 
 def fmt(x):
-    return "" if x is None else ("%.6g" % x if isinstance(x, float) else str(x))
+    return "" if x is None else ("%.4g" % x if isinstance(x, float) else str(x))
 
 
 def main():
     rows = [r for R in R_VALUES for r in analyse(R)]
     OUT.parent.mkdir(parents=True, exist_ok=True)
-    with open(OUT, "w", newline="") as fh:
+    with open(OUT, "w", newline="", encoding="utf-8") as fh:
         w = csv.DictWriter(fh, fieldnames=list(rows[0]))
         w.writeheader()
         for r in rows:
@@ -203,12 +203,11 @@ def null_and_full(R):
                         f[i][j] += col[i] * col[j] / s2
         lam, v = jacobi_eig(f)
         top = max(lam) if max(lam) > 0 else 1.0
-        nulls = []
-        for k, l in enumerate(lam):
-            if l <= 1e-9 * top:
-                col = [v[i][k] for i in range(n)]
-                big = sorted(((abs(c), nm, c) for c, nm in zip(col, NAMES) if abs(c) > 0.05), reverse=True)
-                nulls.append(" ".join("%+.2f*%s" % (c, nm) for _, nm, c in big))
+        # the unidentifiable subspace, described without choosing a basis: the diagonal of the projector onto
+        # it says how much of each parameter lies in it (1 = entirely unidentifiable, 0 = not involved)
+        null_cols = [[v[i][k] for i in range(n)] for k, l in enumerate(lam) if l <= 1e-9 * top]
+        load = [sum(c[i] ** 2 for c in null_cols) for i in range(n)]
+        nulls = ["%s %.1f" % (nm, x) for nm, x in zip(NAMES, load) if x > 0.05]
         # nuisance J and I left free; u and tauP fixed, since the null directions above lie in J, u, tauP only
         free = ["J", "I"] + DECISIVE
         idx = [NAMES.index(x) for x in free]
@@ -225,7 +224,7 @@ def null_and_full(R):
             ks = [free.index(nm) for nm in DECISIVE]
             var = sum(inv[a][b] for a in ks for b in ks)
             se_logR = math.sqrt(var) if var > 0 else None
-        out.append({"R": R, "design": label, "null_directions": " | ".join(nulls),
+        out.append({"R": R, "design": label, "null_dimension": len(null_cols), "null_loadings": ", ".join(nulls),
                     "free_JI_se_r": full["r"], "free_JI_se_q": full["q"], "free_JI_se_tau": full["tau"],
                     "free_JI_se_log_R": se_logR})
     return out
@@ -252,7 +251,7 @@ def invert(m):
 
 def main_null():
     rows = [r for R in R_VALUES for r in null_and_full(R)]
-    with open(NULL_OUT, "w", newline="") as fh:
+    with open(NULL_OUT, "w", newline="", encoding="utf-8") as fh:
         w = csv.DictWriter(fh, fieldnames=list(rows[0]))
         w.writeheader()
         for r in rows:
@@ -260,7 +259,7 @@ def main_null():
     print(NULL_OUT)
     for r in rows:
         print("R=%-4s %-13s J,I free: r %-9s q %-9s tau %-9s logR %-9s | null: %s" % (r["R"], r["design"], fmt(r["free_JI_se_r"]),
-              fmt(r["free_JI_se_q"]), fmt(r["free_JI_se_tau"]), fmt(r["free_JI_se_log_R"]), r["null_directions"][:70]))
+              fmt(r["free_JI_se_q"]), fmt(r["free_JI_se_tau"]), fmt(r["free_JI_se_log_R"]), r["null_loadings"]))
 
 
 if __name__ == "__main__":

@@ -16,10 +16,10 @@ def run(script):
 class Inventory(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
-        saved = {f: (RES / f).read_text() for f in ("balance_params.json", "balance_model.json")}
+        saved = {f: (RES / f).read_text(encoding="utf-8") for f in ("balance_params.json", "balance_model.json")}
         run("balance_inventory.py")
         run("balance_model.py")
-        cls.regenerated = {f: (RES / f).read_text() for f in saved}
+        cls.regenerated = {f: (RES / f).read_text(encoding="utf-8") for f in saved}
         cls.saved = saved
         cls.p = json.loads(cls.regenerated["balance_params.json"])
         cls.m = json.loads(cls.regenerated["balance_model.json"])
@@ -40,7 +40,7 @@ class Inventory(unittest.TestCase):
         self.assertEqual(p["by_repo_term"]["reasoning-trail"]["beta"], 0)
 
     def test_no_measured_beta_of_prelife_material_in_nature(self):
-        items = json.loads((ROOT / "data" / "beta_classification.json").read_text())["items"]
+        items = json.loads((ROOT / "data" / "beta_classification.json").read_text(encoding="utf-8"))["items"]
         self.assertEqual(len(items), self.p["by_term_provenance"]["beta"]["measured"])
         natural = [i for i in items if "lab" not in i["where"] and "lineage" not in i["where"]]
         self.assertEqual(natural, [])

@@ -22,36 +22,36 @@ window.FOL = {
   {
    "R": 0.5,
    "design": "D1+D2+D3",
-   "logR": 0.103164,
-   "q": 0.247987,
-   "r": 0.308083,
+   "logR": 0.1032,
+   "q": 0.248,
+   "r": 0.3081,
    "rank": 5,
    "tau": 0.1
   },
   {
    "R": 0.5,
    "design": "D1+D2+D3+D4",
-   "logR": 0.102764,
-   "q": 0.0330362,
-   "r": 0.203464,
+   "logR": 0.1028,
+   "q": 0.03304,
+   "r": 0.2035,
    "rank": 5,
-   "tau": 0.0998567
+   "tau": 0.09986
   },
   {
    "R": 0.5,
    "design": "all five",
-   "logR": 0.102395,
-   "q": 0.0327615,
-   "r": 0.202659,
+   "logR": 0.1024,
+   "q": 0.03276,
+   "r": 0.2027,
    "rank": 6,
-   "tau": 0.0997249
+   "tau": 0.09972
   },
   {
    "R": 0.5,
    "design": "D2+D3+D4",
-   "logR": 0.103164,
-   "q": 0.0333333,
-   "r": 0.204338,
+   "logR": 0.1032,
+   "q": 0.03333,
+   "r": 0.2043,
    "rank": 5,
    "tau": 0.1
   },
@@ -67,7 +67,7 @@ window.FOL = {
   {
    "R": 0.5,
    "design": "D2+D3",
-   "logR": 0.103164,
+   "logR": 0.1032,
    "q": null,
    "r": null,
    "rank": 4,
@@ -76,11 +76,11 @@ window.FOL = {
   {
    "R": 0.5,
    "design": "D2+D3+D4+D5",
-   "logR": 0.102764,
-   "q": 0.033037,
-   "r": 0.203466,
+   "logR": 0.1028,
+   "q": 0.03304,
+   "r": 0.2035,
    "rank": 5,
-   "tau": 0.0998568
+   "tau": 0.09986
   },
   {
    "R": 0.9,
@@ -103,35 +103,35 @@ window.FOL = {
   {
    "R": 0.9,
    "design": "D1+D2+D3",
-   "logR": 0.0161925,
-   "q": 0.155748,
-   "r": 0.187301,
+   "logR": 0.01619,
+   "q": 0.1557,
+   "r": 0.1873,
    "rank": 5,
    "tau": 0.1
   },
   {
    "R": 0.9,
    "design": "D1+D2+D3+D4",
-   "logR": 0.0160578,
-   "q": 0.0325952,
-   "r": 0.115961,
+   "logR": 0.01606,
+   "q": 0.0326,
+   "r": 0.116,
    "rank": 5,
-   "tau": 0.0999511
+   "tau": 0.09995
   },
   {
    "R": 0.9,
    "design": "all five",
-   "logR": 0.0159395,
-   "q": 0.0319365,
+   "logR": 0.01594,
+   "q": 0.03194,
    "r": 0.1154,
    "rank": 5,
-   "tau": 0.0999081
+   "tau": 0.09991
   },
   {
    "R": 0.9,
    "design": "D2+D3+D4",
-   "logR": 0.0161925,
-   "q": 0.0333333,
+   "logR": 0.01619,
+   "q": 0.03333,
    "r": 0.1166,
    "rank": 5,
    "tau": 0.1
@@ -148,7 +148,7 @@ window.FOL = {
   {
    "R": 0.9,
    "design": "D2+D3",
-   "logR": 0.0161925,
+   "logR": 0.01619,
    "q": null,
    "r": null,
    "rank": 4,
@@ -157,11 +157,11 @@ window.FOL = {
   {
    "R": 0.9,
    "design": "D2+D3+D4+D5",
-   "logR": 0.0160584,
-   "q": 0.0325968,
-   "r": 0.115962,
+   "logR": 0.01606,
+   "q": 0.0326,
+   "r": 0.116,
    "rank": 5,
-   "tau": 0.099951
+   "tau": 0.09995
   },
   {
    "R": 1.1,
@@ -184,36 +184,36 @@ window.FOL = {
   {
    "R": 1.1,
    "design": "D1+D2+D3",
-   "logR": 0.0128123,
-   "q": 0.136651,
-   "r": 0.161404,
+   "logR": 0.01281,
+   "q": 0.1367,
+   "r": 0.1614,
    "rank": 5,
    "tau": 0.1
   },
   {
    "R": 1.1,
    "design": "D1+D2+D3+D4",
-   "logR": 0.0127612,
-   "q": 0.0323838,
-   "r": 0.096584,
+   "logR": 0.01276,
+   "q": 0.03238,
+   "r": 0.09658,
    "rank": 5,
-   "tau": 0.0999736
+   "tau": 0.09997
   },
   {
    "R": 1.1,
    "design": "all five",
-   "logR": 0.0127179,
-   "q": 0.0315525,
-   "r": 0.0960148,
+   "logR": 0.01272,
+   "q": 0.03155,
+   "r": 0.09601,
    "rank": 5,
-   "tau": 0.0999509
+   "tau": 0.09995
   },
   {
    "R": 1.1,
    "design": "D2+D3+D4",
-   "logR": 0.0128123,
-   "q": 0.0333333,
-   "r": 0.0972475,
+   "logR": 0.01281,
+   "q": 0.03333,
+   "r": 0.09725,
    "rank": 5,
    "tau": 0.1
   },
@@ -229,7 +229,7 @@ window.FOL = {
   {
    "R": 1.1,
    "design": "D2+D3",
-   "logR": 0.0128123,
+   "logR": 0.01281,
    "q": null,
    "r": null,
    "rank": 4,
@@ -238,11 +238,11 @@ window.FOL = {
   {
    "R": 1.1,
    "design": "D2+D3+D4+D5",
-   "logR": 0.0127616,
-   "q": 0.0323857,
-   "r": 0.0965849,
+   "logR": 0.01276,
+   "q": 0.03239,
+   "r": 0.09658,
    "rank": 5,
-   "tau": 0.0999735
+   "tau": 0.09997
   },
   {
    "R": 2.0,
@@ -265,36 +265,36 @@ window.FOL = {
   {
    "R": 2.0,
    "design": "D1+D2+D3",
-   "logR": 0.0501708,
-   "q": 0.106733,
-   "r": 0.117092,
+   "logR": 0.05017,
+   "q": 0.1067,
+   "r": 0.1171,
    "rank": 5,
    "tau": 0.1
   },
   {
    "R": 2.0,
    "design": "D1+D2+D3+D4",
-   "logR": 0.0501687,
-   "q": 0.0318178,
-   "r": 0.059254,
+   "logR": 0.05017,
+   "q": 0.03182,
+   "r": 0.05925,
    "rank": 5,
-   "tau": 0.0999991
+   "tau": 0.1
   },
   {
    "R": 2.0,
    "design": "all five",
-   "logR": 0.050167,
-   "q": 0.0305633,
-   "r": 0.0584652,
+   "logR": 0.05017,
+   "q": 0.03056,
+   "r": 0.05847,
    "rank": 5,
-   "tau": 0.0999984
+   "tau": 0.1
   },
   {
    "R": 2.0,
    "design": "D2+D3+D4",
-   "logR": 0.0501708,
-   "q": 0.0333333,
-   "r": 0.0602347,
+   "logR": 0.05017,
+   "q": 0.03333,
+   "r": 0.06023,
    "rank": 5,
    "tau": 0.1
   },
@@ -310,7 +310,7 @@ window.FOL = {
   {
    "R": 2.0,
    "design": "D2+D3",
-   "logR": 0.0501708,
+   "logR": 0.05017,
    "q": null,
    "r": null,
    "rank": 4,
@@ -319,11 +319,11 @@ window.FOL = {
   {
    "R": 2.0,
    "design": "D2+D3+D4+D5",
-   "logR": 0.0501687,
-   "q": 0.0318188,
-   "r": 0.0592547,
+   "logR": 0.05017,
+   "q": 0.03182,
+   "r": 0.05925,
    "rank": 5,
-   "tau": 0.0999991
+   "tau": 0.1
   }
  ],
  "beta_measured": [
@@ -369,7 +369,8 @@ window.FOL = {
    "R": 0.5,
    "design": "D1",
    "logR": null,
-   "nulls": "+0.70*J -0.53*tauP -0.36*r -0.32*u +0.06*q | -0.70*tauP +0.65*u +0.27*r -0.11*J -0.05*q | -0.73*I +0.63*q +0.19*u -0.17*r +0.08*tauP | +0.71*q +0.67*I -0.16*r -0.09*J +0.08*u | -0.76*r +0.53*u -0.29*q +0.21*tauP +0.11*tau +0.08*I | -0.74*tau +0.46*J +0.32*tauP +0.30*u +0.23*r +0.07*I",
+   "null_dimension": 6,
+   "null_loadings": "J 0.7, u 0.9, tauP 0.9, I 1.0, r 0.9, q 1.0, tau 0.6",
    "q": null,
    "r": null,
    "tau": null
@@ -378,7 +379,8 @@ window.FOL = {
    "R": 0.5,
    "design": "D1+D2",
    "logR": null,
-   "nulls": "+0.68*J -0.52*tauP -0.39*r -0.33*u | -0.72*tauP +0.64*u +0.23*r -0.12*q -0.10*J | -0.97*I +0.17*q +0.15*u -0.09*r +0.08*tauP | +0.89*q -0.30*r +0.23*u +0.22*I -0.11*J | -0.69*r +0.53*u -0.37*q +0.29*tauP +0.11*J +0.10*I",
+   "null_dimension": 5,
+   "null_loadings": "J 0.5, u 0.9, tauP 0.9, I 1.0, r 0.8, q 1.0",
    "q": null,
    "r": null,
    "tau": null
@@ -386,44 +388,49 @@ window.FOL = {
   {
    "R": 0.5,
    "design": "D1+D2+D3",
-   "logR": 0.534961,
-   "nulls": "-0.87*tauP +0.45*u +0.20*J | +0.79*u -0.54*J +0.28*tauP",
-   "q": 0.340169,
-   "r": 0.787603,
+   "logR": 0.535,
+   "null_dimension": 2,
+   "null_loadings": "J 0.3, u 0.8, tauP 0.8",
+   "q": 0.3402,
+   "r": 0.7876,
    "tau": 0.1
   },
   {
    "R": 0.5,
    "design": "D1+D2+D3+D4",
-   "logR": 0.45611,
-   "nulls": "-0.58*tauP +0.58*J -0.58*u | -0.71*tauP +0.70*u",
-   "q": 0.0331744,
-   "r": 0.493056,
-   "tau": 0.0999232
+   "logR": 0.4561,
+   "null_dimension": 2,
+   "null_loadings": "J 0.3, u 0.8, tauP 0.8",
+   "q": 0.03317,
+   "r": 0.4931,
+   "tau": 0.09992
   },
   {
    "R": 0.5,
    "design": "all five",
-   "logR": 0.348073,
-   "nulls": "-0.58*tauP +0.58*J -0.58*u",
-   "q": 0.0330447,
-   "r": 0.390344,
-   "tau": 0.0998607
+   "logR": 0.3481,
+   "null_dimension": 1,
+   "null_loadings": "J 0.3, u 0.3, tauP 0.3",
+   "q": 0.03304,
+   "r": 0.3903,
+   "tau": 0.09986
   },
   {
    "R": 0.5,
    "design": "D2+D3+D4",
-   "logR": 0.534961,
-   "nulls": "+0.85*tauP -0.51*u -0.16*J | -0.76*u +0.55*J -0.35*tauP",
-   "q": 0.0333333,
-   "r": 0.563289,
+   "logR": 0.535,
+   "null_dimension": 2,
+   "null_loadings": "J 0.3, u 0.8, tauP 0.8",
+   "q": 0.03333,
+   "r": 0.5633,
    "tau": 0.1
   },
   {
    "R": 0.5,
    "design": "D3 alone",
    "logR": null,
-   "nulls": "+0.72*q -0.55*tau +0.37*r -0.17*tauP +0.11*J | +0.83*r -0.54*q -0.15*tau | +0.72*tauP -0.68*u +0.07*q -0.05*tau | +0.60*u -0.57*J +0.53*tauP +0.13*q -0.10*tau +0.08*r",
+   "null_dimension": 4,
+   "null_loadings": "J 0.3, u 0.8, tauP 0.8, r 0.8, q 0.8, tau 0.3",
    "q": null,
    "r": null,
    "tau": null
@@ -432,7 +439,8 @@ window.FOL = {
    "R": 0.5,
    "design": "D2+D3",
    "logR": null,
-   "nulls": "+0.71*q -0.71*r | +0.85*tauP -0.51*u -0.16*J | +0.76*u -0.55*J +0.35*tauP",
+   "null_dimension": 3,
+   "null_loadings": "J 0.3, u 0.8, tauP 0.8, r 0.5, q 0.5",
    "q": null,
    "r": null,
    "tau": null
@@ -440,17 +448,19 @@ window.FOL = {
   {
    "R": 0.5,
    "design": "D2+D3+D4+D5",
-   "logR": 0.430527,
-   "nulls": "-0.58*u +0.58*J -0.58*tauP | -0.71*tauP +0.70*u",
-   "q": 0.0332284,
-   "r": 0.461224,
-   "tau": 0.0999492
+   "logR": 0.4305,
+   "null_dimension": 2,
+   "null_loadings": "J 0.3, u 0.8, tauP 0.8",
+   "q": 0.03323,
+   "r": 0.4612,
+   "tau": 0.09995
   },
   {
    "R": 0.9,
    "design": "D1",
    "logR": null,
-   "nulls": "+0.76*tau -0.44*r -0.42*J -0.18*q -0.09*I -0.08*tauP +0.08*u | +0.58*u +0.45*tauP +0.41*J -0.40*q -0.35*r -0.09*tau | +0.64*u +0.45*q +0.44*I -0.36*tauP -0.19*J -0.11*r -0.11*tau | +0.87*I -0.39*q -0.24*u +0.11*r +0.11*tauP +0.09*tau | -0.67*tauP -0.58*q +0.34*r +0.24*u -0.15*I +0.13*J | -0.67*J +0.48*r +0.40*tauP +0.30*u -0.18*q -0.14*tau -0.12*I",
+   "null_dimension": 6,
+   "null_loadings": "J 0.8, u 1.0, tauP 1.0, I 1.0, r 0.7, q 0.9, tau 0.6",
    "q": null,
    "r": null,
    "tau": null
@@ -459,7 +469,8 @@ window.FOL = {
    "R": 0.9,
    "design": "D1+D2",
    "logR": null,
-   "nulls": "+0.50*q -0.45*tauP -0.45*u -0.44*J +0.38*r | +0.78*u +0.43*q -0.27*J -0.24*tauP -0.24*r +0.14*I | -0.97*I +0.20*q -0.10*r +0.08*tauP +0.06*u | -0.76*tauP -0.47*q +0.25*J +0.25*r +0.22*u -0.17*I | -0.65*J +0.47*r -0.42*q +0.30*tauP +0.27*u -0.11*I",
+   "null_dimension": 5,
+   "null_loadings": "J 0.8, u 0.9, tauP 0.9, I 1.0, r 0.5, q 0.9",
    "q": null,
    "r": null,
    "tau": null
@@ -467,44 +478,49 @@ window.FOL = {
   {
    "R": 0.9,
    "design": "D1+D2+D3",
-   "logR": 1.79094,
-   "nulls": "-0.89*u +0.36*tauP +0.28*J | -0.84*tauP +0.50*J -0.18*u",
-   "q": 0.186861,
-   "r": 1.82373,
+   "logR": 1.791,
+   "null_dimension": 2,
+   "null_loadings": "J 0.3, u 0.8, tauP 0.8",
+   "q": 0.1869,
+   "r": 1.824,
    "tau": 0.1
   },
   {
    "R": 0.9,
    "design": "D1+D2+D3+D4",
-   "logR": 1.78077,
-   "nulls": "-0.58*tauP +0.58*J -0.58*u | -0.71*tauP +0.70*u",
-   "q": 0.0328153,
-   "r": 1.7854,
-   "tau": 0.0999656
+   "logR": 1.781,
+   "null_dimension": 2,
+   "null_loadings": "J 0.3, u 0.8, tauP 0.8",
+   "q": 0.03282,
+   "r": 1.785,
+   "tau": 0.09997
   },
   {
    "R": 0.9,
    "design": "all five",
-   "logR": 0.0788762,
-   "nulls": "-0.58*tauP +0.58*J -0.58*u | -0.71*tauP +0.70*u",
-   "q": 0.0328083,
-   "r": 0.138676,
-   "tau": 0.0999651
+   "logR": 0.07888,
+   "null_dimension": 2,
+   "null_loadings": "J 0.3, u 0.8, tauP 0.8",
+   "q": 0.03281,
+   "r": 0.1387,
+   "tau": 0.09997
   },
   {
    "R": 0.9,
    "design": "D2+D3+D4",
-   "logR": 1.79094,
-   "nulls": "+0.87*tauP -0.45*u -0.19*J | -0.79*u +0.54*J -0.29*tauP",
-   "q": 0.0333333,
-   "r": 1.79466,
+   "logR": 1.791,
+   "null_dimension": 2,
+   "null_loadings": "J 0.3, u 0.8, tauP 0.8",
+   "q": 0.03333,
+   "r": 1.795,
    "tau": 0.1
   },
   {
    "R": 0.9,
    "design": "D3 alone",
    "logR": null,
-   "nulls": "+0.73*q -0.64*tau +0.20*tauP -0.12*u | -0.85*tauP +0.42*u +0.22*q +0.20*J -0.12*r -0.09*tau | -0.79*u +0.54*J -0.28*tauP | +0.82*r -0.45*tau -0.32*q -0.12*tauP +0.07*u",
+   "null_dimension": 4,
+   "null_loadings": "J 0.3, u 0.8, tauP 0.8, r 0.7, q 0.7, tau 0.6",
    "q": null,
    "r": null,
    "tau": null
@@ -513,7 +529,8 @@ window.FOL = {
    "R": 0.9,
    "design": "D2+D3",
    "logR": null,
-   "nulls": "+0.87*tauP -0.45*u -0.19*J | -0.79*u +0.54*J -0.29*tauP | -0.71*q +0.71*r",
+   "null_dimension": 3,
+   "null_loadings": "J 0.3, u 0.8, tauP 0.8, r 0.5, q 0.5",
    "q": null,
    "r": null,
    "tau": null
@@ -521,17 +538,19 @@ window.FOL = {
   {
    "R": 0.9,
    "design": "D2+D3+D4+D5",
-   "logR": 0.089094,
-   "nulls": "-0.58*tauP +0.58*J -0.58*u | -0.71*tauP +0.70*u",
-   "q": 0.0333328,
-   "r": 0.142525,
+   "logR": 0.08909,
+   "null_dimension": 2,
+   "null_loadings": "J 0.3, u 0.8, tauP 0.8",
+   "q": 0.03333,
+   "r": 0.1425,
    "tau": 0.1
   },
   {
    "R": 1.1,
    "design": "D1",
    "logR": null,
-   "nulls": "+0.75*tau -0.55*J -0.27*r -0.19*u -0.12*tauP -0.06*I -0.06*q | +0.61*q -0.57*u +0.50*tauP -0.14*r -0.14*tau -0.10*J +0.07*I | +0.64*u -0.55*J +0.40*tauP +0.29*I +0.13*q -0.13*tau | -0.91*I +0.38*tauP +0.15*u -0.08*q | -0.64*tauP +0.61*q -0.29*I -0.25*J -0.20*tau +0.13*u +0.10*r | +0.71*r -0.45*J -0.39*u -0.31*q -0.21*tau",
+   "null_dimension": 6,
+   "null_loadings": "J 0.9, u 1.0, tauP 1.0, I 1.0, r 0.6, q 0.9, tau 0.7",
    "q": null,
    "r": null,
    "tau": null
@@ -540,7 +559,8 @@ window.FOL = {
    "R": 1.1,
    "design": "D1+D2",
    "logR": null,
-   "nulls": "+0.67*q -0.46*u -0.42*J +0.37*tauP -0.13*r | -0.69*u +0.67*J +0.17*tauP -0.17*q -0.11*r | -0.82*tauP -0.40*I +0.35*q -0.23*u +0.06*r +0.05*J | -0.92*I +0.37*tauP +0.13*u -0.10*q | +0.63*r -0.46*J -0.45*q -0.44*u",
+   "null_dimension": 5,
+   "null_loadings": "J 0.8, u 1.0, tauP 1.0, I 1.0, r 0.4, q 0.8",
    "q": null,
    "r": null,
    "tau": null
@@ -548,44 +568,49 @@ window.FOL = {
   {
    "R": 1.1,
    "design": "D1+D2+D3",
-   "logR": 0.72122,
-   "nulls": "-0.87*u +0.43*tauP +0.25*J | -0.82*tauP +0.52*J -0.25*u",
-   "q": 0.243046,
-   "r": 0.576599,
+   "logR": 0.7212,
+   "null_dimension": 2,
+   "null_loadings": "J 0.3, u 0.8, tauP 0.8",
+   "q": 0.243,
+   "r": 0.5766,
    "tau": 0.1
   },
   {
    "R": 1.1,
    "design": "D1+D2+D3+D4",
-   "logR": 0.501524,
-   "nulls": "-0.58*u +0.58*J -0.58*tauP | -0.72*tauP +0.69*u +0.09*I",
-   "q": 0.0330242,
-   "r": 0.504701,
-   "tau": 0.0999913
+   "logR": 0.5015,
+   "null_dimension": 2,
+   "null_loadings": "J 0.3, u 0.8, tauP 0.8",
+   "q": 0.03302,
+   "r": 0.5047,
+   "tau": 0.09999
   },
   {
    "R": 1.1,
    "design": "all five",
-   "logR": 0.0463778,
-   "nulls": "-0.58*u +0.58*J -0.58*tauP | -0.72*tauP +0.70*u",
-   "q": 0.0326876,
-   "r": 0.106655,
-   "tau": 0.099982
+   "logR": 0.04638,
+   "null_dimension": 2,
+   "null_loadings": "J 0.3, u 0.8, tauP 0.8",
+   "q": 0.03269,
+   "r": 0.1067,
+   "tau": 0.09998
   },
   {
    "R": 1.1,
    "design": "D2+D3+D4",
-   "logR": 0.72122,
-   "nulls": "-0.87*u +0.43*tauP +0.24*J | -0.81*tauP +0.52*J -0.26*u",
-   "q": 0.0333333,
-   "r": 0.727634,
+   "logR": 0.7212,
+   "null_dimension": 2,
+   "null_loadings": "J 0.3, u 0.8, tauP 0.8",
+   "q": 0.03333,
+   "r": 0.7276,
    "tau": 0.1
   },
   {
    "R": 1.1,
    "design": "D3 alone",
    "logR": null,
-   "nulls": "+0.79*q -0.52*r -0.30*tau +0.09*tauP -0.08*u | -0.87*u +0.41*tauP +0.26*J -0.09*q +0.06*r | +0.82*tauP -0.52*J +0.24*u +0.06*tau | -0.78*tau +0.61*r +0.10*q",
+   "null_dimension": 4,
+   "null_loadings": "J 0.3, u 0.8, tauP 0.8, r 0.6, q 0.6, tau 0.7",
    "q": null,
    "r": null,
    "tau": null
@@ -594,7 +619,8 @@ window.FOL = {
    "R": 1.1,
    "design": "D2+D3",
    "logR": null,
-   "nulls": "-0.58*r +0.58*q +0.47*tauP -0.31*u -0.07*J | -0.84*u +0.36*J -0.26*q +0.26*r +0.15*tauP | +0.78*tauP -0.44*J +0.30*r -0.30*q +0.14*u",
+   "null_dimension": 3,
+   "null_loadings": "J 0.3, u 0.8, tauP 0.8, r 0.5, q 0.5",
    "q": null,
    "r": null,
    "tau": null
@@ -602,17 +628,19 @@ window.FOL = {
   {
    "R": 1.1,
    "design": "D2+D3+D4+D5",
-   "logR": 0.0523355,
-   "nulls": "-0.58*tauP +0.58*J -0.58*u | -0.72*tauP +0.70*u",
-   "q": 0.0333326,
-   "r": 0.107823,
+   "logR": 0.05234,
+   "null_dimension": 2,
+   "null_loadings": "J 0.3, u 0.8, tauP 0.8",
+   "q": 0.03333,
+   "r": 0.1078,
    "tau": 0.1
   },
   {
    "R": 2.0,
    "design": "D1",
    "logR": null,
-   "nulls": "-0.90*tau +0.38*r +0.17*u +0.08*q | +0.85*J +0.44*u -0.25*q +0.16*tauP -0.05*r | -0.97*tauP +0.18*J -0.13*I +0.11*q +0.05*u | +0.97*I -0.18*u -0.12*tauP +0.12*J | -0.86*u +0.43*J -0.20*I -0.15*tau +0.09*r +0.06*tauP | +0.78*q -0.57*r -0.17*tau +0.14*J +0.13*tauP",
+   "null_dimension": 6,
+   "null_loadings": "J 1.0, u 1.0, tauP 1.0, I 1.0, r 0.5, q 0.7, tau 0.9",
    "q": null,
    "r": null,
    "tau": null
@@ -621,7 +649,8 @@ window.FOL = {
    "R": 2.0,
    "design": "D1+D2",
    "logR": null,
-   "nulls": "+0.84*J +0.45*u -0.25*q +0.16*tauP -0.06*r | +0.97*tauP -0.16*J +0.12*I -0.10*u -0.10*q | -0.98*I -0.16*u +0.11*tauP +0.06*J | -0.87*u +0.47*J +0.17*I | -0.75*q +0.63*r -0.13*J -0.12*tauP -0.05*u",
+   "null_dimension": 5,
+   "null_loadings": "J 1.0, u 1.0, tauP 1.0, I 1.0, r 0.4, q 0.6",
    "q": null,
    "r": null,
    "tau": null
@@ -629,44 +658,49 @@ window.FOL = {
   {
    "R": 2.0,
    "design": "D1+D2+D3",
-   "logR": 0.073043,
-   "nulls": "+0.72*tauP -0.70*u +0.06*J | -0.59*tauP +0.58*J -0.56*u",
-   "q": 0.193876,
-   "r": 0.174843,
+   "logR": 0.07304,
+   "null_dimension": 2,
+   "null_loadings": "J 0.3, u 0.8, tauP 0.9",
+   "q": 0.1939,
+   "r": 0.1748,
    "tau": 0.1
   },
   {
    "R": 2.0,
    "design": "D1+D2+D3+D4",
-   "logR": 0.0660658,
-   "nulls": "-0.58*u +0.58*J -0.58*tauP | -0.73*tauP +0.68*u +0.10*I -0.05*J",
-   "q": 0.0328513,
-   "r": 0.0712324,
-   "tau": 0.0999997
+   "logR": 0.06607,
+   "null_dimension": 2,
+   "null_loadings": "J 0.3, u 0.8, tauP 0.9",
+   "q": 0.03285,
+   "r": 0.07123,
+   "tau": 0.1
   },
   {
    "R": 2.0,
    "design": "all five",
-   "logR": 0.0526132,
-   "nulls": "-0.58*tauP +0.58*J -0.58*u | -0.73*tauP +0.68*u",
-   "q": 0.0322643,
-   "r": 0.0628587,
-   "tau": 0.0999994
+   "logR": 0.05261,
+   "null_dimension": 2,
+   "null_loadings": "J 0.3, u 0.8, tauP 0.9",
+   "q": 0.03226,
+   "r": 0.06286,
+   "tau": 0.1
   },
   {
    "R": 2.0,
    "design": "D2+D3+D4",
-   "logR": 0.073043,
-   "nulls": "+0.92*tauP -0.29*u -0.25*J | -0.84*u +0.52*J -0.13*tauP",
-   "q": 0.0333333,
-   "r": 0.0802895,
+   "logR": 0.07304,
+   "null_dimension": 2,
+   "null_loadings": "J 0.3, u 0.8, tauP 0.9",
+   "q": 0.03333,
+   "r": 0.08029,
    "tau": 0.1
   },
   {
    "R": 2.0,
    "design": "D3 alone",
    "logR": null,
-   "nulls": "+0.91*tau -0.36*q -0.13*u +0.11*tauP -0.10*r | -0.89*tauP +0.44*J +0.08*tau -0.06*u | +0.88*u -0.38*J -0.23*tauP +0.13*tau -0.07*q | +0.74*r -0.65*q -0.18*tau",
+   "null_dimension": 4,
+   "null_loadings": "J 0.3, u 0.8, tauP 0.9, r 0.6, q 0.6, tau 0.9",
    "q": null,
    "r": null,
    "tau": null
@@ -675,7 +709,8 @@ window.FOL = {
    "R": 2.0,
    "design": "D2+D3",
    "logR": null,
-   "nulls": "+0.92*tauP -0.29*u -0.25*J | -0.84*u +0.52*J -0.13*tauP | -0.71*q +0.71*r",
+   "null_dimension": 3,
+   "null_loadings": "J 0.3, u 0.8, tauP 0.9, r 0.5, q 0.5",
    "q": null,
    "r": null,
    "tau": null
@@ -683,10 +718,11 @@ window.FOL = {
   {
    "R": 2.0,
    "design": "D2+D3+D4+D5",
-   "logR": 0.0534079,
-   "nulls": "-0.58*tauP +0.58*J -0.58*u | -0.73*tauP +0.68*u",
-   "q": 0.0333331,
-   "r": 0.0628602,
+   "logR": 0.05341,
+   "null_dimension": 2,
+   "null_loadings": "J 0.3, u 0.8, tauP 0.9",
+   "q": 0.03333,
+   "r": 0.06286,
    "tau": 0.1
   }
  ],
