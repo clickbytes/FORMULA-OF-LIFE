@@ -11,7 +11,7 @@ def run(p, sat, influx, t, s, drive, rec=None):
     for k in range(int(round(t / DT))):
         def f(s):
             P, N, W = s
-            g = max(0.0, 1 - (N + W) / K) if sat else 1.0
+            g = max(0.0, 1 - (N + W) / p.get("K", K)) if sat else 1.0
             return (drive * p["J"] - P / p["tauP"] - drive * p["u"] * P,
                     drive * p["u"] * P + influx + g * p["r"] * p["q"] * N - N / p["tau"],
                     g * p["r"] * (1 - p["q"]) * N - W / p["tau"])
@@ -41,11 +41,15 @@ def noisy(obs, rng):
             out[d] = [x * math.exp(rng.gauss(0, NOISE)) for x in v]
     return out
 
+FIT_SAT = False        # second run: the fitted model has the saturation factor, with K free
+FIT_NAMES = NAMES
+
+
 def cost(theta, data, designs):
-    p = {n: math.exp(x) for n, x in zip(NAMES, theta)}
-    if p["q"] >= 1.0 or p["r"] > 5 or p["tau"] > 500 or min(p.values()) < 1e-6:
+    p = {n: math.exp(x) for n, x in zip(FIT_NAMES, theta)}
+    if p["q"] >= 1.0 or p["r"] > 5 or p["tau"] > 500 or min(p.values()) < 1e-6 or p.get("K", 1) > 1e5:
         return 1e9
-    m = observe(p, False)
+    m = observe(p, FIT_SAT)
     c = 0.0
     for d in designs:
         for a, b in zip(data[d], m[d]):
@@ -76,33 +80,37 @@ def nelder_mead(f, x0, iters=220, step=0.4):
 def fit(data, designs, rng):
     best = None
     for s in range(3):
-        x0 = [math.log(TRUE[n] if n != "r" else 0.1) + rng.gauss(0, 0.5) for n in NAMES]
+        x0 = [math.log(K if n == "K" else TRUE[n] if n != "r" else 0.1) + rng.gauss(0, 0.5) for n in FIT_NAMES]
         x, v = nelder_mead(lambda th: cost(th, data, designs), x0)
         if best is None or v < best[1]:
             best = (x, v)
-    p = {n: math.exp(x) for n, x in zip(NAMES, best[0])}
+    p = {n: math.exp(x) for n, x in zip(FIT_NAMES, best[0])}
     return p, p["r"] * p["q"] * p["tau"]
 
 def main():
+    global FIT_SAT, FIT_NAMES
     reps = int(sys.argv[1]) if len(sys.argv) > 1 else 100
-    out = {"reps": reps, "K": K, "conditions": []}
+    FIT_SAT = len(sys.argv) > 2 and sys.argv[2] == "sat"
+    FIT_NAMES = NAMES + ["K"] if FIT_SAT else NAMES
+    out = {"reps": reps, "K": K, "fitted_model": "saturating, K free" if FIT_SAT else "no saturation", "conditions": []}
     for R in (0.9, 1.1):
         p0 = truth(R); obs = observe(p0, True)
         for label, designs in DESIGNS.items():
-            ests, rec = [], {n: [] for n in NAMES}
+            ests, rec = [], {n: [] for n in FIT_NAMES}
             for seed in range(reps):
                 rng = random.Random(seed * 1000 + int(R * 10))
                 p, Rh = fit(noisy(obs, rng), designs, rng)
                 ests.append(Rh)
-                for n in NAMES: rec[n].append(p[n])
+                for n in FIT_NAMES: rec[n].append(p[n])
             ests.sort(); med = ests[len(ests) // 2]
             ok = sum(1 for e in ests if (e > 1) == (R > 1)) / reps
-            spread = {n: (sorted(rec[n])[int(0.84 * reps)] - sorted(rec[n])[int(0.16 * reps)]) / (2 * (sorted(rec[n])[reps // 2] or 1e-9)) for n in NAMES}
+            spread = {n: (sorted(rec[n])[int(0.84 * reps)] - sorted(rec[n])[int(0.16 * reps)]) / (2 * (sorted(rec[n])[reps // 2] or 1e-9)) for n in FIT_NAMES}
             out["conditions"].append({"R": R, "designs": label, "median_R_hat": med, "p16": ests[int(0.16 * reps)], "p84": ests[int(0.84 * reps)],
                                       "correct_side": ok, "rel_spread": spread})
-            print("R=%.1f %-9s median R_hat %.3f  correct side %.2f  spread r %.2f q %.2f tau %.2f J %.2f u %.2f tauP %.2f" % (
-                R, label, med, ok, spread["r"], spread["q"], spread["tau"], spread["J"], spread["u"], spread["tauP"]), flush=True)
-    (HERE / "results.json").write_text(json.dumps(out, indent=1, sort_keys=True), encoding="utf-8")
+            print("R=%.1f %-9s median R_hat %.3f  correct side %.2f  spread r %.2f q %.2f tau %.2f J %.2f u %.2f tauP %.2f%s" % (
+                R, label, med, ok, spread["r"], spread["q"], spread["tau"], spread["J"], spread["u"], spread["tauP"],
+                "  K median %.1f spread %.2f" % (sorted(rec["K"])[reps // 2], spread["K"]) if FIT_SAT else ""), flush=True)
+    (HERE / ("results_sat.json" if FIT_SAT else "results.json")).write_text(json.dumps(out, indent=1, sort_keys=True), encoding="utf-8")
 
 if __name__ == "__main__":
     main()
