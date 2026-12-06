@@ -8,22 +8,32 @@ This file holds the current formulation and nothing else: no number that a recor
 
 ## Statement
 
-*Not yet written.* State what is proposed in a few sentences that an observation, a computation or a proof could count against. Q-0001 asks for it and T-0001 is the task.
+Organised material of every kind the lab's projects study, from one-carbon compounds to lineages, obeys one balance: what is present at each organisation rung and age is what was supplied fresh, what arrived already old, and what existing material made, less what was lost (C-0001). The origin of a self-maintaining organisation is the crossing, on some rung and in a setting closed to influx, of the threshold R = r·q·τ above one, where r is the rate at which existing units make new ones, q the fidelity with which they keep their state, and τ their lifetime (C-0002, D-0002). Below the threshold a pattern lasts only as long as it is supplied; above it, it keeps itself.
 
 ## What is assumed
 
-Each assumption is a claim of type `assumption` with status `assumed`, kept apart from what is derived or computed. List their identifiers here once they exist.
+- C-0001: the age-structured balance with loss, fresh supply, influx and production by existing material.
+- C-0002: production factorises into a rate, a fidelity and a non-inherited part shaped like fresh supply.
+- C-0003: the axes on which parameters are counted (organisation rungs, age bins, drives), copied from sibling projects.
 
 ## What would refute it
 
-The observations that would end the hypothesis, as distinct from the ones that would end a single claim. Written before the results they concern, dated, and never reworded after a result without a decision saying so.
+Written on 2026-12-06, before any measurement of a natural setting (D-0002):
+
+- A setting closed to influx, with the stock, a lifetime clock, a series after the drive is cut and repeated readings of one unit's descendants measured on the same unit, in which a pattern persists after the drive is cut while the measured R is below one, or decays while R is above one.
+- A demonstration that R near one cannot be identified even with closure and stock at realistic noise (Q-0002): the formulation would then have no falsifier and would be withdrawn.
 
 ## What is meant by the words
 
-Each term is defined once, where it is introduced. When a word has several meanings that the evidence can reach separately, name them here and make every claim say which one it reaches.
+- **Rung**: a level of organisation of carbon, from the carbon road of fate-of-carbon (C-0003).
+- **Supply** (J): material entering fresh, at age zero; **influx** (I): material that arrives already organised and old.
+- **Production by existing material** (β): new material whose making depends on material already present; it includes copying, autocatalysis and rebuilding that keeps history.
+- **Closure**: a setting from which influx is excluded from a stated moment; it does not remove what was present before (recurrent-abiogenesis section 27).
+- **Self-maintaining**: persisting after supply and influx are removed.
 
 ## What remains
 
-The queue of the programme: the open questions in the order they should be taken, each with the first step that would decide it. The full list is generated in [OPEN_QUESTIONS.md](OPEN_QUESTIONS.md); this section holds only the order and the reason for it.
-
-1. Q-0001: the first formulation.
+1. Q-0002: does the falsifier survive fitting, saturation and free parameters? It needs only computation, and the falsifier stands or falls with it.
+2. Q-0003: which natural setting can carry the five measurements on one unit.
+3. Q-0004: additive or multiplicative production, on a graded series.
+4. Q-0005: the counterpart of fidelity for compositional inheritance.

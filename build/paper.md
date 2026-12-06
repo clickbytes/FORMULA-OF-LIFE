@@ -19,6 +19,7 @@ Paweł Potępa
 | Id | Decision | Date |
 | --- | --- | --- |
 | [D-0001](../decisions/D-0001.md) | The project is kept as a research compendium of records, with one validator and generated views | 2026-12-03 |
+| [D-0002](../decisions/D-0002.md) | Adopt the balance equation with its threshold R = r q tau as the first formulation, with closure-based falsifiers | 2026-12-06 |
 
 ## 2. Claims and their evidence
 
@@ -26,7 +27,16 @@ Every claim of this paper is listed here with its type, its status, whether it w
 
 | Id | Claim | Type | Status | Novelty | Against its source |
 | --- | --- | --- | --- | --- | --- |
-| | No claim is recorded yet. | | | | |
+| [C-0001](../claims/C-0001.md) | The organised material of the lab's projects obeys an age-structured balance with loss, fresh supply, influx of already-old material and production by existing material | assumption | assumed | known | not compared |
+| [C-0002](../claims/C-0002.md) | Production by existing material factorises into a rate r, a fidelity q and a non-inherited part shaped like fresh supply | assumption | assumed | reformulation | not compared |
+| [C-0003](../claims/C-0003.md) | The parameter count is taken on nine organisation rungs, six age bins and five drives, each from a record of a sibling project | assumption | assumed | unknown | found |
+| [C-0004](../claims/C-0004.md) | Six lab projects define 504 parameters of the balance equation, of which 48 are measured and 347 assumed | computation | computed | new | not compared |
+| [C-0005](../claims/C-0005.md) | None of the six measured parameters of production by existing material concerns pre-life material in nature | observation | reported | unknown | not compared |
+| [C-0006](../claims/C-0006.md) | Discretised on the lab's axes, the balance equation has 3636 parameters; the projects' own identifiability limits reduce it to 243, a rung model to 217, of which 6 decide the origin question | computation | computed | new | not compared |
+| [C-0007](../claims/C-0007.md) | Templated copying has been shown at nucleotide concentrations 3.3 to 3.9 orders of magnitude above those measured in the environment | computation | computed | known | not compared |
+| [C-0008](../claims/C-0008.md) | With supply and influx known, a lifetime clock, a drive-cut series and repeated readings of one unit fix r, q and tau to within 50 percent at R from 0.5 to 2 | computation | computed | unknown | not compared |
+| [C-0009](../claims/C-0009.md) | With supply and influx unknown, R near 1 cannot be told from R below 1 unless the vessel is closed and the stock is measured | computation | computed | unknown | not compared |
+| [C-0010](../claims/C-0010.md) | A stock that counts error copies separates r from q without repeated readings, against the iteration's own prediction | computation | computed | unknown | not compared |
 
 ## 3. What is open
 
@@ -34,4 +44,7 @@ The questions this work has not settled, each with what would close it and what 
 
 | Id | Question | Status | Needs | What would close it |
 | --- | --- | --- | --- | --- |
-| [Q-0001](../questions/Q-0001.md) | What is the hypothesis, stated so that an observation could refute it? | proposed | author | A formulation in HYPOTHESIS.md with its assumptions recorded as claims of type `assumption`, at least one claim that carries a filled `What would end it`, and a decision that adopts the formulation. It is closed by nami… |
+| [Q-0002](../questions/Q-0002.md) | Does the falsifier survive realistic noise, a saturating stock and unknown pool parameters, tested by fitting simulated data? | open | data | Simulate the five measurements with noise from a model with a carrying capacity, fit all parameters by maximum likelihood many times, and report how often R = 0.9 and R = 1.1 are told apart. Closed either way by that ra… |
+| [Q-0003](../questions/Q-0003.md) | Which natural setting can carry the five measurements on one and the same unit? | open | data, field | For each candidate, a written measurement plan saying which of the five measurements is possible on one unit and at what cost, or why it is not. |
+| [Q-0004](../questions/Q-0004.md) | In a graded series from sterile brine to biofilm, does an additive production term or the multiplicative rate model of recurrent-abiogenesis fit better? | open | data | A graded series searched with one detector, the appearance rate of new units plotted against biological density with closure and fresh supply subtracted: a rate that rises from zero where p0 is zero favours the additive… |
+| [Q-0005](../questions/Q-0005.md) | What is the observable counterpart of the fidelity q in systems that inherit composition rather than sequence? | open | data | A definition of q from repeated readings of the same unit and its descendants, tested on the Project LIFE FR2 data, with the passive carry-over null. |

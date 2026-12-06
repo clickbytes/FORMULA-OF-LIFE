@@ -8,13 +8,13 @@ The state of the project in computed numbers, for a reviewer or an agent that st
 
 | | |
 | --- | --- |
-| Claims | 0: none |
-| Questions | 1 open or proposed, of 1 |
-| Decisions | 1 in force, 0 superseded |
-| Iterations | 1: 1 planned |
-| Sources | 0: none |
+| Claims | 10: 3 assumed, 1 reported, 6 computed |
+| Questions | 4 open or proposed, of 5 |
+| Decisions | 2 in force, 0 superseded |
+| Iterations | 1: 1 closed |
+| Sources | 6: 6 extract |
 | Open tasks | 1, of which 1 wait for a decision or for someone outside |
-| Changes, by the way each cut | 0 against, 0 for, 1 neutral |
+| Changes, by the way each cut | 2 against, 1 for, 1 neutral |
 
 ## What has been overturned
 
@@ -22,21 +22,33 @@ Nothing yet.
 
 ## What stands
 
-Nothing yet.
+- [C-0001](../claims/C-0001.md) · assumption, assumed · Organised material of organisation state x and age a, n(x, a, t), obeys ∂n/∂t + ∂n/∂a = −λ(x, a, E) n + I(x, a, E), with n(x, 0, t) = J(x, E) + ∬ β(x | x′, a′, E) n(x′, a′, t) dx′ da′, where E are external drives, λ is loss, J fresh supply entering at age zer…
+- [C-0002](../claims/C-0002.md) · assumption, assumed · β(x | x′, a′, E) = r(x′, E) · s(a′) · [q(x′) δ(x − x′) + (1 − q(x′)) m(x)]: existing material of state x′ makes new material at rate r, weighted by its survival s to age a′; a fraction q (fidelity) keeps the parent's state and the rest is scattered with the s…
+- [C-0003](../claims/C-0003.md) · assumption, assumed · The parameter count of the balance equation is taken on nine organisation rungs (the carbon road of S-0003: atom, one-carbon, small compounds, chains, bodies, keeping, copied, variation, lineage), six age bins (the isotope-clock ladder of S-0001 Q-051, five c…
+- [C-0004](../claims/C-0004.md) · computation, computed · Across six lab projects (recurrent-abiogenesis, half-life-3, fate-of-carbon, origins-of-organization, Project LIFE and reasoning-trail), the inventory of 2026-12-06 finds 504 parameters that map onto the balance equation: 48 measured, 11 fitted, 52 from the l…
+- [C-0005](../claims/C-0005.md) · observation, reported · Of the six measured parameters of production by existing material in the inventory, four were measured in the laboratory (Project LIFE FR2 vesicle wells twice, an iron catalyst, ferrihydrite exchange) and two inside existing lineages (a yeast prion state, gen…
+- [C-0006](../claims/C-0006.md) · computation, computed · On the axes of C-0003, the balance equation discretised in full has 3636 parameters, 2916 of them in the β kernel; the identifiability limits recorded by the sibling projects reduce it to 243; a rung model in which self-production starts at the rung *keeping*…
+- [C-0007](../claims/C-0007.md) · computation, computed · Templated copying has been demonstrated at 1 to 4 mM of each nucleotide, 3.3 to 3.9 orders of magnitude above the 0.48 µM of nucleotides measured in the environment and 6.9 to 7.5 above the 138 pM of dissolved ATP (summer value at one station), as S-0001 sect…
+- [C-0008](../claims/C-0008.md) · computation, computed · In the test model of I-0001 with supply and influx known, a lifetime clock (D2), a series after the drive is cut (D3) and repeated readings of one unit's descendants (D4) identify r, q and τ with relative standard errors below 50 percent at R = 0.5, 0.9, 1.1…
+- [C-0009](../claims/C-0009.md) · computation, computed · In the test model of I-0001 with supply J and influx I unknown, the standard error of log R from D2 + D3 + D4 is 1.8 at R = 0.9 and 0.7 at R = 1.1, so R just below and just above one cannot be told apart; with the stock (D1) and closure (D5) added it is 0.08…
+- [C-0010](../claims/C-0010.md) · computation, computed · In the test model of I-0001, a stock that counts the material copied with errors (D1) together with the clock and the drive-cut series separates r from q without repeated readings; without the stock (D2 + D3 only) r and q stay confounded and only their produc…
 
 ## Open questions
 
 | Id | Question | Status | Needs | What would close it |
 | --- | --- | --- | --- | --- |
-| [Q-0001](../questions/Q-0001.md) | What is the hypothesis, stated so that an observation could refute it? | proposed | author | A formulation in HYPOTHESIS.md with its assumptions recorded as claims of type `assumption`, at least one claim that carries a filled `What would end it`, and a decision that adopts the formulation. It is closed by nami… |
+| [Q-0002](../questions/Q-0002.md) | Does the falsifier survive realistic noise, a saturating stock and unknown pool parameters, tested by fitting simulated data? | open | data | Simulate the five measurements with noise from a model with a carrying capacity, fit all parameters by maximum likelihood many times, and report how often R = 0.9 and R = 1.1 are told apart. Closed either way by that ra… |
+| [Q-0003](../questions/Q-0003.md) | Which natural setting can carry the five measurements on one and the same unit? | open | data, field | For each candidate, a written measurement plan saying which of the five measurements is possible on one unit and at what cost, or why it is not. |
+| [Q-0004](../questions/Q-0004.md) | In a graded series from sterile brine to biofilm, does an additive production term or the multiplicative rate model of recurrent-abiogenesis fit better? | open | data | A graded series searched with one detector, the appearance rate of new units plotted against biological density with closure and fresh supply subtracted: a rate that rises from zero where p0 is zero favours the additive… |
+| [Q-0005](../questions/Q-0005.md) | What is the observable counterpart of the fidelity q in systems that inherit composition rather than sequence? | open | data | A definition of q from repeated readings of the same unit and its descendants, tested on the Project LIFE FR2 data, with the passive carry-over null. |
 
 ## Iterations under way
 
-- [I-0001](../iterations/I-0001.md) · planned · Is the balance equation refutable: are its decisive parameters identifiable from designed measurements? · on Q-0001
+None.
 
 ## What waits for a decision or for someone outside
 
-- [T-0001](../tasks/T-0001.md) · decide · needs author · Write the first formulation of the hypothesis and choose the question of the first iteration
+- [T-0002](../tasks/T-0002.md) · decide · needs author · Offer the additive production term to recurrent-abiogenesis as a proposal under its decision D0020
 
 ## Latest released changes
 

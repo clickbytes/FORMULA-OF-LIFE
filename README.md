@@ -5,7 +5,7 @@ This is a research compendium. What the project knows is held in records, one fi
 
 ## What the project proposes
 
-The statement of the hypothesis is not written yet.
+Organised material of every kind the lab's projects study, from one-carbon compounds to lineages, obeys one balance: what is present at each organisation rung and age is what was supplied fresh, what arrived already old, and what existing material made, less what was lost (C-0001). The origin of a self-maintaining organisation is the crossing, on some rung and in a setting closed to influx, of the threshold R = r·q·τ above one, where r is the rate at which existing units make new ones, q the fidelity with which they keep their state, and τ their lifetime (C-0002, D-0002). Below the threshold a pattern lasts only as long as it is supplied; above it, it keeps itself.
 
 The full formulation, with what is assumed and what would refute it, is in [`HYPOTHESIS.md`](HYPOTHESIS.md).
 
@@ -15,9 +15,13 @@ The full formulation, with what is assumed and what would refute it, is in [`HYP
 
 ## What is happening now
 
-- No iteration has been closed yet.
-- Under way: [I-0001](iterations/I-0001.md) Is the balance equation refutable: are its decisive parameters identifiable from designed measurements? · planned · on the branch `version/0.1`
-- No question is open to be taken next.
+- Last closed iteration: [I-0001](iterations/I-0001.md) Is the balance equation refutable: are its decisive parameters identifiable from designed measurements?
+  - Question: [Q-0001](questions/Q-0001.md) What is the hypothesis, stated so that an observation could refute it?
+  - Decision: C-0008, C-0009 and C-0010 are recorded as computed, C-0004 to C-0007 from the inventory, C-0001 to C-0003 as assumptions.
+  - Direction of its changes: against
+- Recommended next: [Q-0002](questions/Q-0002.md) Does the falsifier survive realistic noise, a saturating stock and unknown pool parameters, tested by fitting simulated data?
+  - Needs: data
+  - To be worked on the branch `version/0.2`
 
 ## What has been overturned
 
@@ -25,13 +29,28 @@ Nothing has been refuted yet.
 
 ## What stands
 
-No claim is recorded yet.
+10 claims stand: 3 assumed, 1 reported, 6 computed.
+
+No claim is derived yet.
+
+- [C-0001](claims/C-0001.md) · assumption, assumed · Organised material of organisation state x and age a, n(x, a, t), obeys ∂n/∂t + ∂n/∂a = −λ(x, a, E) n + I(x, a, E), with n(x, 0, t) = J(x, E) + ∬ β(x | x′, a′, E) n(x′, a′, t) dx′ da′, where E are external drives, λ is loss, J fresh supply…
+- [C-0002](claims/C-0002.md) · assumption, assumed · β(x | x′, a′, E) = r(x′, E) · s(a′) · [q(x′) δ(x − x′) + (1 − q(x′)) m(x)]: existing material of state x′ makes new material at rate r, weighted by its survival s to age a′; a fraction q (fidelity) keeps the parent's state and the rest is…
+- [C-0003](claims/C-0003.md) · assumption, assumed · The parameter count of the balance equation is taken on nine organisation rungs (the carbon road of S-0003: atom, one-carbon, small compounds, chains, bodies, keeping, copied, variation, lineage), six age bins (the isotope-clock ladder of…
+- [C-0004](claims/C-0004.md) · computation, computed · Across six lab projects (recurrent-abiogenesis, half-life-3, fate-of-carbon, origins-of-organization, Project LIFE and reasoning-trail), the inventory of 2026-12-06 finds 504 parameters that map onto the balance equation: 48 measured, 11 f…
+- [C-0005](claims/C-0005.md) · observation, reported · Of the six measured parameters of production by existing material in the inventory, four were measured in the laboratory (Project LIFE FR2 vesicle wells twice, an iron catalyst, ferrihydrite exchange) and two inside existing lineages (a ye…
+- [C-0006](claims/C-0006.md) · computation, computed · On the axes of C-0003, the balance equation discretised in full has 3636 parameters, 2916 of them in the β kernel; the identifiability limits recorded by the sibling projects reduce it to 243; a rung model in which self-production starts a…
+- [C-0007](claims/C-0007.md) · computation, computed · Templated copying has been demonstrated at 1 to 4 mM of each nucleotide, 3.3 to 3.9 orders of magnitude above the 0.48 µM of nucleotides measured in the environment and 6.9 to 7.5 above the 138 pM of dissolved ATP (summer value at one stat…
+- [C-0008](claims/C-0008.md) · computation, computed · In the test model of I-0001 with supply and influx known, a lifetime clock (D2), a series after the drive is cut (D3) and repeated readings of one unit's descendants (D4) identify r, q and τ with relative standard errors below 50 percent a…
+- [C-0009](claims/C-0009.md) · computation, computed · In the test model of I-0001 with supply J and influx I unknown, the standard error of log R from D2 + D3 + D4 is 1.8 at R = 0.9 and 0.7 at R = 1.1, so R just below and just above one cannot be told apart; with the stock (D1) and closure (D…
+- [C-0010](claims/C-0010.md) · computation, computed · In the test model of I-0001, a stock that counts the material copied with errors (D1) together with the clock and the drive-cut series separates r from q without repeated readings; without the stock (D2 + D3 only) r and q stay confounded a…
 
 ## What is open, and who has to move it
 
 | Needs | Open |
 | --- | --- |
-| author | Q-0001 What is the hypothesis, stated so that an observation could refute it?<br>T-0001 Write the first formulation of the hypothesis and choose the question of the first iteration |
+| data (the project can do these unaided) | Q-0002 Does the falsifier survive realistic noise, a saturating stock and unknown pool parameters, tested by fitting simulated data?<br>Q-0003 Which natural setting can carry the five measurements on one and the same unit?<br>Q-0004 In a graded series from sterile brine to biofilm, does an additive production term or the multiplicative rate model of recurrent-abiogenesis fit better?<br>Q-0005 What is the observable counterpart of the fidelity q in systems that inherit composition rather than sequence? |
+| field | Q-0003 Which natural setting can carry the five measurements on one and the same unit? |
+| author | T-0002 Offer the additive production term to recurrent-abiogenesis as a proposal under its decision D0020 |
 
 ## Recent versions
 
