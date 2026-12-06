@@ -4,7 +4,7 @@
 
 Paweł Potępa
 
-**Version 0.3.0** · a research programme, not peer reviewed
+**Version 0.4.0** · a research programme, not peer reviewed
 
 ## Abstract
 
@@ -22,6 +22,7 @@ Paweł Potępa
 | [D-0002](../decisions/D-0002.md) | Adopt the balance equation with its threshold R = r q tau as the first formulation, with closure-based falsifiers | 2026-12-06 |
 | [D-0003](../decisions/D-0003.md) | The falsifier of D-0002 counts only where the measured R and its interval exclude one, and the fitted model must carry saturation | 2026-12-07 |
 | [D-0004](../decisions/D-0004.md) | The near-threshold test needs another observable, not a longer window; the falsifier stays as narrowed by D-0003 | 2026-12-07 |
+| [D-0005](../decisions/D-0005.md) | Fidelity for compositional inheritance is defined by copy number: q = (1 - 2^-m)^k | 2026-12-07 |
 
 ## 2. Claims and their evidence
 
@@ -42,6 +43,10 @@ Every claim of this paper is listed here with its type, its status, whether it w
 | [C-0011](../claims/C-0011.md) | A fit that leaves out saturation puts a saturating system above threshold below it: true R 1.1 is fitted below one in 99 of 100 replicates | computation | computed | unknown | not compared |
 | [C-0012](../claims/C-0012.md) | With saturation in the fitted model the bias goes but the threshold stays blurred: R 0.9 and 1.1 are placed on the correct side of one in only 68 to 71 percent of replicates | computation | computed | unknown | not compared |
 | [C-0013](../claims/C-0013.md) | A window of up to 24 lifetimes after the drive cut does not separate R 0.9 from 1.1: the correct side of one plateaus at 79 and 74 percent from 12 lifetimes on | computation | computed | unknown | not compared |
+| [C-0014](../claims/C-0014.md) | For compartments that inherit composition, the share of viable daughters equals (1 - 2^-m)^k for m copies of each of k essential kinds split at random | computation | computed | known | not compared |
+| [C-0015](../claims/C-0015.md) | Noise in copy number raises the copies a compartment lineage needs to keep itself by up to two, from about log2(k / ln 2) + 1 | computation | computed | unknown | not compared |
+| [C-0016](../claims/C-0016.md) | Under closure for its 20-million-year water age, Desulforudis should carry 6,000 to 60,000 core changes between Siberia and South Africa; 30 are observed | computation | computed | unknown | found in part |
+| [C-0017](../claims/C-0017.md) | A set of kinds that make each other can cross the threshold when no kind does alone: the threshold is the spectral radius of the next-generation matrix | computation | computed | known | not compared |
 
 ## 3. What is open
 
@@ -51,5 +56,5 @@ The questions this work has not settled, each with what would close it and what 
 | --- | --- | --- | --- | --- |
 | [Q-0003](../questions/Q-0003.md) | Which natural setting can carry the five measurements on one and the same unit? | open | data, field | For each candidate, a written measurement plan saying which of the five measurements is possible on one unit and at what cost, or why it is not. |
 | [Q-0004](../questions/Q-0004.md) | In a graded series from sterile brine to biofilm, does an additive production term or the multiplicative rate model of recurrent-abiogenesis fit better? | open | data | A graded series searched with one detector, the appearance rate of new units plotted against biological density with closure and fresh supply subtracted: a rate that rises from zero where p0 is zero favours the additive… |
-| [Q-0005](../questions/Q-0005.md) | What is the observable counterpart of the fidelity q in systems that inherit composition rather than sequence? | open | data | A definition of q from repeated readings of the same unit and its descendants, tested on the Project LIFE FR2 data, with the passive carry-over null. |
 | [Q-0007](../questions/Q-0007.md) | Which added observable separates R just below one from just above it: more readings per window, lower noise, the age distribution of the stock, or replicate settings? | open | data | For each candidate, the compiled fit study with that observable added and a prediction fixed first; the first that reaches 80 percent at both values with a cost that a real measurement could meet closes it for, and none… |
+| [Q-0008](../questions/Q-0008.md) | Do the Project LIFE vesicle data show the copy-number signature of compositional fidelity? | open | data | Fit the FR2 descendant readings with the copy-number model against the passive carry-over null of that project, with a prediction fixed first; a better fit of the copy-number model at stated noise closes it for, no diff… |

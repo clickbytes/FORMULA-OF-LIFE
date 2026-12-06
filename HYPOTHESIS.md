@@ -1,6 +1,6 @@
 # FORMULA-OF-LIFE: the hypothesis
 
-**Version:** 0.3.0
+**Version:** 0.4.0
 
 **Status:** a research programme, not a confirmed theory. Unpublished and not peer reviewed.
 
@@ -30,10 +30,11 @@ Written on 2026-12-06, before any measurement of a natural setting (D-0002):
 - **Production by existing material** (β): new material whose making depends on material already present; it includes copying, autocatalysis and rebuilding that keeps history.
 - **Closure**: a setting from which influx is excluded from a stated moment; it does not remove what was present before (recurrent-abiogenesis section 27).
 - **Self-maintaining**: persisting after supply and influx are removed.
+- **Fidelity for compositional inheritance** (D-0005): for a unit that inherits composition rather than sequence, q = (1 − 2^−m)^k, the share of daughters holding at least one copy of each of k essential kinds when m copies of each are split at random; measured by counting viable daughters.
 
 ## What remains
 
-1. Q-0007: which added observable separates R just below one from just above it; a longer window does not (C-0013). It decides whether the threshold itself can be tested.
-2. Q-0003: which natural setting can carry the measurements on one unit.
-3. Q-0004: additive or multiplicative production, on a graded series.
-4. Q-0005: the counterpart of fidelity for compositional inheritance.
+1. Q-0008: do the Project LIFE vesicle data show the copy-number signature of compositional fidelity? The first test on measured data.
+2. Q-0007: which added observable separates R just below one from just above it.
+3. Q-0003: which natural setting can carry the measurements on one unit.
+4. Q-0004: additive or multiplicative production, on a graded series.

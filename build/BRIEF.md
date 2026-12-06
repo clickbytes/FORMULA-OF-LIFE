@@ -2,19 +2,19 @@
 
 # Brief
 
-**Version 0.3.0** · a research programme, not peer reviewed
+**Version 0.4.0** · a research programme, not peer reviewed
 
 The state of the project in computed numbers, for a reviewer or an agent that starts cold. Nothing here is typed by hand.
 
 | | |
 | --- | --- |
-| Claims | 13: 3 assumed, 1 reported, 9 computed |
-| Questions | 4 open or proposed, of 7 |
-| Decisions | 4 in force, 0 superseded |
-| Iterations | 3: 3 closed |
-| Sources | 6: 6 extract |
+| Claims | 17: 3 assumed, 1 reported, 13 computed |
+| Questions | 4 open or proposed, of 8 |
+| Decisions | 5 in force, 0 superseded |
+| Iterations | 4: 4 closed |
+| Sources | 7: 7 extract |
 | Open tasks | 0, of which 0 wait for a decision or for someone outside |
-| Changes, by the way each cut | 4 against, 1 for, 1 neutral |
+| Changes, by the way each cut | 4 against, 2 for, 2 neutral |
 
 ## What has been overturned
 
@@ -35,6 +35,10 @@ Nothing yet.
 - [C-0011](../claims/C-0011.md) · computation, computed · When the true system saturates (production multiplied by 1 − (N + W)/K, K = 40) and the fitted model does not, the fitted R is biased downward: at a true R of 1.1 it falls below one in 99 of 100 replicates with all five designs of I-0001 (median 0.830), and a…
 - [C-0012](../claims/C-0012.md) · computation, computed · With saturation in the fitted model and the capacity K free, the medians of the fitted R are within 3 percent of the truth at R = 0.9 and 1.1, but each replicate lands on the correct side of one in only 68 percent (R = 0.9) and 71 percent (R = 1.1) of 100 rep…
 - [C-0013](../claims/C-0013.md) · computation, computed · With the saturating fitted model, all parameters free, ten readings after the drive cut and 1,000 replicates per condition, the share of replicates on the correct side of one with all five designs rises from 0.658 (R = 0.9) and 0.669 (R = 1.1) at a window of…
+- [C-0014](../claims/C-0014.md) · computation, computed · When copies of each of k essential kinds are made up to m before division and each copy goes to either daughter with probability 1/2, the share of daughters holding every kind is (1 − 2^−m)^k: a simulation of 200,000 divisions per cell (k from 1 to 100, m fro…
+- [C-0015](../claims/C-0015.md) · computation, computed · For a lineage in which each viable compartment divides into two (R = 2q), the smallest copy number with q above 1/2 is 2, 2, 3, 4, 5, 7 and 8 for k = 1, 2, 5, 10, 20, 50 and 100 essential kinds, about log2(k / ln 2) + 1; when the copies before division are Po…
+- [C-0016](../claims/C-0016.md) · computation, computed · For Candidatus Desulforudis audaxviator, if the Siberian and South African populations had been closed for the 20-million-year water age, at the measured doubling time of 1 to 10 years and a typical rate of 0.003 mutations per genome per generation, their cor…
+- [C-0017](../claims/C-0017.md) · computation, computed · With several kinds of unit, the threshold R = 1 becomes the spectral radius of the next-generation matrix K (K[i][j] = new units of kind i made by one unit of kind j over its lifetime): two kinds that only make each other with entries 2.0 and 0.8 give 1.26 al…
 
 ## Open questions
 
@@ -42,8 +46,8 @@ Nothing yet.
 | --- | --- | --- | --- | --- |
 | [Q-0003](../questions/Q-0003.md) | Which natural setting can carry the five measurements on one and the same unit? | open | data, field | For each candidate, a written measurement plan saying which of the five measurements is possible on one unit and at what cost, or why it is not. |
 | [Q-0004](../questions/Q-0004.md) | In a graded series from sterile brine to biofilm, does an additive production term or the multiplicative rate model of recurrent-abiogenesis fit better? | open | data | A graded series searched with one detector, the appearance rate of new units plotted against biological density with closure and fresh supply subtracted: a rate that rises from zero where p0 is zero favours the additive… |
-| [Q-0005](../questions/Q-0005.md) | What is the observable counterpart of the fidelity q in systems that inherit composition rather than sequence? | open | data | A definition of q from repeated readings of the same unit and its descendants, tested on the Project LIFE FR2 data, with the passive carry-over null. |
 | [Q-0007](../questions/Q-0007.md) | Which added observable separates R just below one from just above it: more readings per window, lower noise, the age distribution of the stock, or replicate settings? | open | data | For each candidate, the compiled fit study with that observable added and a prediction fixed first; the first that reaches 80 percent at both values with a cost that a real measurement could meet closes it for, and none… |
+| [Q-0008](../questions/Q-0008.md) | Do the Project LIFE vesicle data show the copy-number signature of compositional fidelity? | open | data | Fit the FR2 descendant readings with the copy-number model against the passive carry-over null of that project, with a prediction fixed first; a better fit of the copy-number model at stated noise closes it for, no diff… |
 
 ## Iterations under way
 
@@ -55,6 +59,7 @@ Nothing.
 
 ## Latest released changes
 
-**0.3.0 (2026-12-07)**
+**0.4.0 (2026-12-07)**
 
-- [against] A longer window after the drive cut does not test the threshold: the share of replicates on the correct side of one rises to 79 and 74 percent at 12 lifetimes and stays there at 24 (C-0013). The falsifier stays as narrowed (D-0004); the next route is another observable (Q-0007). The fit study is now compiled (`simulations/fitcore`, CPU threads and CUDA), about 650 times faster than the Python reference.
+- [for] Fidelity for compositional inheritance is defined by copy number, q = (1 − 2^−m)^k (D-0005), confirmed by simulation within 0.0028 (C-0014); a compartment lineage needs about log2(k / ln 2) + 1 copies of each essential kind, and up to two more when copy number is noisy (C-0015). One prediction failed at a tie (k = 1, R = 1 exactly), recorded as read after the result.
+- [neutral] Three research threads enter as exploratory results: the distant-siblings calibration of Desulforudis (C-0016), the next-generation matrix and the budget of R (C-0017), and a compile check of the CUDA backend for sm_86 (162 registers, no spills; not yet run).

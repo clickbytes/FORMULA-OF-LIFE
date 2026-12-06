@@ -12,7 +12,17 @@ simulations/fitcore/build/fitcore --reps 100 --sat 1 --window 30 --out results.j
 simulations/fitcore/build/fitcore_cuda --reps 10000 --sat 1 --window 120 --out results.json # GPU, if built
 ```
 
-The CUDA target is built only when CMake finds a CUDA compiler. The default architecture is 86 (RTX 30xx, such as the author's 3070 Ti). Override it with `-DCMAKE_CUDA_ARCHITECTURES=...`. The CUDA backend has not been compiled or run yet, because the machine this was written on has no NVIDIA GPU. Its first run must reproduce the CPU results within sampling error before it is used.
+The CUDA target is built only when CMake finds a CUDA compiler. The default architecture is 86 (RTX 30xx, such as the author's 3070 Ti). Override it with `-DCMAKE_CUDA_ARCHITECTURES=...`. The CUDA backend has been **compiled but never run**. The machine this was written on has only Intel graphics.
+
+`tools/check_cuda_compile.sh` builds it for sm_86 without nvcc and without a GPU. It uses clang's CUDA front end plus the headers, ptxas and libdevice from PyPI wheels. On 2026-12-07 the kernel `fol::k_replicates` compiled to PTX and sm_86 machine code with these figures:
+
+- 162 registers;
+- a 2,896-byte stack frame;
+- no spills.
+
+The host side compiled as well. With 162 registers at most about 400 threads stay resident per multiprocessor, so the GPU pays off at thousands of replicates, not hundreds. The large stack comes from the per-thread Nelder–Mead simplex and the observation buffers.
+
+Before the GPU results are used, its first run on a CUDA machine must reproduce the CPU results within sampling error.
 
 ## What is checked
 
