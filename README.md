@@ -16,9 +16,8 @@ The full formulation, with what is assumed and what would refute it, is in [`HYP
 ## What is happening now
 
 - No iteration has been closed yet.
-- Recommended next: [Q-0001](questions/Q-0001.md) What is the hypothesis, stated so that an observation could refute it?
-  - Needs: author
-  - To be worked on the branch `version/0.1`
+- Under way: [I-0001](iterations/I-0001.md) Is the balance equation refutable: are its decisive parameters identifiable from designed measurements? · planned · on the branch `version/0.1`
+- No question is open to be taken next.
 
 ## What has been overturned
 
