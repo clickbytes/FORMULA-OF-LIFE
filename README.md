@@ -11,7 +11,7 @@ The full formulation, with what is assumed and what would refute it, is in [`HYP
 
 ## State
 
-**Version 0.1.0**, released 2026-12-06.
+**Version 0.2.0**, in progress, draft: this is not a release. The last released version is 0.1.0, on 2026-12-06.
 
 ## What is happening now
 
@@ -19,9 +19,10 @@ The full formulation, with what is assumed and what would refute it, is in [`HYP
   - Question: [Q-0001](questions/Q-0001.md) What is the hypothesis, stated so that an observation could refute it?
   - Decision: C-0008, C-0009 and C-0010 are recorded as computed, C-0004 to C-0007 from the inventory, C-0001 to C-0003 as assumptions.
   - Direction of its changes: against
-- Recommended next: [Q-0002](questions/Q-0002.md) Does the falsifier survive realistic noise, a saturating stock and unknown pool parameters, tested by fitting simulated data?
-  - Needs: data
-  - To be worked on the branch `version/0.2`
+- Under way: [I-0002](iterations/I-0002.md) Does the falsifier of D-0002 survive fitting simulated noisy data with saturation and all parameters free? · running · on the branch `version/0.2`
+- Recommended next: [Q-0003](questions/Q-0003.md) Which natural setting can carry the five measurements on one and the same unit?
+  - Needs: data, field
+  - To be worked on the branch `version/0.3`
 
 ## What has been overturned
 
