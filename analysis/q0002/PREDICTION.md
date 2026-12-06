@@ -53,3 +53,22 @@ Predictions:
 8. Without the stock and closure (D2+D3+D4) the correct-side rate at R = 1.1 is lower than with all five.
 
 Decision rule: if 5 holds, the falsifier of D-0002 can be kept with the fitted model changed to the saturating form; if it fails, the threshold near one is not identifiable from these five measurements in this window even with the right model, and the falsifier needs another observable.
+
+## Second run: result (100 replicates per condition, finished 2026-12-07)
+
+The run completed all four conditions but could not write `results_sat.json`: the working copy had been switched to another branch while it ran, so the folder was missing at the end. The four summary lines it printed are kept in `results_sat_log.txt`; the percentiles of R_hat were not printed and are lost. Rerun with `python analysis/q0002/fit_study.py 100 sat` to regenerate the file.
+
+| True R | Designs | Median R_hat | Correct side | Relative spread of r | K median (true 40) |
+| --- | --- | --- | --- | --- | --- |
+| 0.9 | all five | 0.878 | 0.68 | 0.36 | 41.8 |
+| 0.9 | D2+D3+D4 | 0.897 | 0.63 | 0.30 | 37.0 |
+| 1.1 | all five | 1.120 | 0.71 | 0.26 | 36.5 |
+| 1.1 | D2+D3+D4 | 1.096 | 0.70 | 0.32 | 39.4 |
+
+Against the predictions:
+5. **Failed.** The correct side is reached in 68 and 71 percent of replicates with all five designs, not at least 80.
+6. **Held.** The medians are within 3 percent of the truth: the bias of the first run came from the missing saturation term.
+7. **Failed in part.** K is centred near the truth in every condition, but its relative spread is above 0.5 at both true values, not only at R = 0.9.
+8. **Failed.** Without the stock and closure the correct-side rate at R = 1.1 is 0.70, against 0.71 with all five: no difference in this window.
+
+By the decision rule fixed before the run: the threshold near one is not identifiable from these five measurements in this window even with the right model, and the falsifier of D-0002 needs another observable or a longer window. The rate r is the weak parameter (spread 0.26 to 0.36); fidelity and lifetime are recovered well (0.04 and 0.10).
