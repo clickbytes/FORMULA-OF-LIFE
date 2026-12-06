@@ -6,7 +6,7 @@ Generated from the task records in `tasks/`. A task is made with `python researc
 
 ## Needs a decision
 
-- [T-0002](tasks/T-0002.md) · Offer the additive production term to recurrent-abiogenesis as a proposal under its decision D0020 · needs author · raised in 0.1.0
+Nothing.
 
 ## Work the project can do unaided
 
@@ -22,4 +22,4 @@ Nothing.
 
 ## Closed
 
-1 done.
+2 done.

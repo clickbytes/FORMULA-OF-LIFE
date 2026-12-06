@@ -2,19 +2,19 @@
 
 # Brief
 
-**Version 0.1.0** · a research programme, not peer reviewed
+**Version 0.2.0** · a research programme, not peer reviewed
 
 The state of the project in computed numbers, for a reviewer or an agent that starts cold. Nothing here is typed by hand.
 
 | | |
 | --- | --- |
-| Claims | 10: 3 assumed, 1 reported, 6 computed |
-| Questions | 4 open or proposed, of 5 |
-| Decisions | 2 in force, 0 superseded |
-| Iterations | 1: 1 closed |
+| Claims | 12: 3 assumed, 1 reported, 8 computed |
+| Questions | 4 open or proposed, of 6 |
+| Decisions | 3 in force, 0 superseded |
+| Iterations | 2: 2 closed |
 | Sources | 6: 6 extract |
-| Open tasks | 1, of which 1 wait for a decision or for someone outside |
-| Changes, by the way each cut | 2 against, 1 for, 1 neutral |
+| Open tasks | 0, of which 0 wait for a decision or for someone outside |
+| Changes, by the way each cut | 3 against, 1 for, 1 neutral |
 
 ## What has been overturned
 
@@ -32,15 +32,17 @@ Nothing yet.
 - [C-0008](../claims/C-0008.md) · computation, computed · In the test model of I-0001 with supply and influx known, a lifetime clock (D2), a series after the drive is cut (D3) and repeated readings of one unit's descendants (D4) identify r, q and τ with relative standard errors below 50 percent at R = 0.5, 0.9, 1.1…
 - [C-0009](../claims/C-0009.md) · computation, computed · In the test model of I-0001 with supply J and influx I unknown, the standard error of log R from D2 + D3 + D4 is 1.8 at R = 0.9 and 0.7 at R = 1.1, so R just below and just above one cannot be told apart; with the stock (D1) and closure (D5) added it is 0.08…
 - [C-0010](../claims/C-0010.md) · computation, computed · In the test model of I-0001, a stock that counts the material copied with errors (D1) together with the clock and the drive-cut series separates r from q without repeated readings; without the stock (D2 + D3 only) r and q stay confounded and only their produc…
+- [C-0011](../claims/C-0011.md) · computation, computed · When the true system saturates (production multiplied by 1 − (N + W)/K, K = 40) and the fitted model does not, the fitted R is biased downward: at a true R of 1.1 it falls below one in 99 of 100 replicates with all five designs of I-0001 (median 0.830), and a…
+- [C-0012](../claims/C-0012.md) · computation, computed · With saturation in the fitted model and the capacity K free, the medians of the fitted R are within 3 percent of the truth at R = 0.9 and 1.1, but each replicate lands on the correct side of one in only 68 percent (R = 0.9) and 71 percent (R = 1.1) of 100 rep…
 
 ## Open questions
 
 | Id | Question | Status | Needs | What would close it |
 | --- | --- | --- | --- | --- |
-| [Q-0002](../questions/Q-0002.md) | Does the falsifier survive realistic noise, a saturating stock and unknown pool parameters, tested by fitting simulated data? | open | data | Simulate the five measurements with noise from a model with a carrying capacity, fit all parameters by maximum likelihood many times, and report how often R = 0.9 and R = 1.1 are told apart. Closed either way by that ra… |
 | [Q-0003](../questions/Q-0003.md) | Which natural setting can carry the five measurements on one and the same unit? | open | data, field | For each candidate, a written measurement plan saying which of the five measurements is possible on one unit and at what cost, or why it is not. |
 | [Q-0004](../questions/Q-0004.md) | In a graded series from sterile brine to biofilm, does an additive production term or the multiplicative rate model of recurrent-abiogenesis fit better? | open | data | A graded series searched with one detector, the appearance rate of new units plotted against biological density with closure and fresh supply subtracted: a rate that rises from zero where p0 is zero favours the additive… |
 | [Q-0005](../questions/Q-0005.md) | What is the observable counterpart of the fidelity q in systems that inherit composition rather than sequence? | open | data | A definition of q from repeated readings of the same unit and its descendants, tested on the Project LIFE FR2 data, with the passive carry-over null. |
+| [Q-0006](../questions/Q-0006.md) | Does a longer window after the drive cut, or another observable, separate R just below one from just above it? | open | data | Rerun the saturating fit study with windows of 6 and 12 lifetimes and with an added age-distribution observable, and report the share of replicates on the correct side of one. At least 80 percent at R = 0.9 and 1.1 clos… |
 
 ## Iterations under way
 
@@ -48,13 +50,10 @@ None.
 
 ## What waits for a decision or for someone outside
 
-- [T-0002](../tasks/T-0002.md) · decide · needs author · Offer the additive production term to recurrent-abiogenesis as a proposal under its decision D0020
+Nothing.
 
 ## Latest released changes
 
-**0.1.0 (2026-12-06)**
+**0.2.0 (2026-12-07)**
 
-- [for] The first formulation (D-0002): one age-structured balance of organised material with production by existing material, and the origin of self-maintaining organisation as the crossing of R = r·q·τ above one in a setting closed to influx. Its decisive parameters are identifiable from five designed measurements (C-0008).
-- [against] Prediction 3 of I-0001 failed: a stock that counts error copies separates r from q without repeated readings (C-0010). And closure turned out to be necessary rather than optional: without it R near one is not identifiable (C-0009).
-- [against] The inventory of six lab projects finds 504 parameters of this balance, 48 measured, and no measured production by existing material for pre-life material in nature (C-0004, C-0005); the falsifier has no natural setting yet (Q-0003).
-- [neutral] The repository starts from the research boilerplate: records, one validator, generated views (D-0001). `main` is an index and each iteration is one branch `version/0.Y`; the README is compiled from the records and `VERSIONS.md` lists the released versions.
+- [against] A fit that leaves out saturation puts a system above threshold below it in 99 of 100 replicates (C-0011); with saturation the bias goes, but R = 0.9 and 1.1 are told apart in only 68 to 71 percent of replicates (C-0012). The falsifier of D-0002 is narrowed to settings whose measured R excludes one (D-0003); whether the threshold itself can be tested is Q-0006.

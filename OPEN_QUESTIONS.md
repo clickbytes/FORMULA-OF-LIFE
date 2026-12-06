@@ -4,12 +4,6 @@
 
 Generated from the question records in `questions/`: where the thinking forks, what would close each fork, and what it needs.
 
-## Q-0002 · Does the falsifier survive realistic noise, a saturating stock and unknown pool parameters, tested by fitting simulated data?
-
-**Status:** open · **Needs:** data · [record](questions/Q-0002.md)
-
-**What would close it.** Simulate the five measurements with noise from a model with a carrying capacity, fit all parameters by maximum likelihood many times, and report how often R = 0.9 and R = 1.1 are told apart. Closed either way by that rate.
-
 ## Q-0003 · Which natural setting can carry the five measurements on one and the same unit?
 
 **Status:** open · **Needs:** data, field · [record](questions/Q-0003.md)
@@ -28,6 +22,13 @@ Generated from the question records in `questions/`: where the thinking forks, w
 
 **What would close it.** A definition of q from repeated readings of the same unit and its descendants, tested on the Project LIFE FR2 data, with the passive carry-over null.
 
+## Q-0006 · Does a longer window after the drive cut, or another observable, separate R just below one from just above it?
+
+**Status:** open · **Needs:** data · [record](questions/Q-0006.md)
+
+**What would close it.** Rerun the saturating fit study with windows of 6 and 12 lifetimes and with an added age-distribution observable, and report the share of replicates on the correct side of one. At least 80 percent at R = 0.9 and 1.1 closes it for that design; below that for every design tried closes it the other way. The Python study takes about 20 minutes per condition set, so a compiled version (C++ with threads) is the first step.
+
 ## Settled
 
 - [Q-0001](questions/Q-0001.md) · What is the hypothesis, stated so that an observation could refute it? · answered by D-0002
+- [Q-0002](questions/Q-0002.md) · Does the falsifier survive realistic noise, a saturating stock and unknown pool parameters, tested by fitting simulated data? · answered by D-0003

@@ -1,6 +1,6 @@
 # FORMULA-OF-LIFE: the hypothesis
 
-**Version:** 0.1.0
+**Version:** 0.2.0
 
 **Status:** a research programme, not a confirmed theory. Unpublished and not peer reviewed.
 
@@ -20,7 +20,7 @@ Organised material of every kind the lab's projects study, from one-carbon compo
 
 Written on 2026-12-06, before any measurement of a natural setting (D-0002):
 
-- A setting closed to influx, with the stock, a lifetime clock, a series after the drive is cut and repeated readings of one unit's descendants measured on the same unit, in which a pattern persists after the drive is cut while the measured R is below one, or decays while R is above one.
+- A setting closed to influx, with the stock, a lifetime clock, a series after the drive is cut and repeated readings of one unit's descendants measured on the same unit, in which a pattern persists after the drive is cut while the measured R is below one, or decays while R is above one. Since D-0003 (2026-12-07) this counts only where the measured R and its interval exclude one, and the fit behind it carries saturation: near one the five measurements cannot yet decide (C-0012).
 - A demonstration that R near one cannot be identified even with closure and stock at realistic noise (Q-0002): the formulation would then have no falsifier and would be withdrawn.
 
 ## What is meant by the words
@@ -33,7 +33,7 @@ Written on 2026-12-06, before any measurement of a natural setting (D-0002):
 
 ## What remains
 
-1. Q-0002: does the falsifier survive fitting, saturation and free parameters? It needs only computation, and the falsifier stands or falls with it.
+1. Q-0006: can a longer window or another observable separate R just below one from just above it? It decides whether the threshold itself can be tested.
 2. Q-0003: which natural setting can carry the five measurements on one unit.
 3. Q-0004: additive or multiplicative production, on a graded series.
 4. Q-0005: the counterpart of fidelity for compositional inheritance.

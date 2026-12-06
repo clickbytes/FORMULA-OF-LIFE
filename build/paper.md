@@ -4,7 +4,7 @@
 
 Paweł Potępa
 
-**Version 0.1.0** · a research programme, not peer reviewed
+**Version 0.2.0** · a research programme, not peer reviewed
 
 ## Abstract
 
@@ -20,6 +20,7 @@ Paweł Potępa
 | --- | --- | --- |
 | [D-0001](../decisions/D-0001.md) | The project is kept as a research compendium of records, with one validator and generated views | 2026-12-03 |
 | [D-0002](../decisions/D-0002.md) | Adopt the balance equation with its threshold R = r q tau as the first formulation, with closure-based falsifiers | 2026-12-06 |
+| [D-0003](../decisions/D-0003.md) | The falsifier of D-0002 counts only where the measured R and its interval exclude one, and the fitted model must carry saturation | 2026-12-07 |
 
 ## 2. Claims and their evidence
 
@@ -37,6 +38,8 @@ Every claim of this paper is listed here with its type, its status, whether it w
 | [C-0008](../claims/C-0008.md) | With supply and influx known, a lifetime clock, a drive-cut series and repeated readings of one unit fix r, q and tau to within 50 percent at R from 0.5 to 2 | computation | computed | unknown | not compared |
 | [C-0009](../claims/C-0009.md) | With supply and influx unknown, R near 1 cannot be told from R below 1 unless the vessel is closed and the stock is measured | computation | computed | unknown | not compared |
 | [C-0010](../claims/C-0010.md) | A stock that counts error copies separates r from q without repeated readings, against the iteration's own prediction | computation | computed | unknown | not compared |
+| [C-0011](../claims/C-0011.md) | A fit that leaves out saturation puts a saturating system above threshold below it: true R 1.1 is fitted below one in 99 of 100 replicates | computation | computed | unknown | not compared |
+| [C-0012](../claims/C-0012.md) | With saturation in the fitted model the bias goes but the threshold stays blurred: R 0.9 and 1.1 are placed on the correct side of one in only 68 to 71 percent of replicates | computation | computed | unknown | not compared |
 
 ## 3. What is open
 
@@ -44,7 +47,7 @@ The questions this work has not settled, each with what would close it and what 
 
 | Id | Question | Status | Needs | What would close it |
 | --- | --- | --- | --- | --- |
-| [Q-0002](../questions/Q-0002.md) | Does the falsifier survive realistic noise, a saturating stock and unknown pool parameters, tested by fitting simulated data? | open | data | Simulate the five measurements with noise from a model with a carrying capacity, fit all parameters by maximum likelihood many times, and report how often R = 0.9 and R = 1.1 are told apart. Closed either way by that ra… |
 | [Q-0003](../questions/Q-0003.md) | Which natural setting can carry the five measurements on one and the same unit? | open | data, field | For each candidate, a written measurement plan saying which of the five measurements is possible on one unit and at what cost, or why it is not. |
 | [Q-0004](../questions/Q-0004.md) | In a graded series from sterile brine to biofilm, does an additive production term or the multiplicative rate model of recurrent-abiogenesis fit better? | open | data | A graded series searched with one detector, the appearance rate of new units plotted against biological density with closure and fresh supply subtracted: a rate that rises from zero where p0 is zero favours the additive… |
 | [Q-0005](../questions/Q-0005.md) | What is the observable counterpart of the fidelity q in systems that inherit composition rather than sequence? | open | data | A definition of q from repeated readings of the same unit and its descendants, tested on the Project LIFE FR2 data, with the passive carry-over null. |
+| [Q-0006](../questions/Q-0006.md) | Does a longer window after the drive cut, or another observable, separate R just below one from just above it? | open | data | Rerun the saturating fit study with windows of 6 and 12 lifetimes and with an added age-distribution observable, and report the share of replicates on the correct side of one. At least 80 percent at R = 0.9 and 1.1 clos… |

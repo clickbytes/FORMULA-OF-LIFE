@@ -6,6 +6,9 @@ Version numbers: `0.Y.Z`, where `Y` is the iteration and `Z` an erratum to it. W
 
 ## Unreleased
 
+## 0.2.0 (2026-12-07)
+
+- [against] A fit that leaves out saturation puts a system above threshold below it in 99 of 100 replicates (C-0011); with saturation the bias goes, but R = 0.9 and 1.1 are told apart in only 68 to 71 percent of replicates (C-0012). The falsifier of D-0002 is narrowed to settings whose measured R excludes one (D-0003); whether the threshold itself can be tested is Q-0006.
 ## 0.1.0 (2026-12-06)
 
 - [for] The first formulation (D-0002): one age-structured balance of organised material with production by existing material, and the origin of self-maintaining organisation as the crossing of R = r·q·τ above one in a setting closed to influx. Its decisive parameters are identifiable from five designed measurements (C-0008).
