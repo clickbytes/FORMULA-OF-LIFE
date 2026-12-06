@@ -1,0 +1,4 @@
+R=0.9 all five  median R_hat 0.878  correct side 0.68  spread r 0.36 q 0.04 tau 0.11 J 0.64 u 1.07 tauP 0.74  K median 41.8 spread 1.13
+R=0.9 D2+D3+D4  median R_hat 0.897  correct side 0.63  spread r 0.30 q 0.04 tau 0.11 J 0.57 u 0.70 tauP 1.11  K median 37.0 spread 0.98
+R=1.1 all five  median R_hat 1.120  correct side 0.71  spread r 0.26 q 0.04 tau 0.10 J 0.61 u 1.16 tauP 1.28  K median 36.5 spread 0.78
+R=1.1 D2+D3+D4  median R_hat 1.096  correct side 0.70  spread r 0.32 q 0.04 tau 0.10 J 0.65 u 0.85 tauP 0.86  K median 39.4 spread 0.72
