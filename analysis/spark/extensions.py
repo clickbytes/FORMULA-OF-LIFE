@@ -36,6 +36,17 @@ def poisson_tail(mean, n):
     return max(0.0, 1 - cdf)
 
 
+
+def _round(x, digits=10):
+    """Round floats to `digits` significant digits, so that saved results do not depend on the platform's last bit."""
+    if isinstance(x, float):
+        return float("%.*g" % (digits, x))
+    if isinstance(x, dict):
+        return {k: _round(v, digits) for k, v in x.items()}
+    if isinstance(x, list):
+        return [_round(v, digits) for v in x]
+    return x
+
 def main():
     out = {}
 
@@ -87,7 +98,7 @@ def main():
         "rule": "one founder in a linear birth-death process with R > 1 establishes with probability 1 - 1/R (recalled result)",
         "by_R": {str(R): max(0.0, 1 - 1 / R) for R in (0.9, 1.0, 1.1, 1.5, 2, 10)},
     }
-    OUT.write_text(json.dumps(out, indent=1, sort_keys=True), encoding="utf-8")
+    OUT.write_text(json.dumps(_round(out), indent=1, sort_keys=True), encoding="utf-8")
     c = out["cooperation"]
     print("cooperation: alone %.2f | cross only %.2f | weak self + weak cross %.2f | cycle of 4 with one weak link %.2f" % (
         c["self_copiers_alone"]["rho"], c["two_that_make_each_other"]["rho"], c["weak_self_plus_weak_cross"]["rho"], c["cycle_of_4_with_one_weak_link"]))

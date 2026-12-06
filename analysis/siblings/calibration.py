@@ -18,6 +18,17 @@ c = {k: v["value"] for k, v in D["desulforudis"].items()}
 MU_GENOME = D["recalled"]["mutations_per_genome_per_generation"]["value"]
 
 
+
+def _round(x, digits=10):
+    """Round floats to `digits` significant digits, so that saved results do not depend on the platform's last bit."""
+    if isinstance(x, float):
+        return float("%.*g" % (digits, x))
+    if isinstance(x, dict):
+        return {k: _round(v, digits) for k, v in x.items()}
+    if isinstance(x, list):
+        return [_round(v, digits) for v in x]
+    return x
+
 def main():
     out = {}
     # 1. Reproduce the published ages from the published counts and the borrowed rate: T = SNPs / (length * rate).
@@ -50,7 +61,7 @@ def main():
     out["r_times_tau"] = {k: [r[0] * v[0], r[1] * v[1]] for k, v in c["protein_turnover_yr"].items()}
     # 6. Fidelity per generation implied by the recalled genome rate: the share of copies with no change at all.
     out["q_exact_copy_recalled"] = math.exp(-MU_GENOME)
-    (ROOT / "analysis" / "siblings" / "results.json").write_text(json.dumps(out, indent=1, sort_keys=True), encoding="utf-8")
+    (ROOT / "analysis" / "siblings" / "results.json").write_text(json.dumps(_round(out), indent=1, sort_keys=True), encoding="utf-8")
     for k, v in out.items():
         print("%-42s %s" % (k, v))
 

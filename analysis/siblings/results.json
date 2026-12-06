@@ -1,6 +1,6 @@
 {
- "age_core_recomputed_yr": 3218.8841201716737,
- "age_variable_recomputed_yr": 3110481.8370868545,
+ "age_core_recomputed_yr": 3218.88412,
+ "age_variable_recomputed_yr": 3110481.837,
  "core_deficit_factor": [
   200.0,
   2000.0
@@ -10,32 +10,32 @@
   60000.0
  ],
  "core_snps_observed": 30,
- "density_ratio_variable_to_core": 966.3230240549829,
+ "density_ratio_variable_to_core": 966.3230241,
  "generations_if_closed_for_water_age": [
   2000000.0,
   20000000.0
  ],
  "generations_since_separation": {
   "core": 10000.0,
-  "variable": 9663230.240549829
+  "variable": 9663230.241
  },
  "mu_site_per_generation_recalled": 1.5e-09,
- "q_exact_copy_recalled": 0.997004495503373,
+ "q_exact_copy_recalled": 0.9970044955,
  "r_per_yr_lower_bounds": [
-  0.06931471805599453,
-  0.6931471805599453
+  0.06931471806,
+  0.6931471806
  ],
  "r_times_tau": {
   "1 km, 27 C": [
-   6.169009906983513,
-   61.69009906983513
+   6.169009907,
+   61.69009907
   ],
   "3 km, 54 C": [
-   0.06931471805599453,
-   1.3862943611198906
+   0.06931471806,
+   1.386294361
   ]
  },
- "variable_region_implied_doubling_yr": 2.069701280227596,
+ "variable_region_implied_doubling_yr": 2.06970128,
  "way_out_doubling_time_yr": 2000.0,
  "way_out_fidelity_gain": [
   200.0,
