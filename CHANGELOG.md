@@ -6,6 +6,8 @@ Version numbers: `0.Y.Z`, where `Y` is the iteration and `Z` an erratum to it. W
 
 ## Unreleased
 
+## 0.4.0 (2026-12-07)
+
 - [for] Fidelity for compositional inheritance is defined by copy number, q = (1 − 2^−m)^k (D-0005), confirmed by simulation within 0.0028 (C-0014); a compartment lineage needs about log2(k / ln 2) + 1 copies of each essential kind, and up to two more when copy number is noisy (C-0015). One prediction failed at a tie (k = 1, R = 1 exactly), recorded as read after the result.
 - [neutral] Three research threads enter as exploratory results: the distant-siblings calibration of Desulforudis (C-0016), the next-generation matrix and the budget of R (C-0017), and a compile check of the CUDA backend for sm_86 (162 registers, no spills; not yet run).
 ## 0.3.0 (2026-12-07)

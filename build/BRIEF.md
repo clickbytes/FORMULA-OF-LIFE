@@ -59,6 +59,7 @@ Nothing.
 
 ## Latest released changes
 
-**0.3.0 (2026-12-07)**
+**0.4.0 (2026-12-07)**
 
-- [against] A longer window after the drive cut does not test the threshold: the share of replicates on the correct side of one rises to 79 and 74 percent at 12 lifetimes and stays there at 24 (C-0013). The falsifier stays as narrowed (D-0004); the next route is another observable (Q-0007). The fit study is now compiled (`simulations/fitcore`, CPU threads and CUDA), about 650 times faster than the Python reference.
+- [for] Fidelity for compositional inheritance is defined by copy number, q = (1 − 2^−m)^k (D-0005), confirmed by simulation within 0.0028 (C-0014); a compartment lineage needs about log2(k / ln 2) + 1 copies of each essential kind, and up to two more when copy number is noisy (C-0015). One prediction failed at a tie (k = 1, R = 1 exactly), recorded as read after the result.
+- [neutral] Three research threads enter as exploratory results: the distant-siblings calibration of Desulforudis (C-0016), the next-generation matrix and the budget of R (C-0017), and a compile check of the CUDA backend for sm_86 (162 registers, no spills; not yet run).
