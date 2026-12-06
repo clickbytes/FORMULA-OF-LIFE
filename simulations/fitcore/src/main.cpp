@@ -40,11 +40,14 @@ int main(int argc, char** argv) {
         int ok = 0;
         for (double x : R) ok += (x > 1) == (conds[k].R > 1);
         double med = pct(R, 0.5), lo = pct(R, 0.16), hi = pct(R, 0.84);
-        printf("R=%.1f %-9s median R_hat %.3f [%.3f, %.3f] correct side %.2f  (%.1f s)\n", conds[k].R, conds[k].designs_label.c_str(),
-               med, lo, hi, (double)ok / reps, secs);
+        std::vector<double> r;
+        for (auto& x : res) r.push_back(x.p[RR]);
+        double rmed = pct(r, 0.5), rspread = (pct(r, 0.84) - pct(r, 0.16)) / (2 * rmed);
+        printf("R=%.1f %-9s median R_hat %.3f [%.3f, %.3f] correct side %.3f  spread r %.3f  (%.1f s)\n", conds[k].R,
+               conds[k].designs_label.c_str(), med, lo, hi, (double)ok / reps, rspread, secs);
         fflush(stdout);
-        fprintf(f, "  {\"R\": %g, \"designs\": \"%s\", \"median_R_hat\": %.6g, \"p16\": %.6g, \"p84\": %.6g, \"correct_side\": %.6g, \"seconds\": %.3f}%s\n",
-                conds[k].R, conds[k].designs_label.c_str(), med, lo, hi, (double)ok / reps, secs, k < 3 ? "," : "");
+        fprintf(f, "  {\"R\": %g, \"designs\": \"%s\", \"median_R_hat\": %.6g, \"p16\": %.6g, \"p84\": %.6g, \"correct_side\": %.6g, \"rel_spread_r\": %.6g, \"seconds\": %.3f}%s\n",
+                conds[k].R, conds[k].designs_label.c_str(), med, lo, hi, (double)ok / reps, rspread, secs, k < 3 ? "," : "");
     }
     fprintf(f, " ]\n}\n");
     fclose(f);

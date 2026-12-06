@@ -8,13 +8,13 @@ The state of the project in computed numbers, for a reviewer or an agent that st
 
 | | |
 | --- | --- |
-| Claims | 12: 3 assumed, 1 reported, 8 computed |
-| Questions | 4 open or proposed, of 6 |
-| Decisions | 3 in force, 0 superseded |
-| Iterations | 3: 1 running, 2 closed |
+| Claims | 13: 3 assumed, 1 reported, 9 computed |
+| Questions | 4 open or proposed, of 7 |
+| Decisions | 4 in force, 0 superseded |
+| Iterations | 3: 3 closed |
 | Sources | 6: 6 extract |
 | Open tasks | 0, of which 0 wait for a decision or for someone outside |
-| Changes, by the way each cut | 3 against, 1 for, 1 neutral |
+| Changes, by the way each cut | 4 against, 1 for, 1 neutral |
 
 ## What has been overturned
 
@@ -34,6 +34,7 @@ Nothing yet.
 - [C-0010](../claims/C-0010.md) · computation, computed · In the test model of I-0001, a stock that counts the material copied with errors (D1) together with the clock and the drive-cut series separates r from q without repeated readings; without the stock (D2 + D3 only) r and q stay confounded and only their produc…
 - [C-0011](../claims/C-0011.md) · computation, computed · When the true system saturates (production multiplied by 1 − (N + W)/K, K = 40) and the fitted model does not, the fitted R is biased downward: at a true R of 1.1 it falls below one in 99 of 100 replicates with all five designs of I-0001 (median 0.830), and a…
 - [C-0012](../claims/C-0012.md) · computation, computed · With saturation in the fitted model and the capacity K free, the medians of the fitted R are within 3 percent of the truth at R = 0.9 and 1.1, but each replicate lands on the correct side of one in only 68 percent (R = 0.9) and 71 percent (R = 1.1) of 100 rep…
+- [C-0013](../claims/C-0013.md) · computation, computed · With the saturating fitted model, all parameters free, ten readings after the drive cut and 1,000 replicates per condition, the share of replicates on the correct side of one with all five designs rises from 0.658 (R = 0.9) and 0.669 (R = 1.1) at a window of…
 
 ## Open questions
 
@@ -42,11 +43,11 @@ Nothing yet.
 | [Q-0003](../questions/Q-0003.md) | Which natural setting can carry the five measurements on one and the same unit? | open | data, field | For each candidate, a written measurement plan saying which of the five measurements is possible on one unit and at what cost, or why it is not. |
 | [Q-0004](../questions/Q-0004.md) | In a graded series from sterile brine to biofilm, does an additive production term or the multiplicative rate model of recurrent-abiogenesis fit better? | open | data | A graded series searched with one detector, the appearance rate of new units plotted against biological density with closure and fresh supply subtracted: a rate that rises from zero where p0 is zero favours the additive… |
 | [Q-0005](../questions/Q-0005.md) | What is the observable counterpart of the fidelity q in systems that inherit composition rather than sequence? | open | data | A definition of q from repeated readings of the same unit and its descendants, tested on the Project LIFE FR2 data, with the passive carry-over null. |
-| [Q-0006](../questions/Q-0006.md) | Does a longer window after the drive cut, or another observable, separate R just below one from just above it? | open | data | Rerun the saturating fit study with windows of 6 and 12 lifetimes and with an added age-distribution observable, and report the share of replicates on the correct side of one. At least 80 percent at R = 0.9 and 1.1 clos… |
+| [Q-0007](../questions/Q-0007.md) | Which added observable separates R just below one from just above it: more readings per window, lower noise, the age distribution of the stock, or replicate settings? | open | data | For each candidate, the compiled fit study with that observable added and a prediction fixed first; the first that reaches 80 percent at both values with a cost that a real measurement could meet closes it for, and none… |
 
 ## Iterations under way
 
-- [I-0003](../iterations/I-0003.md) · running · Does a longer window after the drive cut separate R just below one from just above it? · on Q-0006
+None.
 
 ## What waits for a decision or for someone outside
 
