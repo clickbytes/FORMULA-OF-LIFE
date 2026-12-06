@@ -4,12 +4,30 @@
 
 Generated from the question records in `questions/`: where the thinking forks, what would close each fork, and what it needs.
 
-## Q-0001 · What is the hypothesis, stated so that an observation could refute it?
+## Q-0002 · Does the falsifier survive realistic noise, a saturating stock and unknown pool parameters, tested by fitting simulated data?
 
-**Status:** proposed · **Needs:** author · [record](questions/Q-0001.md)
+**Status:** open · **Needs:** data · [record](questions/Q-0002.md)
 
-**What would close it.** A formulation in HYPOTHESIS.md with its assumptions recorded as claims of type `assumption`, at least one claim that carries a filled `What would end it`, and a decision that adopts the formulation. It is closed by naming that decision in `answered_by`.
+**What would close it.** Simulate the five measurements with noise from a model with a carrying capacity, fit all parameters by maximum likelihood many times, and report how often R = 0.9 and R = 1.1 are told apart. Closed either way by that rate.
+
+## Q-0003 · Which natural setting can carry the five measurements on one and the same unit?
+
+**Status:** open · **Needs:** data, field · [record](questions/Q-0003.md)
+
+**What would close it.** For each candidate, a written measurement plan saying which of the five measurements is possible on one unit and at what cost, or why it is not.
+
+## Q-0004 · In a graded series from sterile brine to biofilm, does an additive production term or the multiplicative rate model of recurrent-abiogenesis fit better?
+
+**Status:** open · **Needs:** data · [record](questions/Q-0004.md)
+
+**What would close it.** A graded series searched with one detector, the appearance rate of new units plotted against biological density with closure and fresh supply subtracted: a rate that rises from zero where p0 is zero favours the additive term.
+
+## Q-0005 · What is the observable counterpart of the fidelity q in systems that inherit composition rather than sequence?
+
+**Status:** open · **Needs:** data · [record](questions/Q-0005.md)
+
+**What would close it.** A definition of q from repeated readings of the same unit and its descendants, tested on the Project LIFE FR2 data, with the passive carry-over null.
 
 ## Settled
 
-None yet.
+- [Q-0001](questions/Q-0001.md) · What is the hypothesis, stated so that an observation could refute it? · answered by D-0002

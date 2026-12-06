@@ -15,6 +15,13 @@ How a reader reproduces each number. Every calculation the records or the manusc
 
 One table row per calculation, with these columns: the claim, the script, its inputs, the command, and what a run verifies.
 
+| Claim | Script | Inputs | Command | What a run verifies |
+| --- | --- | --- | --- | --- |
+| C-0004, C-0005 | `analysis/balance_inventory.py` | `data/inventories/params_*.json` (read at the commits named in S-0001 to S-0005; file paths inside are written `repository:path`), `data/beta_classification.json` | `python analysis/balance_inventory.py` | regenerates `analysis/results/balance_params.json`; `tests/test_inventory.py` compares it with the saved file and checks the counts |
+| C-0006, C-0007 | `analysis/balance_model.py` | the axes of C-0003, written in the script; the concentrations of S-0001 section 25 | `python analysis/balance_model.py` | regenerates `analysis/results/balance_model.json`; `tests/test_inventory.py` checks the three levels and the gap |
+| C-0008, C-0009, C-0010 | `analysis/identifiability.py` | none: synthetic values fixed in I-0001 | `python analysis/identifiability.py` | regenerates `analysis/results/identifiability.csv` and `identifiability_null.csv`; `tests/test_identifiability.py` compares them and checks the decision rule of I-0001 |
+| none (the maquette) | `analysis/maquette_data.py` | `analysis/results/*`, `data/beta_classification.json`, the constants of `analysis/identifiability.py` | `python analysis/maquette_data.py` | regenerates `maquette/data.js`; `tests/test_maquette.py` compares it. Open `maquette/index.html` in a browser; it needs no server and no network |
+
 
 ## Simulations
 
