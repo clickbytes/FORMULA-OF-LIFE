@@ -8,13 +8,13 @@ The state of the project in computed numbers, for a reviewer or an agent that st
 
 | | |
 | --- | --- |
-| Claims | 17: 3 assumed, 1 reported, 13 computed |
-| Questions | 4 open or proposed, of 8 |
-| Decisions | 5 in force, 0 superseded |
-| Iterations | 5: 1 running, 4 closed |
+| Claims | 19: 3 assumed, 1 reported, 15 computed |
+| Questions | 4 open or proposed, of 9 |
+| Decisions | 6 in force, 0 superseded |
+| Iterations | 5: 5 closed |
 | Sources | 7: 7 extract |
 | Open tasks | 0, of which 0 wait for a decision or for someone outside |
-| Changes, by the way each cut | 4 against, 2 for, 3 neutral |
+| Changes, by the way each cut | 4 against, 2 for, 4 neutral |
 
 ## What has been overturned
 
@@ -39,6 +39,8 @@ Nothing yet.
 - [C-0015](../claims/C-0015.md) · computation, computed · For a lineage in which each viable compartment divides into two (R = 2q), the smallest copy number with q above 1/2 is 2, 2, 3, 4, 5, 7 and 8 for k = 1, 2, 5, 10, 20, 50 and 100 essential kinds, about log2(k / ln 2) + 1; when the copies before division are Po…
 - [C-0016](../claims/C-0016.md) · computation, computed · For Candidatus Desulforudis audaxviator, if the Siberian and South African populations had been closed for the 20-million-year water age, at the measured doubling time of 1 to 10 years and a typical rate of 0.003 mutations per genome per generation, their cor…
 - [C-0017](../claims/C-0017.md) · computation, computed · With several kinds of unit, the threshold R = 1 becomes the spectral radius of the next-generation matrix K (K[i][j] = new units of kind i made by one unit of kind j over its lifetime): two kinds that only make each other with entries 2.0 and 0.8 give 1.26 al…
+- [C-0018](../claims/C-0018.md) · computation, computed · In the Project LIFE FR2 data (960 donor-to-recipient transfers per arm, generations 1 to 10), the recipient's final absorbance given its donor's is described better by a mixture than by a regression with heavy-tailed noise. In the mixture, a share of 0.726 (a…
+- [C-0019](../claims/C-0019.md) · computation, computed · The donor-independent component of C-0018 does not lie at the background of fresh wells. Generation-0 wells have a median of 0.097 (D) and 0.091 (S). The donor-independent level is 0.441 and 0.512, and the 5th percentile of all recipient readings is 0.252 and…
 
 ## Open questions
 
@@ -47,11 +49,11 @@ Nothing yet.
 | [Q-0003](../questions/Q-0003.md) | Which natural setting can carry the five measurements on one and the same unit? | open | data, field | For each candidate, a written measurement plan saying which of the five measurements is possible on one unit and at what cost, or why it is not. |
 | [Q-0004](../questions/Q-0004.md) | In a graded series from sterile brine to biofilm, does an additive production term or the multiplicative rate model of recurrent-abiogenesis fit better? | open | data | A graded series searched with one detector, the appearance rate of new units plotted against biological density with closure and fresh supply subtracted: a rate that rises from zero where p0 is zero favours the additive… |
 | [Q-0007](../questions/Q-0007.md) | Which added observable separates R just below one from just above it: more readings per window, lower noise, the age distribution of the stock, or replicate settings? | open | data | For each candidate, the compiled fit study with that observable added and a prediction fixed first; the first that reaches 80 percent at both values with a cost that a real measurement could meet closes it for, and none… |
-| [Q-0008](../questions/Q-0008.md) | Do the Project LIFE vesicle data show the copy-number signature of compositional fidelity? | open | data | Fit the FR2 descendant readings with the copy-number model against the passive carry-over null of that project, with a prediction fixed first; a better fit of the copy-number model at stated noise closes it for, no diff… |
+| [Q-0009](../questions/Q-0009.md) | What sets the share of FR2 transfers that lose donor dependence: transfer volume, pre-feed reading, plate position or generation? | open | data | Fit the mixture's membership probability as a function of each covariate available in the FR2 workbook, with a prediction fixed first. A covariate that removes the BIC advantage closes the question one way. None doing s… |
 
 ## Iterations under way
 
-- [I-0005](../iterations/I-0005.md) · running · Do the Project LIFE vesicle wells show the all-or-none loss that copy-number fidelity predicts? · on Q-0008
+None.
 
 ## What waits for a decision or for someone outside
 
