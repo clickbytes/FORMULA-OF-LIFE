@@ -11,7 +11,7 @@ The full formulation, with what is assumed and what would refute it, is in [`HYP
 
 ## State
 
-**Version 0.2.0**, released 2026-12-07.
+**Version 0.3.0**, in progress, draft: this is not a release. The last released version is 0.2.0, on 2026-12-07.
 
 ## What is happening now
 
@@ -19,9 +19,10 @@ The full formulation, with what is assumed and what would refute it, is in [`HYP
   - Question: [Q-0002](questions/Q-0002.md) Does the falsifier survive realistic noise, a saturating stock and unknown pool parameters, tested by fitting simulated data?
   - Decision: C-0011 and C-0012 recorded as computed.
   - Direction of its changes: against
-- Recommended next: [Q-0006](questions/Q-0006.md) Does a longer window after the drive cut, or another observable, separate R just below one from just above it?
-  - Needs: data
-  - To be worked on the branch `version/0.3`
+- Under way: [I-0003](iterations/I-0003.md) Does a longer window after the drive cut separate R just below one from just above it? · running · on the branch `version/0.3`
+- Recommended next: [Q-0003](questions/Q-0003.md) Which natural setting can carry the five measurements on one and the same unit?
+  - Needs: data, field
+  - To be worked on the branch `version/0.4`
 
 ## What has been overturned
 
