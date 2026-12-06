@@ -11,17 +11,17 @@ The full formulation, with what is assumed and what would refute it, is in [`HYP
 
 ## State
 
-**Version 0.4.0**, released 2026-12-07.
+**Version 0.5.0**, released 2026-12-07.
 
 ## What is happening now
 
-- Last closed iteration: [I-0004](iterations/I-0004.md) Is copy number the counterpart of fidelity for compositional inheritance, and how many copies does a compartment lineage need?
-  - Question: [Q-0005](questions/Q-0005.md) What is the observable counterpart of the fidelity q in systems that inherit composition rather than sequence?
-  - Decision: C-0014 and C-0015 recorded as computed, C-0016 and C-0017 as exploratory computations.
-  - Direction of its changes: for
-- Recommended next: [Q-0008](questions/Q-0008.md) Do the Project LIFE vesicle data show the copy-number signature of compositional fidelity?
+- Last closed iteration: [I-0005](iterations/I-0005.md) Do the Project LIFE vesicle wells show the all-or-none loss that copy-number fidelity predicts?
+  - Question: [Q-0008](questions/Q-0008.md) Do the Project LIFE vesicle data show the copy-number signature of compositional fidelity?
+  - Decision: C-0018 is recorded as computed under the pre-registered rule.
+  - Direction of its changes: neutral
+- Recommended next: [Q-0009](questions/Q-0009.md) What sets the share of FR2 transfers that lose donor dependence: transfer volume, pre-feed reading, plate position or generation?
   - Needs: data
-  - To be worked on the branch `version/0.5`
+  - To be worked on the branch `version/0.6`
 
 ## What has been overturned
 
@@ -29,7 +29,7 @@ Nothing has been refuted yet.
 
 ## What stands
 
-17 claims stand: 3 assumed, 1 reported, 13 computed.
+19 claims stand: 3 assumed, 1 reported, 15 computed.
 
 No claim is derived yet.
 
@@ -50,18 +50,21 @@ No claim is derived yet.
 - [C-0015](claims/C-0015.md) · computation, computed · For a lineage in which each viable compartment divides into two (R = 2q), the smallest copy number with q above 1/2 is 2, 2, 3, 4, 5, 7 and 8 for k = 1, 2, 5, 10, 20, 50 and 100 essential kinds, about log2(k / ln 2) + 1; when the copies be…
 - [C-0016](claims/C-0016.md) · computation, computed · For Candidatus Desulforudis audaxviator, if the Siberian and South African populations had been closed for the 20-million-year water age, at the measured doubling time of 1 to 10 years and a typical rate of 0.003 mutations per genome per g…
 - [C-0017](claims/C-0017.md) · computation, computed · With several kinds of unit, the threshold R = 1 becomes the spectral radius of the next-generation matrix K (K[i][j] = new units of kind i made by one unit of kind j over its lifetime): two kinds that only make each other with entries 2.0…
+- [C-0018](claims/C-0018.md) · computation, computed · In the Project LIFE FR2 data (960 donor-to-recipient transfers per arm, generations 1 to 10), the recipient's final absorbance given its donor's is described better by a mixture than by a regression with heavy-tailed noise.
+- [C-0019](claims/C-0019.md) · computation, computed · The donor-independent component of C-0018 does not lie at the background of fresh wells.
 
 ## What is open, and who has to move it
 
 | Needs | Open |
 | --- | --- |
-| data (the project can do these unaided) | Q-0003 Which natural setting can carry the five measurements on one and the same unit?<br>Q-0004 In a graded series from sterile brine to biofilm, does an additive production term or the multiplicative rate model of recurrent-abiogenesis fit better?<br>Q-0007 Which added observable separates R just below one from just above it: more readings per window, lower noise, the age distribution of the stock, or replicate settings?<br>Q-0008 Do the Project LIFE vesicle data show the copy-number signature of compositional fidelity? |
+| data (the project can do these unaided) | Q-0003 Which natural setting can carry the five measurements on one and the same unit?<br>Q-0004 In a graded series from sterile brine to biofilm, does an additive production term or the multiplicative rate model of recurrent-abiogenesis fit better?<br>Q-0007 Which added observable separates R just below one from just above it: more readings per window, lower noise, the age distribution of the stock, or replicate settings?<br>Q-0009 What sets the share of FR2 transfers that lose donor dependence: transfer volume, pre-feed reading, plate position or generation? |
 | field | Q-0003 Which natural setting can carry the five measurements on one and the same unit? |
 
 ## Recent versions
 
 | Version | Released | Iteration | Question | Decision | Formulation changed | Cut | Tag | Release |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| 0.5.0 | 2026-12-07 | [I-0005](iterations/I-0005.md) | Q-0008 Do the Project LIFE vesicle data show the copy-number signature of compositional fidelity? | C-0018 is recorded as computed under the pre-registered rule. | no | neutral | [v0.5.0](https://github.com/clickbytes/FORMULA-OF-LIFE/tree/v0.5.0) | [notes](https://github.com/clickbytes/FORMULA-OF-LIFE/releases/tag/v0.5.0) |
 | 0.4.0 | 2026-12-07 | [I-0004](iterations/I-0004.md) | Q-0005 What is the observable counterpart of the fidelity q in systems that inherit composition rather than sequence? | C-0014 and C-0015 recorded as computed, C-0016 and C-0017 as exploratory computations. | yes | for | [v0.4.0](https://github.com/clickbytes/FORMULA-OF-LIFE/tree/v0.4.0) | [notes](https://github.com/clickbytes/FORMULA-OF-LIFE/releases/tag/v0.4.0) |
 | 0.3.0 | 2026-12-07 | [I-0003](iterations/I-0003.md) | Q-0006 Does a longer window after the drive cut, or another observable, separate R just below one from just above it? | C-0013 recorded as computed. | no | against | [v0.3.0](https://github.com/clickbytes/FORMULA-OF-LIFE/tree/v0.3.0) | [notes](https://github.com/clickbytes/FORMULA-OF-LIFE/releases/tag/v0.3.0) |
 | 0.2.0 | 2026-12-07 | [I-0002](iterations/I-0002.md) | Q-0002 Does the falsifier survive realistic noise, a saturating stock and unknown pool parameters, tested by fitting simulated data? | C-0011 and C-0012 recorded as computed. | yes | against | [v0.2.0](https://github.com/clickbytes/FORMULA-OF-LIFE/tree/v0.2.0) | [notes](https://github.com/clickbytes/FORMULA-OF-LIFE/releases/tag/v0.2.0) |

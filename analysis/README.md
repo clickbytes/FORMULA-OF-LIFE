@@ -26,6 +26,7 @@ One table row per calculation, with these columns: the claim, the script, its in
 | C-0014, C-0015 | `analysis/q0005/compartments.py` | none (seed 4000) | `python analysis/q0005/compartments.py` (about 3 minutes) | writes `analysis/q0005/results.json`; `tests/test_q0005.py` checks it |
 | C-0016 | `analysis/siblings/calibration.py` | `data/siblings_inputs.json` | `python analysis/siblings/calibration.py` | writes `analysis/siblings/results.json`; `tests/test_siblings.py` regenerates and compares it |
 | C-0017 | `analysis/spark/extensions.py` | values of the lab's records written in the script | `python analysis/spark/extensions.py` | writes `analysis/spark/results.json`; `tests/test_spark.py` regenerates and compares it |
+| C-0018, C-0019 | `analysis/q0008/fr2_mixture.py`, `analysis/q0008/posthoc.py` | `data/fr2/fr2.csv` (sha256 74d39e4c…, from lifeform-wannabies at 069097f983f2) | `python analysis/q0008/fr2_mixture.py` then `python analysis/q0008/posthoc.py` (under a minute each) | write `results.json` and `posthoc.json`; `tests/test_q0008.py` checks them |
 | none (the maquette) | `analysis/maquette_data.py` | `analysis/results/*`, `data/beta_classification.json`, the constants of `analysis/identifiability.py` | `python analysis/maquette_data.py` | regenerates `maquette/data.js`; `tests/test_maquette.py` compares it. Open `maquette/index.html` in a browser; it needs no server and no network |
 
 

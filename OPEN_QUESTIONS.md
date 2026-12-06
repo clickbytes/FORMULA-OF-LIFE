@@ -22,11 +22,11 @@ Generated from the question records in `questions/`: where the thinking forks, w
 
 **What would close it.** For each candidate, the compiled fit study with that observable added and a prediction fixed first; the first that reaches 80 percent at both values with a cost that a real measurement could meet closes it for, and none doing so closes it against.
 
-## Q-0008 · Do the Project LIFE vesicle data show the copy-number signature of compositional fidelity?
+## Q-0009 · What sets the share of FR2 transfers that lose donor dependence: transfer volume, pre-feed reading, plate position or generation?
 
-**Status:** open · **Needs:** data · [record](questions/Q-0008.md)
+**Status:** open · **Needs:** data · [record](questions/Q-0009.md)
 
-**What would close it.** Fit the FR2 descendant readings with the copy-number model against the passive carry-over null of that project, with a prediction fixed first; a better fit of the copy-number model at stated noise closes it for, no difference closes it against.
+**What would close it.** Fit the mixture's membership probability as a function of each covariate available in the FR2 workbook, with a prediction fixed first. A covariate that removes the BIC advantage closes the question one way. None doing so closes it the other way.
 
 ## Settled
 
@@ -34,3 +34,4 @@ Generated from the question records in `questions/`: where the thinking forks, w
 - [Q-0002](questions/Q-0002.md) · Does the falsifier survive realistic noise, a saturating stock and unknown pool parameters, tested by fitting simulated data? · answered by D-0003
 - [Q-0005](questions/Q-0005.md) · What is the observable counterpart of the fidelity q in systems that inherit composition rather than sequence? · answered by D-0005
 - [Q-0006](questions/Q-0006.md) · Does a longer window after the drive cut, or another observable, separate R just below one from just above it? · answered by D-0004
+- [Q-0008](questions/Q-0008.md) · Do the Project LIFE vesicle data show the copy-number signature of compositional fidelity? · answered by D-0006
