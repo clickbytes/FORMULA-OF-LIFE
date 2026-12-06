@@ -1,0 +1,21 @@
+{
+ "note": "Numbers copied on 2026-12-06 from the lab's literature note 'distant siblings, clock-against-clock disagreements' (half-life-3-demo research notes, two passes, most papers read as abstracts). Each carries that note's mark: FT* keyword-located full-text passages, A abstract, R recalled. Nothing here was re-read for this project.",
+ "desulforudis": {
+  "snp_core": {"value": 30, "unit": "SNPs between the Siberian BYF and South African MP104C genomes, core genome", "source": "Karnachuk 2019, doi:10.1038/s41396-019-0402-3", "mark": "FT* second-hand"},
+  "core_length_bp": {"value": 2.0e6, "unit": "bp ('a 2-Mbp long core genome')", "source": "Karnachuk 2019", "mark": "FT* second-hand"},
+  "snp_variable": {"value": 703, "unit": "SNPs in variable regions", "source": "Karnachuk 2019", "mark": "FT* second-hand"},
+  "variable_length_bp": {"value": 48500, "unit": "bp", "source": "Karnachuk 2019", "mark": "FT* second-hand"},
+  "borrowed_rate": {"value": 4.66e-9, "unit": "substitutions per site per year, from Sulfolobus islandicus, calibrated on volcanic formations of 910,000 years", "source": "Karnachuk 2019; Becraft 2021, doi:10.1038/s41396-021-00965-3", "mark": "FT*"},
+  "published_age_core_yr": {"value": 2800, "source": "Karnachuk 2019", "mark": "FT* second-hand"},
+  "published_age_variable_yr": {"value": 3.1e6, "source": "Karnachuk 2019", "mark": "FT* second-hand"},
+  "doubling_in_situ_yr": {"value": [1, 10], "unit": "years, 'doubling times of no more than <1-10 years'", "source": "Becraft 2021", "mark": "FT*"},
+  "doubling_lab_h": {"value": 28.5, "unit": "hours, isolate BYF in culture", "source": "Karnachuk 2019", "mark": "A"},
+  "water_age_yr": {"value": 2.0e7, "unit": "years, 'the 20 myr old ground water ages for some of the CDA-bearing South African sites'", "source": "Becraft 2021", "mark": "FT*"},
+  "noble_gas_closed_yr": {"value": [7.7e5, 9.7e7], "source": "Heard 2018, doi:10.1016/j.chemgeo.2018.06.011", "mark": "A"},
+  "noble_gas_open_yr": {"value": [6.0e3, 1.08e7], "source": "Heard 2018", "mark": "A"},
+  "protein_turnover_yr": {"value": {"3 km, 54 C": [1, 2], "1 km, 27 C": [89, 89]}, "unit": "years, maximum cellular amino-acid turnover of planktonic cells in deep South African fractures (not shown to be Desulforudis)", "source": "Onstott 2014, doi:10.1111/gbi.12069", "mark": "A"},
+  "spore_lifetime": {"value": "hundreds of years", "source": "Becraft 2021", "mark": "FT*"}
+ },
+ "influx": {"spores_per_m2_yr": {"value": 1e8, "unit": "thermophilic spores arriving in cold Arctic sediment, 'at a rate exceeding 10^8 spores per square meter per year'", "source": "Hubert 2009, doi:10.1126/science.1174012", "mark": "A"}},
+ "recalled": {"mutations_per_genome_per_generation": {"value": 0.003, "unit": "per genome per generation in DNA-based microbes (Drake's rule)", "source": "recalled from general knowledge, not in the note and not looked up", "mark": "R"}}
+}
