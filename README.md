@@ -11,7 +11,7 @@ The full formulation, with what is assumed and what would refute it, is in [`HYP
 
 ## State
 
-**Version 0.3.0**, released 2026-12-07.
+**Version 0.4.0**, in progress, draft: this is not a release. The last released version is 0.3.0, on 2026-12-07.
 
 ## What is happening now
 
@@ -19,9 +19,10 @@ The full formulation, with what is assumed and what would refute it, is in [`HYP
   - Question: [Q-0006](questions/Q-0006.md) Does a longer window after the drive cut, or another observable, separate R just below one from just above it?
   - Decision: C-0013 recorded as computed.
   - Direction of its changes: against
+- Under way: [I-0004](iterations/I-0004.md) Is copy number the counterpart of fidelity for compositional inheritance, and how many copies does a compartment lineage need? · running · on the branch `version/0.4`
 - Recommended next: [Q-0007](questions/Q-0007.md) Which added observable separates R just below one from just above it: more readings per window, lower noise, the age distribution of the stock, or replicate settings?
   - Needs: data
-  - To be worked on the branch `version/0.4`
+  - To be worked on the branch `version/0.5`
 
 ## What has been overturned
 

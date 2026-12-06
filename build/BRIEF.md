@@ -2,7 +2,7 @@
 
 # Brief
 
-**Version 0.3.0** · a research programme, not peer reviewed
+**Version 0.4.0** · a research programme, not peer reviewed
 
 The state of the project in computed numbers, for a reviewer or an agent that starts cold. Nothing here is typed by hand.
 
@@ -11,7 +11,7 @@ The state of the project in computed numbers, for a reviewer or an agent that st
 | Claims | 13: 3 assumed, 1 reported, 9 computed |
 | Questions | 4 open or proposed, of 7 |
 | Decisions | 4 in force, 0 superseded |
-| Iterations | 3: 3 closed |
+| Iterations | 4: 1 running, 3 closed |
 | Sources | 6: 6 extract |
 | Open tasks | 0, of which 0 wait for a decision or for someone outside |
 | Changes, by the way each cut | 4 against, 1 for, 1 neutral |
@@ -47,7 +47,7 @@ Nothing yet.
 
 ## Iterations under way
 
-None.
+- [I-0004](../iterations/I-0004.md) · running · Is copy number the counterpart of fidelity for compositional inheritance, and how many copies does a compartment lineage need? · on Q-0005
 
 ## What waits for a decision or for someone outside
 

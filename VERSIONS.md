@@ -10,4 +10,4 @@ One row per released version, newest first. Computed from `CHANGELOG.md`, the it
 | 0.2.0 | 2026-12-07 | [I-0002](iterations/I-0002.md) | Q-0002 Does the falsifier survive realistic noise, a saturating stock and unknown pool parameters, tested by fitting simulated data? | C-0011 and C-0012 recorded as computed. | yes | against | [v0.2.0](https://github.com/clickbytes/FORMULA-OF-LIFE/tree/v0.2.0) | [notes](https://github.com/clickbytes/FORMULA-OF-LIFE/releases/tag/v0.2.0) |
 | 0.1.0 | 2026-12-06 | [I-0001](iterations/I-0001.md) | Q-0001 What is the hypothesis, stated so that an observation could refute it? | C-0008, C-0009 and C-0010 are recorded as computed, C-0004 to C-0007 from the inventory, C-0001 to C-0003 as assumptions. | yes | against | [v0.1.0](https://github.com/clickbytes/FORMULA-OF-LIFE/tree/v0.1.0) | [notes](https://github.com/clickbytes/FORMULA-OF-LIFE/releases/tag/v0.1.0) |
 
-No version is in progress.
+In progress: version 0.4.0, on the branch `version/0.4`; not released.
