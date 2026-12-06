@@ -6,6 +6,8 @@ Version numbers: `0.Y.Z`, where `Y` is the iteration and `Z` an erratum to it. W
 
 ## Unreleased
 
+## 0.3.0 (2026-12-07)
+
 - [against] A longer window after the drive cut does not test the threshold: the share of replicates on the correct side of one rises to 79 and 74 percent at 12 lifetimes and stays there at 24 (C-0013). The falsifier stays as narrowed (D-0004); the next route is another observable (Q-0007). The fit study is now compiled (`simulations/fitcore`, CPU threads and CUDA), about 650 times faster than the Python reference.
 ## 0.2.0 (2026-12-07)
 
