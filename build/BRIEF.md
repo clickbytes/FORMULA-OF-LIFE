@@ -8,13 +8,13 @@ The state of the project in computed numbers, for a reviewer or an agent that st
 
 | | |
 | --- | --- |
-| Claims | 35: 3 assumed, 1 reported, 25 computed, 6 withdrawn |
-| Questions | 8 open or proposed, of 20 |
-| Decisions | 10 in force, 2 superseded |
-| Iterations | 13: 1 running, 12 closed |
+| Claims | 37: 3 assumed, 1 reported, 27 computed, 6 withdrawn |
+| Questions | 8 open or proposed, of 21 |
+| Decisions | 11 in force, 2 superseded |
+| Iterations | 13: 13 closed |
 | Sources | 8: 1 fulltext, 7 extract |
 | Open tasks | 0, of which 0 wait for a decision or for someone outside |
-| Changes, by the way each cut | 8 against, 5 for, 10 neutral |
+| Changes, by the way each cut | 9 against, 5 for, 13 neutral |
 
 ## What has been overturned
 
@@ -58,6 +58,8 @@ The state of the project in computed numbers, for a reviewer or an agent that st
 - [C-0033](../claims/C-0033.md) · computation, computed · On the same sites, the median founding time of the first lineage that lasts to the end, predicted by a lineage alone on a saturating site against observed: | Scenario | K = 20 | K = 40 | K = 80 | | --- | --- | --- | --- | | drying | 127.4 / 139.1 | 125.1 / 13…
 - [C-0034](../claims/C-0034.md) · computation, computed · With all five designs, a window of 12 lifetimes, the saturating fitted model, a converged fit (1,000 iterations, five starts) and an independent random stream per replicate (hashed seeds), the share of replicates on the correct side of one (R = 0.9 / R = 1.1)…
 - [C-0035](../claims/C-0035.md) · computation, computed · Five independent runs of 1,000 replicates each, at 5 percent noise, 10 readings and a window of 12 lifetimes, give shares on the correct side of 0.774, 0.780, 0.805, 0.765, 0.737 at R = 0.9 (standard deviation 0.025) and 0.773, 0.814, 0.803, 0.778, 0.804 at R…
+- [C-0036](../claims/C-0036.md) · computation, computed · On 12,800 independent sites per scenario and configuration (the model of the 3D scene, capacity K = 40, drive cut and closure at 20 lifetimes, end at 30, fresh seeds 9400 to 9599), with exchange between neighbouring sites and with influx switched on, the shar…
+- [C-0037](../claims/C-0037.md) · computation, computed · On the same sites and runs as C-0036, grouped into bins of the chain's predicted probability (0 to 0.2, …, 0.8 to 1) and counting only bins holding at least 200 sites, the prediction fails the 0.05 criterion in **every** configuration, including the one with…
 
 ## Open questions
 
@@ -68,13 +70,13 @@ The state of the project in computed numbers, for a reviewer or an agent that st
 | [Q-0010](../questions/Q-0010.md) | Does a single-vesicle record of the FR2 transfers show which vesicles carry the donor's state and which do not? | open | data, laboratory | Imaging or sorting of single vesicles before and after a transfer, with the donor state labelled, and the share of recipient vesicles that keep it compared with (1 − 2^−m)^k at the measured copy number. It needs laborat… |
 | [Q-0015](../questions/Q-0015.md) | Does the share of single-founder compartments in which a replicator takes off equal 1 - 1/R, with R measured independently from growth and decay? | open | laboratory | A paired measurement on one replicator system, for example a cross-catalytic RNA ligase pair (Lincoln and Joyce 2009) or a Qβ replicase template: R from growth and decay curves, π̂ from limiting dilution, at two or more… |
 | [Q-0016](../questions/Q-0016.md) | When was the lineage that lasts founded: does a form with competition between lineages on one site place its founding time? | open | data | A two-type chain on one site (the lineage being followed and all the others) or a direct simulation of the first lasting lineage's founding time against a form that includes the others' occupancy, with its prediction fi… |
-| [Q-0017](../questions/Q-0017.md) | Does the origin term hold with exchange between neighbouring sites and with influx, when founders come from outside the site? | open | data | The site chain extended with immigration from neighbours (coupled sites, or a mean-field flux) and from influx, its prediction fixed before rerunning the ensembles of I-0011 with exchange and influx switched on. |
 | [Q-0019](../questions/Q-0019.md) | Which supplies must be cut for a setting to count as self-maintaining: rung by rung, or all at once? | open | author | A decision, by the author, that states the closure rung by rung: for a stated rung, which classes of material may keep arriving (supply J of lower rungs), which must be cut (influx I at or above the rung), and how the t… |
 | [Q-0020](../questions/Q-0020.md) | Does the generation limit of a fed synthetic cell follow from the dilution of a kind it does not make? | open | data | The numbers of the full preprint (T-0004): the initial copy number per cell of each kind the cell does not make, in particular ribosomes; the number of divisions per cell; and the generation at which protein synthesis s… |
+| [Q-0021](../questions/Q-0021.md) | Does the origin term hold when the setting's capacity grows, as it does for a compartment fed with material that adds volume but not the copied kind? | open | data | The site chain run with K(t) rising on a schedule instead of a constant K, its prediction fixed before the run, against the scene's model with the same growth. The forms are in `maquette/spark-model.js` and the growth i… |
 
 ## Iterations under way
 
-- [I-0013](../iterations/I-0013.md) · running · Does the origin term hold with exchange between neighbouring sites and with influx, when founders come from outside the site? · on Q-0017
+None.
 
 ## What waits for a decision or for someone outside
 

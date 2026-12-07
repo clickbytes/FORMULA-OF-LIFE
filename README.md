@@ -68,11 +68,10 @@ Every symbol of the formula: what it is, its unit, its role, and which of the fi
 
 ## What is happening now
 
-- Last closed iteration: [I-0012](iterations/I-0012.md) Do the fit studies' shares hold when every replicate has an independent random stream?
-  - Question: [Q-0018](questions/Q-0018.md) Do the fit studies' shares hold when every replicate has an independent random stream?
-  - Decision: By the rules fixed before the run: C-0031 is withdrawn and restated with independent streams as C-0034; the five-seed mean at 5 percent noise does not reach 0.80 at both values, so D-0010 stands; 2 percent noise still qualifies.
-  - Direction of its changes: neutral
-- Under way: [I-0013](iterations/I-0013.md) Does the origin term hold with exchange between neighbouring sites and with influx, when founders come from outside the site? · running · on the branch `version/0.13`
+- Last closed iteration: [I-0013](iterations/I-0013.md) Does the origin term hold with exchange between neighbouring sites and with influx, when founders come from outside the site?
+  - Question: [Q-0017](questions/Q-0017.md) Does the origin term hold with exchange between neighbouring sites and with influx, when founders come from outside the site?
+  - Decision: By the rule fixed before the run, D-0013: the origin term of D-0012 is **not** extended to settings with exchange or with influx, and the mean-field grid of coupled chains is not adopted.
+  - Direction of its changes: against
 - Recommended next: [Q-0016](questions/Q-0016.md) When was the lineage that lasts founded: does a form with competition between lineages on one site place its founding time?
   - Needs: data
   - To be worked on the branch `version/0.14`
@@ -90,7 +89,7 @@ Every symbol of the formula: what it is, its unit, its role, and which of the fi
 
 ## What stands
 
-29 claims stand: 3 assumed, 1 reported, 25 computed.
+31 claims stand: 3 assumed, 1 reported, 27 computed.
 
 No claim is derived yet.
 
@@ -123,12 +122,14 @@ No claim is derived yet.
 - [C-0033](claims/C-0033.md) · computation, computed · On the same sites, the median founding time of the first lineage that lasts to the end, predicted by a lineage alone on a saturating site against observed: | Scenario | K = 20 | K = 40 | K = 80 | | --- | --- | --- | --- | | drying | 127.4…
 - [C-0034](claims/C-0034.md) · computation, computed · With all five designs, a window of 12 lifetimes, the saturating fitted model, a converged fit (1,000 iterations, five starts) and an independent random stream per replicate (hashed seeds), the share of replicates on the correct side of one…
 - [C-0035](claims/C-0035.md) · computation, computed · Five independent runs of 1,000 replicates each, at 5 percent noise, 10 readings and a window of 12 lifetimes, give shares on the correct side of 0.774, 0.780, 0.805, 0.765, 0.737 at R = 0.9 (standard deviation 0.025) and 0.773, 0.814, 0.80…
+- [C-0036](claims/C-0036.md) · computation, computed · On 12,800 independent sites per scenario and configuration (the model of the 3D scene, capacity K = 40, drive cut and closure at 20 lifetimes, end at 30, fresh seeds 9400 to 9599), with exchange between neighbouring sites and with influx s…
+- [C-0037](claims/C-0037.md) · computation, computed · On the same sites and runs as C-0036, grouped into bins of the chain's predicted probability (0 to 0.2, …, 0.8 to 1) and counting only bins holding at least 200 sites, the prediction fails the 0.05 criterion in **every** configuration, inc…
 
 ## What is open, and who has to move it
 
 | Needs | Open |
 | --- | --- |
-| data (the project can do these unaided) | Q-0003 Which natural setting can carry the five measurements on one and the same unit?<br>Q-0004 In a graded series from sterile brine to biofilm, does an additive production term or the multiplicative rate model of recurrent-abiogenesis fit better?<br>Q-0010 Does a single-vesicle record of the FR2 transfers show which vesicles carry the donor's state and which do not?<br>Q-0016 When was the lineage that lasts founded: does a form with competition between lineages on one site place its founding time?<br>Q-0017 Does the origin term hold with exchange between neighbouring sites and with influx, when founders come from outside the site?<br>Q-0020 Does the generation limit of a fed synthetic cell follow from the dilution of a kind it does not make? |
+| data (the project can do these unaided) | Q-0003 Which natural setting can carry the five measurements on one and the same unit?<br>Q-0004 In a graded series from sterile brine to biofilm, does an additive production term or the multiplicative rate model of recurrent-abiogenesis fit better?<br>Q-0010 Does a single-vesicle record of the FR2 transfers show which vesicles carry the donor's state and which do not?<br>Q-0016 When was the lineage that lasts founded: does a form with competition between lineages on one site place its founding time?<br>Q-0020 Does the generation limit of a fed synthetic cell follow from the dilution of a kind it does not make?<br>Q-0021 Does the origin term hold when the setting's capacity grows, as it does for a compartment fed with material that adds volume but not the copied kind? |
 | laboratory | Q-0010 Does a single-vesicle record of the FR2 transfers show which vesicles carry the donor's state and which do not?<br>Q-0015 Does the share of single-founder compartments in which a replicator takes off equal 1 - 1/R, with R measured independently from growth and decay? |
 | field | Q-0003 Which natural setting can carry the five measurements on one and the same unit? |
 | author | Q-0019 Which supplies must be cut for a setting to count as self-maintaining: rung by rung, or all at once? |
