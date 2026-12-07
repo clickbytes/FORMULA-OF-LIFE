@@ -21,6 +21,11 @@ class Maquette(unittest.TestCase):
         self.assertLess(html.index('src="data.js"'), html.index('src="spark-model.js"'))
         self.assertLess(html.index('src="spark-model.js"'), html.index('src="scene.js"'))
 
+    def test_enceladus_page_loads_data_model_and_helpers_before_its_script(self):
+        html = (ROOT / "maquette" / "enceladus.html").read_text(encoding="utf-8")
+        order = [html.index('src="%s"' % s) for s in ("data.js", "spark-model.js", "gl-util.js", "enceladus.js")]
+        self.assertEqual(order, sorted(order))
+
     def test_scene_defaults_come_from_data(self):
         data = DATA.read_text(encoding="utf-8")
         self.assertIn('"k_true": 40.0', data)
