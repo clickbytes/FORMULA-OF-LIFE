@@ -25,6 +25,8 @@ struct Config {
     int fit_sat = 0;            // 1: the fitted model carries the saturation factor and K is free
     int designs = 0x1F;         // bit d-1 set: design Dd used (D1..D5); 0x1F all five, 0x0E is D2+D3+D4
     int starts = 3, iters = 220;
+    int hashed = 1;             // 1: each replicate's generator starts from a hash of its seed; 0: the linear start of
+                                // the runs before 2026-12-07, kept to reproduce them (consecutive seeds then share a stream)
     double step = 0.4;
 };
 
@@ -74,6 +76,11 @@ FOL_HD inline void observe(const double* p, bool sat, double kcap, const Config&
 }
 
 // ---- counter-based random numbers (SplitMix64), the same on host and device ----
+FOL_HD inline uint64_t mix64(uint64_t z) {
+    z = (z ^ (z >> 30)) * 0xBF58476D1CE4E5B9ull;
+    z = (z ^ (z >> 27)) * 0x94D049BB133111EBull;
+    return z ^ (z >> 31);
+}
 struct Rng {
     uint64_t s;
     FOL_HD explicit Rng(uint64_t seed) : s(seed * 0x9E3779B97F4A7C15ull + 0x632BE59BD9B4E019ull) {}
@@ -179,7 +186,8 @@ struct FitResult { double R_hat; double p[NPAR]; double cost; };
 
 // One replicate: noisy data from the saturating truth, best of `starts` fits.
 FOL_HD inline FitResult replicate(const Obs& truth_obs, const Config& c, uint64_t seed) {
-    Rng rng(seed);
+    // With the linear start (seed * G + c) the replicates seeded i and i + 1 draw the same stream shifted by one draw.
+    Rng rng(c.hashed ? mix64(seed + 0x632BE59BD9B4E019ull) : seed);
     Obs data;
     noisy(truth_obs, c, rng, data);
     int n = c.fit_sat ? NPAR : KCAP;
