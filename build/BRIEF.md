@@ -2,7 +2,7 @@
 
 # Brief
 
-**Version 0.10.0** · a research programme, not peer reviewed
+**Version 0.11.0** · a research programme, not peer reviewed
 
 The state of the project in computed numbers, for a reviewer or an agent that starts cold. Nothing here is typed by hand.
 
@@ -11,7 +11,7 @@ The state of the project in computed numbers, for a reviewer or an agent that st
 | Claims | 31: 3 assumed, 1 reported, 22 computed, 5 withdrawn |
 | Questions | 5 open or proposed, of 15 |
 | Decisions | 9 in force, 1 superseded |
-| Iterations | 10: 10 closed |
+| Iterations | 11: 1 running, 10 closed |
 | Sources | 7: 7 extract |
 | Open tasks | 0, of which 0 wait for a decision or for someone outside |
 | Changes, by the way each cut | 8 against, 4 for, 7 neutral |
@@ -66,7 +66,7 @@ The state of the project in computed numbers, for a reviewer or an agent that st
 
 ## Iterations under way
 
-None.
+- [I-0011](../iterations/I-0011.md) · running · Does the spark function with the quasi-extinction of a saturated population predict which sites keep a lineage? · on Q-0014
 
 ## What waits for a decision or for someone outside
 

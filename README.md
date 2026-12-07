@@ -11,7 +11,7 @@ The full formulation, with what is assumed and what would refute it, is in [`HYP
 
 ## State
 
-**Version 0.10.0**, released 2026-12-07.
+**Version 0.11.0**, in progress, draft: this is not a release. The last released version is 0.10.0, on 2026-12-07.
 
 ## What is happening now
 
@@ -19,9 +19,10 @@ The full formulation, with what is assumed and what would refute it, is in [`HYP
   - Question: [Q-0012](questions/Q-0012.md) With a converged optimiser, do the earlier fit studies stand: can the five designed measurements separate R 0.9 from 1.1 at 10 percent noise after all?
   - Decision: By the rules fixed before the run: C-0012, C-0013 and C-0021 are withdrawn and replaced by C-0030, C-0029 and C-0031 with converged numbers; D-0010 supersedes D-0008 and restates the noise limit as the cheapest that reaches 0.80 at 10 read…
   - Direction of its changes: against
-- Recommended next: [Q-0014](questions/Q-0014.md) Does the spark function with the quasi-extinction of a saturated population predict which sites keep a lineage?
-  - Needs: data
-  - To be worked on the branch `version/0.11`
+- Under way: [I-0011](iterations/I-0011.md) Does the spark function with the quasi-extinction of a saturated population predict which sites keep a lineage? · running · on the branch `version/0.11`
+- Recommended next: [Q-0015](questions/Q-0015.md) Does the share of single-founder compartments in which a replicator takes off equal 1 - 1/R, with R measured independently from growth and decay?
+  - Needs: laboratory
+  - To be worked on the branch `version/0.12`
 
 ## What has been overturned
 
