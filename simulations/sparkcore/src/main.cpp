@@ -50,6 +50,10 @@ int main(int argc, char** argv) {
         else if (is("--out")) out = argv[++i];
         else { std::fprintf(stderr, "unknown option %s\n", argv[i]); return 2; }
     }
+    if (!known_scenario(p.scenario)) {
+        std::fprintf(stderr, "unknown scenario '%s': drying, cycles, mineral, copies or fixed\n", p.scenario.c_str());
+        return 2;
+    }
     threads = std::max(1, threads);
     auto t0 = std::chrono::steady_clock::now();
 

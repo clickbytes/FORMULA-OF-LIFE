@@ -26,6 +26,8 @@ seeded linearly, missed closed-form results by up to 12 binomial standard errors
 closed form, the founder count and the site chain within one.
 
 **What `test_spark` checks, and what it does not.** It compares the share of sites that keep a unit with the site chain
-within one standard error, for the `fixed` scenario with `k = 0` (so q = 1), `K = 30`, three site values and 40,000
-sites. The agreement with the closed form and with the founder count was checked by hand on 2026-12-07 and is not in the
+within four standard errors (plus 0.002), for the `fixed` scenario with `k = 0` (so q = 1), `K = 30`, three site values
+and 40,000 sites. It also compares the C++ chain with the JavaScript one on nine cases, including the JavaScript default
+`mig = 0.01`, to 1e-9; before `Params::mig` existed the two differed by up to 0.21 there (`tests/reference_chain.inc`,
+made by `tests/make_reference.js`, kept current by `tests/test_sparkcore_reference.py`). The agreement with the closed form and with the founder count was checked by hand on 2026-12-07 and is not in the
 test; nor are the other scenarios, influx, or any comparison with the JavaScript chain.
