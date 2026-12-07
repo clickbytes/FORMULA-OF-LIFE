@@ -11,7 +11,7 @@ The full formulation, with what is assumed and what would refute it, is in [`HYP
 
 ## State
 
-**Version 0.5.0**, released 2026-12-07.
+**Version 0.6.0**, in progress, draft: this is not a release. The last released version is 0.5.0, on 2026-12-07.
 
 ## What is happening now
 
@@ -19,9 +19,10 @@ The full formulation, with what is assumed and what would refute it, is in [`HYP
   - Question: [Q-0008](questions/Q-0008.md) Do the Project LIFE vesicle data show the copy-number signature of compositional fidelity?
   - Decision: C-0018 is recorded as computed under the pre-registered rule.
   - Direction of its changes: neutral
-- Recommended next: [Q-0009](questions/Q-0009.md) What sets the share of FR2 transfers that lose donor dependence: transfer volume, pre-feed reading, plate position or generation?
+- Under way: [I-0006](iterations/I-0006.md) Does a recorded covariate explain the FR2 transfers that lose donor dependence? · running · on the branch `version/0.6`
+- Recommended next: [Q-0007](questions/Q-0007.md) Which added observable separates R just below one from just above it: more readings per window, lower noise, the age distribution of the stock, or replicate settings?
   - Needs: data
-  - To be worked on the branch `version/0.6`
+  - To be worked on the branch `version/0.7`
 
 ## What has been overturned
 

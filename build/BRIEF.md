@@ -2,7 +2,7 @@
 
 # Brief
 
-**Version 0.5.0** · a research programme, not peer reviewed
+**Version 0.6.0** · a research programme, not peer reviewed
 
 The state of the project in computed numbers, for a reviewer or an agent that starts cold. Nothing here is typed by hand.
 
@@ -11,7 +11,7 @@ The state of the project in computed numbers, for a reviewer or an agent that st
 | Claims | 19: 3 assumed, 1 reported, 15 computed |
 | Questions | 4 open or proposed, of 9 |
 | Decisions | 6 in force, 0 superseded |
-| Iterations | 5: 5 closed |
+| Iterations | 6: 1 running, 5 closed |
 | Sources | 7: 7 extract |
 | Open tasks | 0, of which 0 wait for a decision or for someone outside |
 | Changes, by the way each cut | 4 against, 2 for, 4 neutral |
@@ -53,7 +53,7 @@ Nothing yet.
 
 ## Iterations under way
 
-None.
+- [I-0006](../iterations/I-0006.md) · running · Does a recorded covariate explain the FR2 transfers that lose donor dependence? · on Q-0009
 
 ## What waits for a decision or for someone outside
 
