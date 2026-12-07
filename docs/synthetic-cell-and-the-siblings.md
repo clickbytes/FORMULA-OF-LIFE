@@ -54,7 +54,7 @@ Remote detection is untouched: nothing about a flask bears on what can be seen a
 
 ### [recurrent-abiogenesis-supplement](https://github.com/clickbytes/recurrent-abiogenesis-supplement) (what persists when a photogranule breaks)
 
-A photogranule broken apart and a cell divided are the same question at different scales: what does a fragment have to carry to go on. [C-0015](../claims/C-0015.md)'s copy-number threshold, about log₂(k / ln 2) + 1, is the quantity both need, and neither has measured k.
+**This paragraph was an overreach, and is withdrawn.** It read: *"A photogranule broken apart and a cell divided are the same question at different scales: what does a fragment have to carry to go on. C-0015's copy-number threshold, about log₂(k / ln 2) + 1, is the quantity both need, and neither has measured k."* The analogy is arguable, but that repository holds no record it attaches to: it is a study of oxygenic photogranule formation, shape, oxygen activity and fragment recovery, with four card kinds and no rate model, no vesicle, no copy number and no bibliography. Nothing was written there. The parallel, if it is worth anything, belongs in a record of this project first.
 
 ### [poszlaka](https://github.com/clickbytes/poszlaka) (the game: telling rival histories apart)
 
@@ -81,3 +81,23 @@ If that reading survives the full text, the two best-characterised attempts at a
 Nothing here was filled in the same pass that found it, and no claim was added: the formulation is not changed while [I-0013](../iterations/I-0013.md) is open on Q-0017, and a change to its scope is the author's decision.
 
 **The order I would work in.** T-0004 first, because six of the judgements above are waiting on numbers that one download would settle. Then Q-0019, because it decides what the falsifier means and every sibling reads the same term. Then Q-0020, which is a computation once T-0004 is done. The proposal to recurrent-abiogenesis, already drafted, gains an argument and could be filed in the same pass.
+
+---
+
+## What was written, repository by repository
+
+Done on 2026-12-07. Each sibling got a branch `research/synthetic-cell`, pushed, so nothing lands on anyone's `main` without the author's merge. Each repository's own validator was run and passes.
+
+| Repository | What was written | Why that and not more |
+| --- | --- | --- |
+| [recurrent-abiogenesis](https://github.com/clickbytes/recurrent-abiogenesis) | `references.bib` entry `gaut2026` at reading level *full text*; question **Q-053**, needs `data, author` | Their D-0020 defers the additive repair and demands a statement of what the new parameter is measured against; this is the first candidate for that. **No clue was recorded**: a clue must discriminate between hypotheses, and an engineered assembly discriminates nothing about rates in nature. |
+| [fate-of-carbon](https://github.com/clickbytes/fate-of-carbon) | source **S-0060**; claim **C-0080**, `step: copied`, `shown: with-life` | Under their D-0004 the mark is `with-life`, because the expression mixture is purified from a bacterium. So it raises no rung's best mark, and recording that is the point. `variation` and `lineage` were **not** claimed: the two variants were prepared separately and mixed, and the mutation was introduced. |
+| [half-life-3](https://github.com/clickbytes/half-life-3) | source **S-0031**; question **Q-0012**, needs `author` | The census row was written as SP26 and **reverted in the same pass**: it raises the class count from 131 to 132, C-0031's statement quotes 131, and a statement is never reworded — so the row costs the withdrawal of C-0031. That is a curation decision, so it is a question with its price, not a row. The 97 natural structures are unaffected. |
+| [lifeform-wannabies](https://github.com/clickbytes/lifeform-wannabies) | source **SRC-spudcell** | OC-0003 names the missing measurement as repeated readings of the same unit; this study reads single cells, not wells. **No card was opened**: a card needs two rival histories each executable under `simulations/`, and the numbers to write one are images that were not read. |
+| [origins-of-organization](https://github.com/clickbytes/origins-of-organization) | source **S-0019**; question **Q-0009** | Their compartment-networks plan fixes division as a binomial partition and nothing measures it. This is a measured compartment that fuses and divides, so the partition rule can be calibrated before it is coded. |
+| [reasoning-trail](https://github.com/clickbytes/reasoning-trail) | graph node **H6** | Where the balance equation was drafted. The node carries no number, as that repository requires. |
+| [half-life-3-demo](https://github.com/clickbytes/half-life-3-demo) | nothing | It holds no records; it pins half-life-3 at a tag and renders it. It changes only when half-life-3 releases a census row, and that row is withheld pending the question above. |
+| [recurrent-abiogenesis-supplement](https://github.com/clickbytes/recurrent-abiogenesis-supplement) | nothing | Photogranules. No record there attaches to this, and its open edition branch already holds `SRC-003` to `SRC-023`, so a card numbered from the checked-out branch would collide. |
+| [poszlaka](https://github.com/clickbytes/poszlaka) | nothing | A game whose README states that nothing in it is evidence about the origin of life. Its content kinds are modes and maps; there is no case or specimen kind to write. |
+
+**One defect found and not touched**, because it is the author's to reconcile: in fate-of-carbon, `D-0006` and `T-0023` mean different things on `main` and on `origin/version/0.3`, and neither branch is a superset of the other. The records added here use identifiers free on both. Separately, in half-life-3 the record tool offered `Q-0011`, which `origin/version/0.8` already uses for another question; the question written here is `Q-0012`.
