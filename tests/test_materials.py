@@ -75,6 +75,12 @@ for (const [br, fhot] of [["A", 0], ["B", 0], ["A", 0.01]]) {
   p.env.vent.f_hot = fhot;
   out[br + fhot] = M.conditions(p, 0).shift;
 }
+const ex = JSON.parse(JSON.stringify(pre)); ex.vent.f_hot = 0;
+for (const e of [0, 0.02]) {
+  ex.export_per_day = e;
+  const r = M.simulate(Object.assign(M.defaults(F), { scenario: "env", env: ex, tauRefDays: 10, meanLogR: 0.3, snap: 0 }));
+  out["exported" + e] = r.exported;
+}
 const sea = Object.assign(M.defaults(F), { scenario: "env", env: F.presets.find((x) => x.id === "titan-sea"), snap: 0 });
 out.seaUnits = M.simulate(sea).sites.reduce((a, s) => a + s.parts.filter((u) => u.type === 1).length, 0);
 out.seaBirths = M.conditions(sea, 10).fr;
@@ -96,6 +102,10 @@ class ModelUsesThem(unittest.TestCase):
 
     def test_time_at_hot_vents_dominates_the_lifetime(self):
         self.assertLess(self.out["A0.01"], self.out["A0"] - 3)
+
+    def test_the_plume_exports_only_when_export_is_on(self):
+        self.assertEqual(self.out["exported0"], 0)
+        self.assertGreater(self.out["exported0.02"], 0)
 
     def test_a_non_aqueous_sea_makes_nothing(self):
         self.assertEqual(self.out["seaBirths"], 0)
