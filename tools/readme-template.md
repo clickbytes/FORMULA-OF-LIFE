@@ -10,6 +10,32 @@ This is a research compendium. What the project knows is held in records, one fi
 
 The full formulation, with what is assumed and what would refute it, is in [`HYPOTHESIS.md`](HYPOTHESIS.md). The same formulation written as equations, symbol by symbol, is in [`docs/formula.md`](docs/formula.md).
 
+## How the formula works
+
+The formula has three parts, each following from the one before it, and a definition of fidelity for units that inherit a mixture.
+
+- **The balance** keeps count of organised material by state and by age: what is there now is what was supplied fresh, what arrived already old, and what existing material made, less what was lost.
+- **The threshold** comes from adding up the ages in a setting closed to influx, after the drive is cut. The stock then changes at the rate `(R − 1)/τ`, so `R = r·q·τ`, the number of heritable units one unit makes in its life, decides whether a pattern keeps itself or runs down.
+- **The origin term** follows one founder at a time. Its line lasts with probability `π = 1 − 1/R`; founders arrive independently, so the chance that a setting holds at least one lasting line is `1 − e^(−Λ)`, with `Λ = ∫ F π dt`.
+- **Fidelity by copies** says what `q` is for a unit that inherits a mixture rather than a sequence: `q = (1 − 2^(−m))^k` for `k` essential kinds with `m` copies of each.
+
+![How the formula is derived, step by step: from the balance to the threshold, and from one founder to the probability of an origin](docs/figures/charts/derivation.svg)
+
+The charts below show the formula at work. Lines are the formulas; dots are simulations with fixed seeds; the first chart is the project's own test model. Every value in them is synthetic and illustrative, not a measurement. They are computed by [`docs/figures/charts/simulate.py`](docs/figures/charts/simulate.py) and drawn by [`make_charts.py`](docs/figures/charts/make_charts.py); a test checks each simulated share against its formula.
+
+| Below the threshold a pattern lasts only while it is supplied | One founder: the chance that its line lasts |
+| --- | --- |
+| ![The stock of heritable units after the drive is cut, for values of R below and above one](docs/figures/charts/stock-after-cut.svg) | ![The share of founders whose line lasts, against R, with the formula](docs/figures/charts/founder-survival.svg) |
+| **Many founders: the chance that a setting holds a lasting line** | **Fidelity by copies** |
+| ![The share of settings that hold a lasting line, against the rate of founders, for values of R](docs/figures/charts/origin-probability.svg) | ![Fidelity against copies per kind, for numbers of essential kinds](docs/figures/charts/fidelity-copies.svg) |
+
+<details>
+<summary>Every parameter: what it is, its unit, its role and the measurement that fixes it</summary>
+
+![The parameters of the formula, with their units, roles and measurements](docs/figures/charts/parameters.svg)
+
+</details>
+
 ## State
 
 <!-- state -->
