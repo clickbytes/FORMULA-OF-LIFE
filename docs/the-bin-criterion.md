@@ -75,6 +75,12 @@ The quoted figure is 1.73 times the threshold. C-0028's statement is not wrong a
 
 **The zero-row corollary.** A kind that is never made has a zero row, the radius is zero rather than below one, and the system's lifetime is set by dilution of that kind alone, about log₂ of its copies. The cell of S-0008 cannot make ribosomes, which its authors state; protein synthesis is reported to fail after five to ten generations; log₂ gives five generations at 32 copies and ten at 1,000. So a screen that costs nothing: **ask which rows of a candidate's matrix are zero before asking whether R exceeds one.**
 
+### The zero-row screen, run, and it is very short
+
+`data/materials/materials.json` holds 28 materials. **Exactly one carries a computed R**: `QT45-plus`, at log₁₀ −3.75. Every other entry is null, because q or τ was never measured. So there is no screen to run across the table — and the one number in it is the wrong kind, because the table itself carries `QT45-minus`, the (−) strand, as a separate material with no R of its own. The project's single computed threshold is one entry of a two-by-two matrix whose other entry it also lists, unmeasured.
+
+Two things follow. The spectral-radius correction above is not a general sweep but a single arithmetic fix, which makes it cheap. And the system that could give a proper two-kind threshold is already in the table and already named by Q-0015: `ligase-EE`, the cross-replicating ligase pair, whose r is measured as a population doubling of about an hour and whose **q and τ were never measured**. Measuring those two numbers on that one pair would give the project its first spectral radius from data, and Q-0015 asks for a paired measurement on the same system. That raises Q-0015's priority above where I put it an hour ago.
+
 ## What is owed in 0.14
 
 1. **A claim carrying the scan**: the site chain's per-scenario bin error with exchange off and influx zero, on fresh seeds, and the seed-to-seed variation. It is the evidence for item 2.
@@ -83,5 +89,6 @@ The quoted figure is 1.73 times the threshold. C-0028's statement is not wrong a
 4. **A claim carrying the spectral radius of QT45** as a two-kind system, citing C-0027 and C-0028. C-0028 keeps its statement and its status.
 5. **A task** to read the fold change in new DNA per generation from S-0008, which fixes `f` in the feeding model. It needs a person to open the saved figures.
 6. Q-0021 (a capacity that grows) is already recorded and is the model change the feeding computation argues for.
+7. A note on Q-0015 that `ligase-EE` is the one system in the materials table that could yield a two-kind threshold, and that it needs q and τ, which the same paired measurement would produce.
 
 Nothing here was filled in the pass that found it.
