@@ -50,6 +50,19 @@ class Prediction(unittest.TestCase):
                 self.assertGreaterEqual(share(new(n), R), share(old(n), R) - 0.02, (n, R))
 
 
+class PostHoc(unittest.TestCase):
+    """Run after the result, not predicted: how the budget splits into iterations and starts."""
+
+    def test_iterations_and_starts_each_raise_the_share(self):
+        P = NEW / "posthoc"
+        s5 = load(P / "n10_i220_s5.json")
+        i1000 = load(P / "n10_i1000_s3.json")
+        for R in (0.9, 1.1):
+            self.assertGreater(share(s5, R), share(old(10), R) + 0.03, R)
+            self.assertGreater(share(i1000, R), share(old(10), R) + 0.03, R)
+            self.assertGreater(share(new(10), R), max(share(s5, R), share(i1000, R)) + 0.01, R)
+
+
 class Result(unittest.TestCase):
     def test_converged_fits_place_both_values_on_the_correct_side_in_at_least_96_percent(self):
         for n in (10, 20, 40, 64):

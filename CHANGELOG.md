@@ -6,6 +6,11 @@ Version numbers: `0.Y.Z`, where `Y` is the iteration and `Z` an erratum to it. W
 
 ## Unreleased
 
+## 0.8.0 (2026-12-07)
+
+- [for] The fall of the share with more readings was the optimiser's: with 1,000 iterations and five starts the drive-cut measurements at 2 percent noise place R 0.9 and 1.1 on the correct side of one in 97 to 99 percent of replicates at 10 to 64 readings (C-0023). C-0022 is withdrawn. The budget of every earlier study had not converged (C-0024; one prediction failed: the small problem was expected to have converged); D-0009 makes the shares of C-0012, C-0013 and C-0021 provisional until rerun (Q-0012, running).
+- [neutral] The maquette's 3D scene asks where the spark is: five scenarios that change r, tau or q in time, lineages founded on the grid and counted by generation, ignitions, exchange between neighbours, a timeline, status lamps and a narration; two maquette views show the lab's entities against the threshold and the FR2 genealogy. Q-0013 asks whether a spark function, founders times establishment, says when an origin happens.
+
 ## 0.7.0 (2026-12-07)
 
 - [for] The threshold can be tested again: with measurement noise of 5 percent the designed measurements separate R = 0.9 from R = 1.1 in 83 and 80 percent of replicates, with 2 percent in 86 and 88 (C-0021); the falsifier returns to the threshold for such designs (D-0008). The cheapest one is within one standard error of the line.

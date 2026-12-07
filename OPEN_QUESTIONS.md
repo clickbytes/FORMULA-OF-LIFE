@@ -22,17 +22,17 @@ Generated from the question records in `questions/`: where the thinking forks, w
 
 **What would close it.** Imaging or sorting of single vesicles before and after a transfer, with the donor state labelled, and the share of recipient vesicles that keep it compared with (1 − 2^−m)^k at the measured copy number. It needs laboratory data that the lab's projects do not hold.
 
-## Q-0011 · Why do more readings at low noise lower the share on the correct side: the optimiser's iteration cap, or the model?
-
-**Status:** open · **Needs:** data · [record](questions/Q-0011.md)
-
-**What would close it.** The same grid with a larger budget (for example 2,000 iterations and ten starts). If the share then rises or stays flat with readings, it was the optimiser; if it still falls, it is the model, and the reason has to be found.
-
 ## Q-0012 · With a converged optimiser, do the earlier fit studies stand: can the five designed measurements separate R 0.9 from 1.1 at 10 percent noise after all?
 
-**Status:** proposed · **Needs:** data · [record](questions/Q-0012.md)
+**Status:** open · **Needs:** data · [record](questions/Q-0012.md)
 
 **What would close it.** Rerun the grids of C-0012 (window 3 lifetimes, 10 percent noise), C-0013 (windows 3 to 24 lifetimes) and C-0021 (noise 10, 5 and 2 percent at 10 readings) with the converged budget of I-0008 and the same seeds, prediction fixed before the runs. The rule of D-0008 then decides: if 10 readings at 10 percent noise reach 80 percent on the correct side at both values, the noise limit goes; if not, the converged shares replace the old ones and the limit is restated.
+
+## Q-0013 · Does the spark function, founders times the probability of establishment, predict where and when lineages that keep themselves are founded?
+
+**Status:** open · **Needs:** data · [record](questions/Q-0013.md)
+
+**What would close it.** An ensemble of the scene's model (`maquette/spark-model.js`) with independent sites (no exchange, no influx), five scenarios and 200 seeds of 64 sites each, compared with the formula evaluated on the same sites, with the prediction fixed before the runs: the share of sites that keep a lineage, its calibration across sites, and the median founding time of the first lineage that keeps itself. Exchange between sites and influx are a second step with their own prediction. The formula's code and its identity test (constant rates give 1 - 1/R) are on `research/spark-function`.
 
 ## Settled
 
@@ -43,3 +43,4 @@ Generated from the question records in `questions/`: where the thinking forks, w
 - [Q-0007](questions/Q-0007.md) · Which added observable separates R just below one from just above it: more readings per window, lower noise, the age distribution of the stock, or replicate settings? · answered by D-0008
 - [Q-0008](questions/Q-0008.md) · Do the Project LIFE vesicle data show the copy-number signature of compositional fidelity? · answered by D-0006
 - [Q-0009](questions/Q-0009.md) · What sets the share of FR2 transfers that lose donor dependence: transfer volume, pre-feed reading, plate position or generation? · answered by D-0007
+- [Q-0011](questions/Q-0011.md) · Why do more readings at low noise lower the share on the correct side: the optimiser's iteration cap, or the model? · answered by D-0009

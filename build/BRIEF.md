@@ -8,13 +8,13 @@ The state of the project in computed numbers, for a reviewer or an agent that st
 
 | | |
 | --- | --- |
-| Claims | 23: 3 assumed, 1 reported, 18 computed, 1 withdrawn |
-| Questions | 5 open or proposed, of 12 |
-| Decisions | 8 in force, 0 superseded |
-| Iterations | 8: 1 running, 7 closed |
+| Claims | 24: 3 assumed, 1 reported, 19 computed, 1 withdrawn |
+| Questions | 5 open or proposed, of 13 |
+| Decisions | 9 in force, 0 superseded |
+| Iterations | 8: 8 closed |
 | Sources | 7: 7 extract |
 | Open tasks | 0, of which 0 wait for a decision or for someone outside |
-| Changes, by the way each cut | 5 against, 3 for, 5 neutral |
+| Changes, by the way each cut | 5 against, 4 for, 6 neutral |
 
 ## What has been overturned
 
@@ -44,6 +44,7 @@ The state of the project in computed numbers, for a reviewer or an agent that st
 - [C-0020](../claims/C-0020.md) · computation, computed · On the 864 FR2 transfers per arm that have a pre-feed reading (generations 1 to 9), the mixture of a donor-tracking and a donor-independent share still beats a heavy-tailed regression with covariate-dependent scale by more than 10 in BIC with each recorded co…
 - [C-0021](../claims/C-0021.md) · computation, computed · With all five designs, a window of 12 lifetimes, the saturating fitted model and 1,000 replicates per condition, the share of replicates on the correct side of one (R = 0.9 / R = 1.1) is: | Readings | noise 0.10 | noise 0.05 | noise 0.02 | | --- | --- | --- |…
 - [C-0023](../claims/C-0023.md) · computation, computed · With all five designs, a window of 12 lifetimes, the saturating fitted model, 2 percent measurement noise and 1,000 replicates per condition, a fit with 1,000 Nelder–Mead iterations and five starts places R = 0.9 and R = 1.1 on the correct side of one in 96.8…
+- [C-0024](../claims/C-0024.md) · computation, computed · On the same simulated data (10 readings, 2 percent noise, window of 12 lifetimes, seed 7000, 1,000 replicates), the share of replicates on the correct side of one depends on the optimiser's budget: | Iterations, starts | R = 0.9 | R = 1.1 | | --- | --- | ---…
 
 ## Open questions
 
@@ -52,12 +53,12 @@ The state of the project in computed numbers, for a reviewer or an agent that st
 | [Q-0003](../questions/Q-0003.md) | Which natural setting can carry the five measurements on one and the same unit? | open | data, field | For each candidate, a written measurement plan saying which of the five measurements is possible on one unit and at what cost, or why it is not. |
 | [Q-0004](../questions/Q-0004.md) | In a graded series from sterile brine to biofilm, does an additive production term or the multiplicative rate model of recurrent-abiogenesis fit better? | open | data | A graded series searched with one detector, the appearance rate of new units plotted against biological density with closure and fresh supply subtracted: a rate that rises from zero where p0 is zero favours the additive… |
 | [Q-0010](../questions/Q-0010.md) | Does a single-vesicle record of the FR2 transfers show which vesicles carry the donor's state and which do not? | open | data, laboratory | Imaging or sorting of single vesicles before and after a transfer, with the donor state labelled, and the share of recipient vesicles that keep it compared with (1 − 2^−m)^k at the measured copy number. It needs laborat… |
-| [Q-0011](../questions/Q-0011.md) | Why do more readings at low noise lower the share on the correct side: the optimiser's iteration cap, or the model? | open | data | The same grid with a larger budget (for example 2,000 iterations and ten starts). If the share then rises or stays flat with readings, it was the optimiser; if it still falls, it is the model, and the reason has to be f… |
-| [Q-0012](../questions/Q-0012.md) | With a converged optimiser, do the earlier fit studies stand: can the five designed measurements separate R 0.9 from 1.1 at 10 percent noise after all? | proposed | data | Rerun the grids of C-0012 (window 3 lifetimes, 10 percent noise), C-0013 (windows 3 to 24 lifetimes) and C-0021 (noise 10, 5 and 2 percent at 10 readings) with the converged budget of I-0008 and the same seeds, predicti… |
+| [Q-0012](../questions/Q-0012.md) | With a converged optimiser, do the earlier fit studies stand: can the five designed measurements separate R 0.9 from 1.1 at 10 percent noise after all? | open | data | Rerun the grids of C-0012 (window 3 lifetimes, 10 percent noise), C-0013 (windows 3 to 24 lifetimes) and C-0021 (noise 10, 5 and 2 percent at 10 readings) with the converged budget of I-0008 and the same seeds, predicti… |
+| [Q-0013](../questions/Q-0013.md) | Does the spark function, founders times the probability of establishment, predict where and when lineages that keep themselves are founded? | open | data | An ensemble of the scene's model (`maquette/spark-model.js`) with independent sites (no exchange, no influx), five scenarios and 200 seeds of 64 sites each, compared with the formula evaluated on the same sites, with th… |
 
 ## Iterations under way
 
-- [I-0008](../iterations/I-0008.md) · running · Is the fall of the share with more readings an artefact of the optimiser's budget? · on Q-0011
+None.
 
 ## What waits for a decision or for someone outside
 
@@ -65,7 +66,7 @@ Nothing.
 
 ## Latest released changes
 
-**0.7.0 (2026-12-07)**
+**0.8.0 (2026-12-07)**
 
-- [for] The threshold can be tested again: with measurement noise of 5 percent the designed measurements separate R = 0.9 from R = 1.1 in 83 and 80 percent of replicates, with 2 percent in 86 and 88 (C-0021); the falsifier returns to the threshold for such designs (D-0008). The cheapest one is within one standard error of the line.
-- [against] More readings do not help and at low noise lower the share (C-0022), suspected to be the optimiser's fixed budget (Q-0011). `simulations/fitcore` takes `--times` and `--noise`.
+- [for] The fall of the share with more readings was the optimiser's: with 1,000 iterations and five starts the drive-cut measurements at 2 percent noise place R 0.9 and 1.1 on the correct side of one in 97 to 99 percent of replicates at 10 to 64 readings (C-0023). C-0022 is withdrawn. The budget of every earlier study had not converged (C-0024; one prediction failed: the small problem was expected to have converged); D-0009 makes the shares of C-0012, C-0013 and C-0021 provisional until rerun (Q-0012, running).
+- [neutral] The maquette's 3D scene asks where the spark is: five scenarios that change r, tau or q in time, lineages founded on the grid and counted by generation, ignitions, exchange between neighbours, a timeline, status lamps and a narration; two maquette views show the lab's entities against the threshold and the FR2 genealogy. Q-0013 asks whether a spark function, founders times establishment, says when an origin happens.
