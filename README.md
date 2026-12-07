@@ -24,18 +24,35 @@ The formula has three parts, each following from the one before it, and a defini
 
 The charts below show the formula at work. Lines are the formulas; dots are simulations with fixed seeds; the first chart is the project's own test model. Every value in them is synthetic and illustrative, not a measurement. They are computed by [`docs/figures/charts/simulate.py`](docs/figures/charts/simulate.py) and drawn by [`make_charts.py`](docs/figures/charts/make_charts.py); a test checks each simulated share against its formula.
 
-| Below the threshold a pattern lasts only while it is supplied | One founder: the chance that its line lasts |
-| --- | --- |
-| ![The stock of heritable units after the drive is cut, for values of R below and above one](docs/figures/charts/stock-after-cut.svg) | ![The share of founders whose line lasts, against R, with the formula](docs/figures/charts/founder-survival.svg) |
-| **Many founders: the chance that a setting holds a lasting line** | **Fidelity by copies** |
-| ![The share of settings that hold a lasting line, against the rate of founders, for values of R](docs/figures/charts/origin-probability.svg) | ![Fidelity against copies per kind, for numbers of essential kinds](docs/figures/charts/fidelity-copies.svg) |
+### Below the threshold a pattern lasts only while it is supplied
 
-<details>
-<summary>Every parameter: what it is, its unit, its role and the measurement that fixes it</summary>
+The project's own saturating test model, closed to influx: the drive feeds the setting and is then cut. Above `R = 1` the stock settles where saturation balances the threshold; below, it runs down. Near one both are slow, which is why values of `R` just below and just above one are hard to tell apart.
+
+![The stock of heritable units after the drive is cut, for values of R below and above one](docs/figures/charts/stock-after-cut.svg)
+
+### One founder: the chance that its line lasts
+
+A single unit makes heritable units and dies at random. Below `R = 1` every line dies out; above it the share of lines that last follows `1 − 1/R`.
+
+![The share of founders whose line lasts, against R, with the formula](docs/figures/charts/founder-survival.svg)
+
+### Many founders: the chance that a setting holds a lasting line
+
+Founders arrive at random until the drive is cut, and the setting is read later. Above one the chance rises towards certainty as founders become frequent, following `1 − e^(−Λ)`; below one it stays small, because lines started before the cut die out.
+
+![The share of settings that hold a lasting line, against the rate of founders, for values of R](docs/figures/charts/origin-probability.svg)
+
+### Fidelity by copies
+
+A unit that inherits a mixture keeps its state only if each daughter receives at least one copy of every essential kind. The more kinds, the more copies of each it needs.
+
+![Fidelity against copies per kind, for numbers of essential kinds](docs/figures/charts/fidelity-copies.svg)
+
+### The parameters
+
+Every symbol of the formula: what it is, its unit, its role, and which of the five measurements fixes it.
 
 ![The parameters of the formula, with their units, roles and measurements](docs/figures/charts/parameters.svg)
-
-</details>
 
 ## State
 
