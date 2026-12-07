@@ -16,17 +16,17 @@ Generated from the question records in `questions/`: where the thinking forks, w
 
 **What would close it.** A graded series searched with one detector, the appearance rate of new units plotted against biological density with closure and fresh supply subtracted: a rate that rises from zero where p0 is zero favours the additive term.
 
-## Q-0007 · Which added observable separates R just below one from just above it: more readings per window, lower noise, the age distribution of the stock, or replicate settings?
-
-**Status:** open · **Needs:** data · [record](questions/Q-0007.md)
-
-**What would close it.** For each candidate, the compiled fit study with that observable added and a prediction fixed first; the first that reaches 80 percent at both values with a cost that a real measurement could meet closes it for, and none doing so closes it against.
-
 ## Q-0010 · Does a single-vesicle record of the FR2 transfers show which vesicles carry the donor's state and which do not?
 
 **Status:** open · **Needs:** data, laboratory · [record](questions/Q-0010.md)
 
 **What would close it.** Imaging or sorting of single vesicles before and after a transfer, with the donor state labelled, and the share of recipient vesicles that keep it compared with (1 − 2^−m)^k at the measured copy number. It needs laboratory data that the lab's projects do not hold.
+
+## Q-0011 · Why do more readings at low noise lower the share on the correct side: the optimiser's iteration cap, or the model?
+
+**Status:** open · **Needs:** data · [record](questions/Q-0011.md)
+
+**What would close it.** The same grid with a larger budget (for example 2,000 iterations and ten starts). If the share then rises or stays flat with readings, it was the optimiser; if it still falls, it is the model, and the reason has to be found.
 
 ## Settled
 
@@ -34,5 +34,6 @@ Generated from the question records in `questions/`: where the thinking forks, w
 - [Q-0002](questions/Q-0002.md) · Does the falsifier survive realistic noise, a saturating stock and unknown pool parameters, tested by fitting simulated data? · answered by D-0003
 - [Q-0005](questions/Q-0005.md) · What is the observable counterpart of the fidelity q in systems that inherit composition rather than sequence? · answered by D-0005
 - [Q-0006](questions/Q-0006.md) · Does a longer window after the drive cut, or another observable, separate R just below one from just above it? · answered by D-0004
+- [Q-0007](questions/Q-0007.md) · Which added observable separates R just below one from just above it: more readings per window, lower noise, the age distribution of the stock, or replicate settings? · answered by D-0008
 - [Q-0008](questions/Q-0008.md) · Do the Project LIFE vesicle data show the copy-number signature of compositional fidelity? · answered by D-0006
 - [Q-0009](questions/Q-0009.md) · What sets the share of FR2 transfers that lose donor dependence: transfer volume, pre-feed reading, plate position or generation? · answered by D-0007
