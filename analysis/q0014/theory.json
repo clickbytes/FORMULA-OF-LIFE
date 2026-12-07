@@ -1,0 +1,126 @@
+{
+ "mode": "theory",
+ "seeds": 200,
+ "seed0": 9200,
+ "capacities": [
+  20,
+  40,
+  80
+ ],
+ "grid": 161,
+ "mig": 0,
+ "I": 0,
+ "results": {
+  "K20": {
+   "drying": {
+    "sites": 12800,
+    "predicted_keep_lineages": 0.4044,
+    "predicted_keep": 0.3575,
+    "predicted_median_founding": 127.4,
+    "seconds": 6.5
+   },
+   "cycles": {
+    "sites": 12800,
+    "predicted_keep_lineages": 0.106,
+    "predicted_keep": 0.077,
+    "predicted_median_founding": 93.7,
+    "seconds": 5.5
+   },
+   "mineral": {
+    "sites": 12800,
+    "predicted_keep_lineages": 0.4097,
+    "predicted_keep": 0.3607,
+    "predicted_median_founding": 121.45,
+    "seconds": 8.4
+   },
+   "copies": {
+    "sites": 12800,
+    "predicted_keep_lineages": 0.4279,
+    "predicted_keep": 0.3685,
+    "predicted_median_founding": 99.45,
+    "seconds": 7.1
+   },
+   "fixed": {
+    "sites": 12800,
+    "predicted_keep_lineages": 0.451,
+    "predicted_keep": 0.3753,
+    "predicted_median_founding": 43.5,
+    "seconds": 7.5
+   }
+  },
+  "K40": {
+   "drying": {
+    "sites": 12800,
+    "predicted_keep_lineages": 0.4742,
+    "predicted_keep": 0.4509,
+    "predicted_median_founding": 125.1,
+    "seconds": 11.4
+   },
+   "cycles": {
+    "sites": 12800,
+    "predicted_keep_lineages": 0.149,
+    "predicted_keep": 0.1262,
+    "predicted_median_founding": 67.15,
+    "seconds": 9.8
+   },
+   "mineral": {
+    "sites": 12800,
+    "predicted_keep_lineages": 0.4811,
+    "predicted_keep": 0.4565,
+    "predicted_median_founding": 118.45,
+    "seconds": 16.1
+   },
+   "copies": {
+    "sites": 12800,
+    "predicted_keep_lineages": 0.5031,
+    "predicted_keep": 0.4718,
+    "predicted_median_founding": 94.2,
+    "seconds": 11.4
+   },
+   "fixed": {
+    "sites": 12800,
+    "predicted_keep_lineages": 0.5303,
+    "predicted_keep": 0.4872,
+    "predicted_median_founding": 36.1,
+    "seconds": 13.7
+   }
+  },
+  "K80": {
+   "drying": {
+    "sites": 12800,
+    "predicted_keep_lineages": 0.5095,
+    "predicted_keep": 0.4988,
+    "predicted_median_founding": 124.4,
+    "seconds": 25.3
+   },
+   "cycles": {
+    "sites": 12800,
+    "predicted_keep_lineages": 0.1772,
+    "predicted_keep": 0.1633,
+    "predicted_median_founding": 57.45,
+    "seconds": 20.8
+   },
+   "mineral": {
+    "sites": 12800,
+    "predicted_keep_lineages": 0.5174,
+    "predicted_keep": 0.5061,
+    "predicted_median_founding": 117.55,
+    "seconds": 39.4
+   },
+   "copies": {
+    "sites": 12800,
+    "predicted_keep_lineages": 0.5423,
+    "predicted_keep": 0.5276,
+    "predicted_median_founding": 92.25,
+    "seconds": 31.6
+   },
+   "fixed": {
+    "sites": 12800,
+    "predicted_keep_lineages": 0.5734,
+    "predicted_keep": 0.5519,
+    "predicted_median_founding": 33.8,
+    "seconds": 34.9
+   }
+  }
+ }
+}

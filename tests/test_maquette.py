@@ -70,6 +70,33 @@ console.log(JSON.stringify(out));
 """
 
 
+LIMITS = r"""
+const M = require(process.argv[1]);
+const F = JSON.parse(require("fs").readFileSync(0, "utf8"));
+const out = [];
+for (const R of [1.2, 2]) {
+  const p = Object.assign(M.defaults(F), { scenario: "fixed", mig: 0, I: 0, cut: 200, close: 200, K: 4000, u: 0.002 });
+  const lin = M.sparkTheory(p, Math.log10(R)), site = M.sparkSiteChain(p, Math.log10(R));
+  const big = M.sparkTheorySat(Object.assign({}, p, { K: 4000 }), Math.log10(R));
+  out.push({ R, linear: 1 - Math.exp(-lin.LambdaT[lin.n]), site: site.kept[site.n], piLinear: lin.piT[0], piSat: big.piT[0] });
+}
+console.log(JSON.stringify(out));
+"""
+
+
+@unittest.skipUnless(NODE, "node is not installed")
+class SaturatedForms(unittest.TestCase):
+    """With rare founders and a large capacity both saturated forms reduce to the linear spark function."""
+
+    def test_large_capacity_and_rare_founders_give_the_linear_form(self):
+        text = DATA.read_text(encoding="utf-8")
+        done = subprocess.run([NODE, "-e", LIMITS, str(ROOT / "maquette" / "spark-model.js")], input=text[text.index("{"):text.rindex("}") + 1],
+                              capture_output=True, text=True, encoding="utf-8", check=True)
+        for row in json.loads(done.stdout):
+            self.assertAlmostEqual(row["site"], row["linear"], delta=0.002, msg=row["R"])
+            self.assertAlmostEqual(row["piSat"] / row["piLinear"], 1, delta=0.03, msg=row["R"])
+
+
 @unittest.skipUnless(NODE, "node is not installed")
 class SparkFunction(unittest.TestCase):
     """The spark function's survival term reduces to the known results when the rates are constant."""

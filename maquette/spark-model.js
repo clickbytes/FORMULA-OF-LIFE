@@ -288,6 +288,91 @@
     return { h, n, b, d, F, piT, pi, LambdaT: cum(piT), Lambda: cum(pi) };
   }
 
+  // ---- The spark function with saturation (Q-0014) ----
+  // The same founder, but on a site of finite capacity: the lineage is a birth-death chain on n = 0..N units, with
+  // heritable births n b(t) g(n) and losses n d(t), g(n) = 1 - n / (q K) (error copies take room: at balance a
+  // lineage of n units holds about n (1 - q) / q copies). Other lineages on the site are left out. The probability
+  // that a lineage founded at s by one unit is alive at T solves the backward Kolmogorov equation
+  //   -du_n/ds = λ_n (u_{n+1} - u_n) + μ_n (u_{n-1} - u_n),  u_0 = 0,  u_n(T) = 1 (n ≥ 1),
+  // integrated from T back to 0. With K large it returns the linear survival of sparkTheory().
+  function sparkTheorySat(p, base, h) {
+    h = h || 0.05;
+    const n = Math.round(p.tEnd / h), qRef = p.qOverride != null ? p.qOverride : fidelity(p.m, p.k);
+    const rRef = Math.pow(10, base) / (qRef * p.tau);
+    const b = new Float64Array(n + 1), d = new Float64Array(n + 1), F = new Float64Array(n + 1), qq = new Float64Array(n + 1);
+    let pool = 0;
+    for (let i = 0; i <= n; i++) {
+      const t = i * h, c = conditions(p, t);
+      const drive = p.cut === null || t < p.cut, open = p.close === null || t < p.close;
+      b[i] = rRef * c.fr * c.q; qq[i] = c.q;
+      d[i] = 1 / (p.tau * c.ftau) + (open ? p.mig : 0);
+      F[i] = (drive ? p.u * pool : 0) + (open ? p.I : 0);
+      const k = 1 / p.tauP + (drive ? p.u : 0), target = drive ? p.J / k : 0;
+      pool = target + (pool - target) * Math.exp(-k * h);
+    }
+    const N = Math.max(1, Math.floor(qRef * p.K));
+    let u = new Float64Array(N + 2).fill(1); u[0] = 0; u[N + 1] = 1;
+    const piT = new Float64Array(n + 1);
+    piT[n] = 1;
+    for (let i = n - 1; i >= 0; i--) {
+      // rates at the middle of the step; explicit sub-steps small enough for the fastest state
+      const bb = (b[i] + b[i + 1]) / 2, dd = (d[i] + d[i + 1]) / 2, cap = (qq[i] + qq[i + 1]) / 2 * p.K;
+      const maxRate = N * (bb + dd), sub = Math.max(1, Math.ceil(h * maxRate / (p.satStep || 0.3))), hs = h / sub;
+      for (let s = 0; s < sub; s++) {
+        const v = new Float64Array(N + 2);
+        v[N + 1] = u[N + 1];
+        for (let m = 1; m <= N; m++) {
+          const g = Math.max(0, 1 - m / cap), lam = m * bb * g, mu = m * dd;
+          v[m] = u[m] + hs * (lam * ((m < N ? u[m + 1] : u[m]) - u[m]) + mu * (u[m - 1] - u[m]));
+        }
+        v[0] = 0;
+        u = v;
+      }
+      piT[i] = u[1];
+    }
+    const LambdaT = new Float64Array(n + 1);
+    for (let i = 1; i <= n; i++) LambdaT[i] = LambdaT[i - 1] + h * (F[i - 1] * piT[i - 1] + F[i] * piT[i]) / 2;
+    return { h, n, N, F, piT, LambdaT };
+  }
+
+  // ---- The site as one chain (Q-0014) ----
+  // All heritable units of a site together: births n b(t) g(n) with g(n) = 1 - n / (q K), losses n d(t), and founders
+  // arriving at F(t) from the pool (they are added whatever the room, as in the model). The forward Kolmogorov equation
+  // from n = 0 gives P(the site holds a unit at t) directly; lineages need not be independent. Λ = ∫ F π is its limit
+  // when founders are rare and the site far from full.
+  function sparkSiteChain(p, base, h) {
+    h = h || 0.05;
+    const n = Math.round(p.tEnd / h), qRef = p.qOverride != null ? p.qOverride : fidelity(p.m, p.k);
+    const rRef = Math.pow(10, base) / (qRef * p.tau);
+    const N = Math.max(1, Math.floor(qRef * p.K)) + 12;          // room above capacity for founders
+    let P = new Float64Array(N + 1); P[0] = 1;
+    const kept = new Float64Array(n + 1);
+    let pool = 0;
+    for (let i = 0; i < n; i++) {
+      const t = (i + 0.5) * h, c = conditions(p, t);
+      const drive = p.cut === null || t < p.cut, open = p.close === null || t < p.close;
+      const b = rRef * c.fr * c.q, d = 1 / (p.tau * c.ftau) + (open ? p.mig : 0), cap = c.q * p.K;
+      const k = 1 / p.tauP + (drive ? p.u : 0), target = drive ? p.J / k : 0;
+      pool = target + (pool - target) * Math.exp(-k * h / 2);
+      const F = (drive ? p.u * pool : 0) + (open ? p.I : 0);
+      pool = target + (pool - target) * Math.exp(-k * h / 2);
+      const maxRate = N * (b + d) + F, sub = Math.max(1, Math.ceil(h * maxRate / 0.3)), hs = h / sub;
+      for (let s = 0; s < sub; s++) {
+        const Q = new Float64Array(N + 1);
+        for (let m = 0; m <= N; m++) {
+          if (!P[m]) continue;
+          const lam = m * b * Math.max(0, 1 - m / cap), mu = m * d, imm = m < N ? F : 0;
+          Q[m] -= hs * (lam + mu + imm) * P[m];
+          if (m < N) Q[m + 1] += hs * (lam + imm) * P[m];
+          if (m > 0) Q[m - 1] += hs * mu * P[m];
+        }
+        for (let m = 0; m <= N; m++) P[m] += Q[m];
+      }
+      kept[i + 1] = 1 - P[0];
+    }
+    return { h, n, kept };
+  }
+
   // Defaults: the model's values come from the generated data file (I-0001, capacity K of I-0002); the rest are
   // display choices, stated as such in the scene.
   function defaults(F) {
@@ -302,7 +387,7 @@
     };
   }
 
-  const api = { simulate, siteBases, sparkTheory, rnaRate, conditions, effectiveShift, defaults, fidelity, SCENARIOS, REC, G, NS };
+  const api = { simulate, siteBases, sparkTheory, sparkTheorySat, sparkSiteChain, rnaRate, conditions, effectiveShift, defaults, fidelity, SCENARIOS, REC, G, NS };
   if (typeof module !== "undefined" && module.exports) module.exports = api;
   else root.SPARK = api;
 })(this);
