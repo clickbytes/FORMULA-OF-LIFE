@@ -128,5 +128,29 @@ class InfluxScan(unittest.TestCase):
         self.assertLess(worst[-1], worst[0], "the worst bin error rose with influx")
 
 
+class StepCheck(unittest.TestCase):
+    """Step size and prediction method account for none of the bin error; the seeds do."""
+
+    def setUp(self):
+        self.d = load("step_check.json")
+
+    def test_both_methods_ran_on_the_same_seeds_with_nothing_switched_on(self):
+        self.assertEqual(self.d["mig"], 0)
+        self.assertEqual(self.d["I"], 0)
+        self.assertEqual(self.d["seed0"], 9700)
+        self.assertEqual(self.d["grid"], 161)
+
+    def test_the_two_methods_agree_so_the_confound_is_nothing(self):
+        a, b = self.d["results"]["A"], self.d["results"]["B"]
+        self.assertAlmostEqual(abs(a["worst_bin"]["gap"]), abs(b["worst_bin"]["gap"]), places=3)
+        self.assertEqual(a["bins_over_005"], b["bins_over_005"])
+
+    def test_both_methods_fail_the_criterion(self):
+        for key in ("A", "B"):
+            v = self.d["results"][key]
+            self.assertGreaterEqual(v["bins_over_005"], 1, key)
+            self.assertGreater(abs(v["worst_bin"]["gap"]), 0.05, key)
+
+
 if __name__ == "__main__":
     unittest.main()

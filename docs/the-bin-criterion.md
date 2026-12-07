@@ -18,7 +18,20 @@ The note began as a finding about independence between units. Testing it refuted
 
 **At influx zero — no exchange, no influx, nothing added — the site chain already fails the 0.05 criterion, at 0.065.** The error does not rise with influx; it falls. And it is not one-sided at the bin level: every influx level has underpredicting bins as well as overpredicting ones.
 
-Influx zero with exchange off is the setting of C-0032, where the reported worst bin was 0.048, just inside the criterion. On a different set of seeds the same form and the same measurement give 0.065. So **0.048 was a property of those seeds, not of the form**, and the bin error varies by about 0.02 between seed sets — which is the same order as the whole margin the criterion allows.
+Influx zero with exchange off is the setting of C-0032, where the reported worst bin was 0.048, just inside the criterion. **The first version of this note concluded that 0.048 was a property of those seeds. That was wrong, and the error is instructive.** Three things differ between the two figures, not one: C-0032 computed the chain at **h = 0.05 on a grid of 161 bases with per-site interpolation** (`analysis/q0014/sat_test.js:28-33`), while this scan computes it at **h = 0.25 exactly per site**, and the seeds differ too. Seeds, step size and prediction method all moved, and nothing here separates them.
+
+What the scan does establish, cleanly, is this: **at the step size and method the exchange study itself used — h = 0.25, exact per site — the chain fails the 0.05 bin criterion with nothing switched on.** That comparison is like-for-like against C-0037's 0.068 for influx with no exchange, which used the same step and method (`analysis/q0017/exchange_test.js:19`).
+
+**That confound has now been tested and eliminated.** `node analysis/q0017/step_check.js`, its prediction fixed in the file before it ran, holds the seeds and the simulations fixed and computes the same sites both ways:
+
+| Method | Bins over 0.05 | Worst bin | Gap |
+| --- | --- | --- | --- |
+| h = 0.25, exact per site (I-0013's) | 2 of 25 | drying @ 0.6, 763 sites | **+0.0648** |
+| h = 0.05, 161-base grid, interpolated (C-0032's) | 2 of 25 | cycles @ 0.4, 280 sites | **+0.0647** |
+
+They agree to 0.0001. **Step size and prediction method explain nothing**, so with the two controlled only the seeds are left, and the conclusion this note first drew and then withdrew is restored — now with evidence rather than assertion. The bin error of the site chain moves by about 0.017 between seed sets, which is the whole margin the 0.05 criterion allows.
+
+Part 3 of the step-check's prediction is the one that held, and it was written as the outcome that would restore the first reading. That is the sequence, in full: asserted without controlling the confound; withdrawn when an audit named it; restored when the confound was measured and found to be nothing. The middle step was right to take even though it ended where it began, because the first version had no evidence for the step it took.
 
 The consequence is sharp. The 0.05 bin criterion cannot discriminate between forms at this sample size, because the form it was calibrated on fails it about as often as it passes it. I-0013 decided against the coupled-chain form partly on that criterion. The decision stands by the rule that was fixed before the run, and the rule was the right thing to honour; but **the reason recorded in I-0013 is wrong**, and the question it left open for the author — whether 0.05 is the right threshold — is not optional. It is the first thing to settle, because until it is settled no bin comparison decides anything.
 
@@ -83,7 +96,7 @@ Two things follow. The spectral-radius correction above is not a general sweep b
 
 ## What is owed in 0.14
 
-1. **A claim carrying the scan**: the site chain's per-scenario bin error with exchange off and influx zero, on fresh seeds, and the seed-to-seed variation. It is the evidence for item 2.
+1. **A claim carrying both scans**: the site chain's per-scenario bin error with exchange off and influx zero on fresh seeds (0.065, `influx_scan.json`), that it does not rise with influx, and that step size and prediction method account for none of the difference from C-0032 (`step_check.json`, 0.0648 against 0.0647). It is the evidence for item 2.
 2. **The author's decision on the 0.05 bin criterion**, raised by I-0013 and now urgent: the form it was calibrated on fails it on other seeds, so it does not discriminate. Either the threshold moves, or the sample per bin grows, or bin agreement stops being a criterion.
 3. **A correction of I-0013's recommendation.** Its *What it opens* names several lineages on a site as the mechanism; that is unsupported. Q-0016 keeps its own merits. An iteration record is filled in order and not rewritten, so the correction is a new record that says so.
 4. **A claim carrying the spectral radius of QT45** as a two-kind system, citing C-0027 and C-0028. C-0028 keeps its statement and its status.
