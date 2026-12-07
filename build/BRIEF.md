@@ -2,16 +2,16 @@
 
 # Brief
 
-**Version 0.11.0** · a research programme, not peer reviewed
+**Version 0.12.0** · a research programme, not peer reviewed
 
 The state of the project in computed numbers, for a reviewer or an agent that starts cold. Nothing here is typed by hand.
 
 | | |
 | --- | --- |
 | Claims | 33: 3 assumed, 1 reported, 24 computed, 5 withdrawn |
-| Questions | 6 open or proposed, of 17 |
+| Questions | 7 open or proposed, of 18 |
 | Decisions | 10 in force, 1 superseded |
-| Iterations | 11: 11 closed |
+| Iterations | 12: 1 running, 11 closed |
 | Sources | 7: 7 extract |
 | Open tasks | 0, of which 0 wait for a decision or for someone outside |
 | Changes, by the way each cut | 8 against, 5 for, 7 neutral |
@@ -66,10 +66,11 @@ The state of the project in computed numbers, for a reviewer or an agent that st
 | [Q-0015](../questions/Q-0015.md) | Does the share of single-founder compartments in which a replicator takes off equal 1 - 1/R, with R measured independently from growth and decay? | open | laboratory | A paired measurement on one replicator system, for example a cross-catalytic RNA ligase pair (Lincoln and Joyce 2009) or a Qβ replicase template: R from growth and decay curves, π̂ from limiting dilution, at two or more… |
 | [Q-0016](../questions/Q-0016.md) | When was the lineage that lasts founded: does a form with competition between lineages on one site place its founding time? | open | data | A two-type chain on one site (the lineage being followed and all the others) or a direct simulation of the first lasting lineage's founding time against a form that includes the others' occupancy, with its prediction fi… |
 | [Q-0017](../questions/Q-0017.md) | Does the origin term hold with exchange between neighbouring sites and with influx, when founders come from outside the site? | open | data | The site chain extended with immigration from neighbours (coupled sites, or a mean-field flux) and from influx, its prediction fixed before rerunning the ensembles of I-0011 with exchange and influx switched on. |
+| [Q-0018](../questions/Q-0018.md) | Do the fit studies' shares hold when every replicate has an independent random stream? | open | data | Rerun the conditions behind C-0023, C-0029, C-0030 and C-0031 with hashed seeds (`fitcore --seeding hashed`), and the condition that decides D-0010 with several independent seeds, the prediction fixed before the runs. |
 
 ## Iterations under way
 
-None.
+- [I-0012](../iterations/I-0012.md) · running · Do the fit studies' shares hold when every replicate has an independent random stream? · on Q-0018
 
 ## What waits for a decision or for someone outside
 

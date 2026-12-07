@@ -11,7 +11,7 @@ The full formulation, with what is assumed and what would refute it, is in [`HYP
 
 ## State
 
-**Version 0.11.0**, released 2026-12-07.
+**Version 0.12.0**, in progress, draft: this is not a release. The last released version is 0.11.0, on 2026-12-07.
 
 ## What is happening now
 
@@ -19,9 +19,10 @@ The full formulation, with what is assumed and what would refute it, is in [`HYP
   - Question: [Q-0014](questions/Q-0014.md) Does the spark function with the quasi-extinction of a saturated population predict which sites keep a lineage?
   - Decision: By the rule fixed before the run, D-0011 adds the origin term to the formulation (`formulation: changed`): the probability that a setting holds self-maintaining material by T is that of the birth–death–immigration process with saturation,…
   - Direction of its changes: for
+- Under way: [I-0012](iterations/I-0012.md) Do the fit studies' shares hold when every replicate has an independent random stream? · running · on the branch `version/0.12`
 - Recommended next: [Q-0017](questions/Q-0017.md) Does the origin term hold with exchange between neighbouring sites and with influx, when founders come from outside the site?
   - Needs: data
-  - To be worked on the branch `version/0.12`
+  - To be worked on the branch `version/0.13`
 
 ## What has been overturned
 
@@ -71,7 +72,7 @@ No claim is derived yet.
 
 | Needs | Open |
 | --- | --- |
-| data (the project can do these unaided) | Q-0003 Which natural setting can carry the five measurements on one and the same unit?<br>Q-0004 In a graded series from sterile brine to biofilm, does an additive production term or the multiplicative rate model of recurrent-abiogenesis fit better?<br>Q-0010 Does a single-vesicle record of the FR2 transfers show which vesicles carry the donor's state and which do not?<br>Q-0016 When was the lineage that lasts founded: does a form with competition between lineages on one site place its founding time?<br>Q-0017 Does the origin term hold with exchange between neighbouring sites and with influx, when founders come from outside the site? |
+| data (the project can do these unaided) | Q-0003 Which natural setting can carry the five measurements on one and the same unit?<br>Q-0004 In a graded series from sterile brine to biofilm, does an additive production term or the multiplicative rate model of recurrent-abiogenesis fit better?<br>Q-0010 Does a single-vesicle record of the FR2 transfers show which vesicles carry the donor's state and which do not?<br>Q-0016 When was the lineage that lasts founded: does a form with competition between lineages on one site place its founding time?<br>Q-0017 Does the origin term hold with exchange between neighbouring sites and with influx, when founders come from outside the site?<br>Q-0018 Do the fit studies' shares hold when every replicate has an independent random stream? |
 | laboratory | Q-0010 Does a single-vesicle record of the FR2 transfers show which vesicles carry the donor's state and which do not?<br>Q-0015 Does the share of single-founder compartments in which a replicator takes off equal 1 - 1/R, with R measured independently from growth and decay? |
 | field | Q-0003 Which natural setting can carry the five measurements on one and the same unit? |
 

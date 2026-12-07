@@ -40,6 +40,12 @@ Generated from the question records in `questions/`: where the thinking forks, w
 
 **What would close it.** The site chain extended with immigration from neighbours (coupled sites, or a mean-field flux) and from influx, its prediction fixed before rerunning the ensembles of I-0011 with exchange and influx switched on.
 
+## Q-0018 · Do the fit studies' shares hold when every replicate has an independent random stream?
+
+**Status:** open · **Needs:** data · [record](questions/Q-0018.md)
+
+**What would close it.** Rerun the conditions behind C-0023, C-0029, C-0030 and C-0031 with hashed seeds (`fitcore --seeding hashed`), and the condition that decides D-0010 with several independent seeds, the prediction fixed before the runs.
+
 ## Settled
 
 - [Q-0001](questions/Q-0001.md) · What is the hypothesis, stated so that an observation could refute it? · answered by D-0002
