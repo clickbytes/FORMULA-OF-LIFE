@@ -5,6 +5,14 @@
 
 This is a research compendium. What the project knows is held in records, one file each: claims with their evidence and status, open questions with what would close them, decisions, sources with how far each was read, and outstanding work. Evidence is append-only; a claim changes status and is never reworded to earn one; a wrong claim stays, marked as refuted. Every statement below the title is either a fixed description of this form or computed from those records.
 
+## The formula in pictures
+
+![How the balance works: supply feeds a pool, the pool assembles heritable units, units make new units with fidelity q or error copies, everything is lost after its lifetime, and the threshold is R = r q tau](docs/figures/balance.svg)
+
+![The spark in time for one site of a drying pool: R rises and crosses one, founders keep arriving, each keeps itself only with probability pi, and the chance that a lasting lineage has been founded accumulates after the threshold](docs/figures/origin.svg)
+
+The figures are drawn from the model and the saved results by `node analysis/figures/make_figures.js`; the step-by-step account of the formula, and what its tests found, follow below.
+
 ## What the project proposes
 
 Organised material of every kind the lab's projects study, from one-carbon compounds to lineages, obeys one balance: what is present at each organisation rung and age is what was supplied fresh, what arrived already old, and what existing material made, less what was lost (C-0001). The origin of a self-maintaining organisation is the crossing, on some rung and in a setting closed to influx, of the threshold R = r·q·τ above one, where r is the rate at which existing units make new ones, q the fidelity with which they keep their state, and τ their lifetime (C-0002, D-0002). Below the threshold a pattern lasts only as long as it is supplied; above it, it keeps itself. How probably a setting holds self-maintaining material by a time T is P(n(T) > 0) for the birth–death–immigration process of its organised units: founders arriving at a rate F(t), each unit making a heritable unit at rate r q g(n) with saturation g(n), and units lost at 1/τ (D-0011, restated with its sources and scope by D-0012; C-0032). For rare founders far from saturation this is 1 − e^(−Λ), with Λ = ∫ F π dt and π the time-varying survival of one founder, 1 − 1/R when the rates are constant; this holds for first-order production, and for cooperative production the probability of reaching the organised state takes the place of π (D-0012).
@@ -134,6 +142,59 @@ No claim is derived yet.
 | 0.8.0 | 2026-12-07 | [I-0008](iterations/I-0008.md) | Q-0011 Why do more readings at low noise lower the share on the correct side: the optimiser's iteration cap, or the model? | By the rule fixed before the run, C-0022 is withdrawn as an artefact of the method. | no | for | [v0.8.0](https://github.com/clickbytes/FORMULA-OF-LIFE/tree/v0.8.0) | [notes](https://github.com/clickbytes/FORMULA-OF-LIFE/releases/tag/v0.8.0) |
 
 The 5 newest of 12. All of them: [VERSIONS.md](VERSIONS.md).
+
+## The formula, step by step
+
+**First, the balance.** Organised material of each kind is counted by its state x and its age a. It changes by ageing, it is lost at a rate λ, and it arrives in three ways: fresh supply J at age zero, influx I of material that is already organised and old, and production β by material that is already there.
+
+```math
+\frac{\partial n}{\partial t} + \frac{\partial n}{\partial a} = -\lambda(x, a, E)\, n + I(x, a, E), \qquad
+n(x, 0, t) = J(x, E) + \iint \beta(x \mid x', a', E)\, n(x', a', t)\, dx'\, da'
+```
+
+**Second, production by what exists.** A unit makes new units at a rate r. A share q of them inherit its pattern; the rest are copies with errors, which cannot copy themselves.
+
+```math
+\beta(x \mid x', a', E) = r(x', E)\, s(a') \left[\, q\, \delta(x - x') + (1 - q)\, m(x) \,\right]
+```
+
+**Third, the threshold.** Over its lifetime τ a unit leaves R heritable units. Below one, a pattern lasts only while it is supplied; above one, it keeps itself when the supply is cut and the setting is closed to influx. With several kinds of unit that make each other, R is the largest eigenvalue of the matrix K of offspring per lifetime. For compartments that inherit their composition, q is the chance that a daughter gets at least one copy of each of k essential kinds when each is present m times.
+
+```math
+R = r\, q\, \tau, \qquad R = \rho(K) \;\text{for several kinds}, \qquad q = \left(1 - 2^{-m}\right)^{k}
+```
+
+**Fourth, the origin term.** The threshold says whether a pattern can keep itself, not how probably one arises. That is the probability that a setting holds self-maintaining units at a time T: its units form a birth–death–immigration process, with founders arriving at a rate F(t), each unit making a heritable unit at rate r q g(n), where g(n) shrinks as the setting fills, and each unit lost after its lifetime.
+
+```math
+P_{\text{origin}}(T) = \Pr\left[\, n(T) > 0 \,\right], \qquad
+n \to n + 1 \;\text{at}\; F(t) + n\, r\, q\, g(n), \qquad
+n \to n - 1 \;\text{at}\; n / \tau, \qquad
+g(n) = 1 - \frac{n}{qK}
+```
+
+**Fifth, the spark.** When founders are rare and the setting far from full, the origin term becomes a sum of chances. A founder born at time s keeps itself with probability π(s), which depends on the whole future of the rates (Kendall); the expected number of founders that do so is Λ, and the origin has happened by T unless none of them did. With constant rates π is one minus the inverse of R, so the spark lags the threshold: founders must add up before one succeeds.
+
+```math
+\pi(s) = \left[\, e^{-\rho(s, T)} + \int_s^T b(u)\, e^{-\rho(s, u)}\, du \,\right]^{-1},\quad
+\rho(s, u) = \int_s^u \left(b - d\right) dv,\quad b = r q,\; d = \frac{1}{\tau}
+```
+
+```math
+\Lambda(T) = \int_0^T F(t)\, \pi(t)\, dt, \qquad
+P_{\text{origin}}(T) \approx 1 - e^{-\Lambda(T)}, \qquad
+\pi = 1 - \frac{1}{R} \;\text{when the rates are constant}
+```
+
+**What its tests found.** The linear form, founders times survival, overpredicted which sites keep a lineage; the missing piece was saturation, and the site as one chain, with saturation, predicted the share on fresh seeds and on capacities never simulated before. Both tests are inside the model that made the data.
+
+![Calibration of the origin term: the linear form failed, the site chain with saturation passed](docs/figures/tested.svg)
+
+**What would refute it.** Close a setting to influx, cut its supply, and measure R on the same units. A pattern that persists while R is below one, or decays while R is above one, refutes the formulation. Telling a value just below one from one just above takes precise readings:
+
+![Share of simulated experiments that place R on the correct side of one, against the number of readings, at three levels of noise](docs/figures/falsifier.svg)
+
+The mathematics of the spark is that of evolutionary rescue and seasonal disease emergence, and supply times establishment has been written for an organised chemical state before; the records say what the project may claim as its own and what it cites. The current state of every statement is in the sections above, computed from the records.
 
 ## What to read
 
