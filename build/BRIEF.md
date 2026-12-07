@@ -8,13 +8,13 @@ The state of the project in computed numbers, for a reviewer or an agent that st
 
 | | |
 | --- | --- |
-| Claims | 33: 3 assumed, 1 reported, 24 computed, 5 withdrawn |
-| Questions | 7 open or proposed, of 18 |
-| Decisions | 10 in force, 1 superseded |
-| Iterations | 12: 1 running, 11 closed |
+| Claims | 35: 3 assumed, 1 reported, 25 computed, 6 withdrawn |
+| Questions | 6 open or proposed, of 18 |
+| Decisions | 10 in force, 2 superseded |
+| Iterations | 12: 12 closed |
 | Sources | 7: 7 extract |
 | Open tasks | 0, of which 0 wait for a decision or for someone outside |
-| Changes, by the way each cut | 8 against, 5 for, 7 neutral |
+| Changes, by the way each cut | 8 against, 5 for, 10 neutral |
 
 ## What has been overturned
 
@@ -23,7 +23,9 @@ The state of the project in computed numbers, for a reviewer or an agent that st
 - [C-0017](../claims/C-0017.md) · withdrawn · A set of kinds that make each other can cross the threshold when no kind does alone: the threshold is the spectral radius of the next-generation matrix
 - [C-0021](../claims/C-0021.md) · withdrawn · Halving measurement noise lets the drive-cut measurements separate R 0.9 from 1.1: at 5 percent noise 83 and 80 percent of replicates fall on the correct side, at 2 percent 86 and 88
 - [C-0022](../claims/C-0022.md) · withdrawn · More readings after the drive cut do not help: at 2 percent noise 64 readings separate R 0.9 from 1.1 worse than 10
+- [C-0031](../claims/C-0031.md) · withdrawn · With a converged fit 10 readings separate R 0.9 from 1.1 in at least 80 percent of replicates only at 2 percent noise; at 5 percent it takes 20 readings or more
 - [D-0008](../decisions/D-0008.md) · superseded by D-0010 · The falsifier returns to the threshold itself for designs whose measurement noise is at most 5 percent
+- [D-0011](../decisions/D-0011.md) · superseded by D-0012 · The formulation gains an origin term: the probability that a setting holds self-maintaining material by a time is that of a birth-death-immigration process with saturation
 
 ## What stands
 
@@ -52,9 +54,10 @@ The state of the project in computed numbers, for a reviewer or an agent that st
 - [C-0028](../claims/C-0028.md) · computation, computed · From Gianni et al. (2026, Science 391:1022–1028, doi:10.1126/science.adt2760) alone: the (+) strand of QT45 made by QT45 reached 0.17 percent of 8 nM primer with 80 nM ribozyme in 72 days, r ≈ 2.4 × 10⁻⁶ per day per ribozyme; 43.4 percent of full-length produ…
 - [C-0029](../claims/C-0029.md) · computation, computed · At 10 percent measurement noise, with 10 readings, all five designs, the saturating fitted model, 1,000 replicates and a converged fit (1,000 Nelder–Mead iterations, five starts), the share of replicates on the correct side of one (R = 0.9 / R = 1.1) against…
 - [C-0030](../claims/C-0030.md) · computation, computed · With a window of 3 lifetimes after the drive cut, 10 percent noise and a converged fit of the saturating model, the median fitted R is 0.838 for a true 0.9 and 1.028 for a true 1.1 (16th–84th percentiles 0.68–1.18 and 0.80–1.64), and the share on the correct…
-- [C-0031](../claims/C-0031.md) · computation, computed · With all five designs, a window of 12 lifetimes, the saturating fitted model, 1,000 replicates and a converged fit, the share on the correct side of one (R = 0.9 / R = 1.1), old budget → converged: | Readings | noise 0.10 | noise 0.05 | noise 0.02 (I-0008) |…
 - [C-0032](../claims/C-0032.md) · computation, computed · On 12,800 independent sites per scenario and capacity (the model of the 3D scene, no exchange, no influx, drive cut and closure at 20 lifetimes, end at 30; fresh seeds), the share of sites that hold a heritable unit at the end, predicted by the site as one ch…
 - [C-0033](../claims/C-0033.md) · computation, computed · On the same sites, the median founding time of the first lineage that lasts to the end, predicted by a lineage alone on a saturating site against observed: | Scenario | K = 20 | K = 40 | K = 80 | | --- | --- | --- | --- | | drying | 127.4 / 139.1 | 125.1 / 13…
+- [C-0034](../claims/C-0034.md) · computation, computed · With all five designs, a window of 12 lifetimes, the saturating fitted model, a converged fit (1,000 iterations, five starts) and an independent random stream per replicate (hashed seeds), the share of replicates on the correct side of one (R = 0.9 / R = 1.1)…
+- [C-0035](../claims/C-0035.md) · computation, computed · Five independent runs of 1,000 replicates each, at 5 percent noise, 10 readings and a window of 12 lifetimes, give shares on the correct side of 0.774, 0.780, 0.805, 0.765, 0.737 at R = 0.9 (standard deviation 0.025) and 0.773, 0.814, 0.803, 0.778, 0.804 at R…
 
 ## Open questions
 
@@ -66,11 +69,10 @@ The state of the project in computed numbers, for a reviewer or an agent that st
 | [Q-0015](../questions/Q-0015.md) | Does the share of single-founder compartments in which a replicator takes off equal 1 - 1/R, with R measured independently from growth and decay? | open | laboratory | A paired measurement on one replicator system, for example a cross-catalytic RNA ligase pair (Lincoln and Joyce 2009) or a Qβ replicase template: R from growth and decay curves, π̂ from limiting dilution, at two or more… |
 | [Q-0016](../questions/Q-0016.md) | When was the lineage that lasts founded: does a form with competition between lineages on one site place its founding time? | open | data | A two-type chain on one site (the lineage being followed and all the others) or a direct simulation of the first lasting lineage's founding time against a form that includes the others' occupancy, with its prediction fi… |
 | [Q-0017](../questions/Q-0017.md) | Does the origin term hold with exchange between neighbouring sites and with influx, when founders come from outside the site? | open | data | The site chain extended with immigration from neighbours (coupled sites, or a mean-field flux) and from influx, its prediction fixed before rerunning the ensembles of I-0011 with exchange and influx switched on. |
-| [Q-0018](../questions/Q-0018.md) | Do the fit studies' shares hold when every replicate has an independent random stream? | open | data | Rerun the conditions behind C-0023, C-0029, C-0030 and C-0031 with hashed seeds (`fitcore --seeding hashed`), and the condition that decides D-0010 with several independent seeds, the prediction fixed before the runs. |
 
 ## Iterations under way
 
-- [I-0012](../iterations/I-0012.md) · running · Do the fit studies' shares hold when every replicate has an independent random stream? · on Q-0018
+None.
 
 ## What waits for a decision or for someone outside
 
@@ -78,6 +80,8 @@ Nothing.
 
 ## Latest released changes
 
-**0.11.0 (2026-12-07)**
+**0.12.0 (2026-12-07)**
 
-- [for] The formulation gains an origin term (D-0011): the probability that a setting holds self-maintaining material by T is that of a birth–death–immigration process with saturation, and the spark function Λ = ∫ F π is its limit for rare founders. Tested on fresh seeds and on two capacities never simulated before, it predicts the share of sites that keep a unit within 0.013 and every bin within 0.048 (C-0032). One part failed, as the prediction warned: the founding time of the lasting lineage (C-0033, Q-0016). The test is internal to the model; the laboratory counterpart is Q-0015. The 3D scene shows the term per site: a glow that grows with the predicted probability and the expected number of sites against the observed.
+- [neutral] Every fit study had drawn neighbouring replicates from one random stream shifted by a draw (found with the new exact engine `simulations/sparkcore`). With independent streams the shares hold within sampling error except one, which moved by 0.039 (C-0031 withdrawn, restated as C-0034); at 5 percent noise and 10 readings five independent seeds average 0.77 and 0.79, so D-0010's limit of 2 percent stands; a single run's share is uncertain by about 0.02 (C-0035). One part of the prediction could not be tested as designed: its five seeds shared their replicates, and were rerun far apart.
+- [neutral] D-0012 restates the origin term with its novelty narrowed: a forward-citation check found supply times establishment already written and tested for an organised chemical state (Martínez-Reyes and Turyshev 2026) and the time-varying hazard and founding-time density in evolutionary rescue (Uecker and Hermisson 2011); what the project may claim is the time-varying survival for replicators tied to the persistence threshold, the hazard of a whole setting, and the paired limiting-dilution measurement. Its scope: first-order production.
+- [neutral] The maquette is one page with a small framework (timeline, lamps, controls, layouts, 3D view); the 3D scene fills the window with the spark as its main panel; Enceladus is an environment of the scene, its vents on the rocky core, with the plume, the E ring and the moons it coats; the spark in hindsight marks the founding of every lineage that lasts. `simulations/sparkcore` simulates the scene's model exactly and agrees with the site chain within sampling error.
