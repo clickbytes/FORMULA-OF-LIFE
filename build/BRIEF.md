@@ -2,19 +2,19 @@
 
 # Brief
 
-**Version 0.8.0** · a research programme, not peer reviewed
+**Version 0.9.0** · a research programme, not peer reviewed
 
 The state of the project in computed numbers, for a reviewer or an agent that starts cold. Nothing here is typed by hand.
 
 | | |
 | --- | --- |
-| Claims | 24: 3 assumed, 1 reported, 19 computed, 1 withdrawn |
-| Questions | 5 open or proposed, of 13 |
+| Claims | 26: 3 assumed, 1 reported, 21 computed, 1 withdrawn |
+| Questions | 6 open or proposed, of 15 |
 | Decisions | 9 in force, 0 superseded |
-| Iterations | 8: 8 closed |
+| Iterations | 9: 9 closed |
 | Sources | 7: 7 extract |
-| Open tasks | 0, of which 0 wait for a decision or for someone outside |
-| Changes, by the way each cut | 5 against, 4 for, 6 neutral |
+| Open tasks | 1, of which 0 wait for a decision or for someone outside |
+| Changes, by the way each cut | 6 against, 4 for, 6 neutral |
 
 ## What has been overturned
 
@@ -45,6 +45,8 @@ The state of the project in computed numbers, for a reviewer or an agent that st
 - [C-0021](../claims/C-0021.md) · computation, computed · With all five designs, a window of 12 lifetimes, the saturating fitted model and 1,000 replicates per condition, the share of replicates on the correct side of one (R = 0.9 / R = 1.1) is: | Readings | noise 0.10 | noise 0.05 | noise 0.02 | | --- | --- | --- |…
 - [C-0023](../claims/C-0023.md) · computation, computed · With all five designs, a window of 12 lifetimes, the saturating fitted model, 2 percent measurement noise and 1,000 replicates per condition, a fit with 1,000 Nelder–Mead iterations and five starts places R = 0.9 and R = 1.1 on the correct side of one in 96.8…
 - [C-0024](../claims/C-0024.md) · computation, computed · On the same simulated data (10 readings, 2 percent noise, window of 12 lifetimes, seed 7000, 1,000 replicates), the share of replicates on the correct side of one depends on the optimiser's budget: | Iterations, starts | R = 0.9 | R = 1.1 | | --- | --- | ---…
+- [C-0025](../claims/C-0025.md) · computation, computed · On 12,800 independent sites per scenario (the model of the 3D scene, no exchange, no influx, capacity K = 40, drive cut and closure at 20 lifetimes, end at 30), the spark function evaluated on the same sites predicts and the simulation gives: | Scenario | pre…
+- [C-0026](../claims/C-0026.md) · computation, computed · Run after the result, not predicted: on the same sites with a capacity ten times larger (K = 400), the shortfall of C-0025 nearly vanishes: | Scenario | predicted share | observed | worst bin (≥ 200 sites) | predicted median founding time | observed | | --- |…
 
 ## Open questions
 
@@ -54,7 +56,8 @@ The state of the project in computed numbers, for a reviewer or an agent that st
 | [Q-0004](../questions/Q-0004.md) | In a graded series from sterile brine to biofilm, does an additive production term or the multiplicative rate model of recurrent-abiogenesis fit better? | open | data | A graded series searched with one detector, the appearance rate of new units plotted against biological density with closure and fresh supply subtracted: a rate that rises from zero where p0 is zero favours the additive… |
 | [Q-0010](../questions/Q-0010.md) | Does a single-vesicle record of the FR2 transfers show which vesicles carry the donor's state and which do not? | open | data, laboratory | Imaging or sorting of single vesicles before and after a transfer, with the donor state labelled, and the share of recipient vesicles that keep it compared with (1 − 2^−m)^k at the measured copy number. It needs laborat… |
 | [Q-0012](../questions/Q-0012.md) | With a converged optimiser, do the earlier fit studies stand: can the five designed measurements separate R 0.9 from 1.1 at 10 percent noise after all? | open | data | Rerun the grids of C-0012 (window 3 lifetimes, 10 percent noise), C-0013 (windows 3 to 24 lifetimes) and C-0021 (noise 10, 5 and 2 percent at 10 readings) with the converged budget of I-0008 and the same seeds, predicti… |
-| [Q-0013](../questions/Q-0013.md) | Does the spark function, founders times the probability of establishment, predict where and when lineages that keep themselves are founded? | open | data | An ensemble of the scene's model (`maquette/spark-model.js`) with independent sites (no exchange, no influx), five scenarios and 200 seeds of 64 sites each, compared with the formula evaluated on the same sites, with th… |
+| [Q-0014](../questions/Q-0014.md) | Does the spark function with the quasi-extinction of a saturated population predict which sites keep a lineage? | open | data | A corrected `sparkTheory()` with the quasi-extinction rate of the saturated population, its prediction written before rerunning `node analysis/q0013/spark_test.js run` on the same seeds, with the criteria of I-0009 (sha… |
+| [Q-0015](../questions/Q-0015.md) | Does the share of single-founder compartments in which a replicator takes off equal 1 - 1/R, with R measured independently from growth and decay? | open | laboratory | A paired measurement on one replicator system, for example a cross-catalytic RNA ligase pair (Lincoln and Joyce 2009) or a Qβ replicase template: R from growth and decay curves, π̂ from limiting dilution, at two or more… |
 
 ## Iterations under way
 
@@ -66,7 +69,6 @@ Nothing.
 
 ## Latest released changes
 
-**0.8.0 (2026-12-07)**
+**0.9.0 (2026-12-07)**
 
-- [for] The fall of the share with more readings was the optimiser's: with 1,000 iterations and five starts the drive-cut measurements at 2 percent noise place R 0.9 and 1.1 on the correct side of one in 97 to 99 percent of replicates at 10 to 64 readings (C-0023). C-0022 is withdrawn. The budget of every earlier study had not converged (C-0024; one prediction failed: the small problem was expected to have converged); D-0009 makes the shares of C-0012, C-0013 and C-0021 provisional until rerun (Q-0012, running).
-- [neutral] The maquette's 3D scene asks where the spark is: five scenarios that change r, tau or q in time, lineages founded on the grid and counted by generation, ignitions, exchange between neighbours, a timeline, status lamps and a narration; two maquette views show the lab's entities against the threshold and the FR2 genealogy. Q-0013 asks whether a spark function, founders times establishment, says when an origin happens.
+- [against] The spark function in its linear form fails its first test: on 64,000 independent sites of the scene's model it overpredicts which sites keep a lineage by 0.09 to 0.13, by up to 0.54 in bins, and puts the founding of lasting lineages too early (C-0025). All three parts of the prediction failed; it does not enter the formulation. After the result, a capacity ten times larger brings it within 0.02 (C-0026): what it leaves out is the extinction of a saturated population on sites just above one, the repair is Q-0014. Q-0015 asks for the laboratory counterpart, a limiting-dilution measurement of establishment against an independently measured R. T-0003 records that the ribozyme budget used a fidelity from the wrong reaction.

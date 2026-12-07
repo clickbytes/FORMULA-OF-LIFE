@@ -57,6 +57,32 @@ console.log(JSON.stringify(out));
 """
 
 
+THEORY = r"""
+const M = require(process.argv[1]);
+const F = JSON.parse(require("fs").readFileSync(0, "utf8"));
+const out = [];
+for (const R of [0.8, 1.0, 1.25, 2, 4]) {
+  const p = Object.assign(M.defaults(F), { scenario: "fixed", mig: 0, I: 0, cut: null, close: null });
+  const th = M.sparkTheory(p, Math.log10(R), 0.01), b = R / p.tau, d = 1 / p.tau, T = p.tEnd;
+  out.push({ R, pi: th.pi[0], piT: th.piT[0], exactT: R === 1 ? 1 / (1 + b * T) : (b - d) / (b - d * Math.exp(-(b - d) * T)) });
+}
+console.log(JSON.stringify(out));
+"""
+
+
+@unittest.skipUnless(NODE, "node is not installed")
+class SparkFunction(unittest.TestCase):
+    """The spark function's survival term reduces to the known results when the rates are constant."""
+
+    def test_constant_rates_give_one_minus_one_over_R_and_the_finite_horizon_formula(self):
+        text = DATA.read_text(encoding="utf-8")
+        done = subprocess.run([NODE, "-e", THEORY, str(ROOT / "maquette" / "spark-model.js")], input=text[text.index("{"):text.rindex("}") + 1],
+                              capture_output=True, text=True, encoding="utf-8", check=True)
+        for row in json.loads(done.stdout):
+            self.assertAlmostEqual(row["pi"], max(0.0, 1 - 1 / row["R"]), places=5, msg=row["R"])
+            self.assertAlmostEqual(row["piT"], row["exactT"], places=5, msg=row["R"])
+
+
 @unittest.skipUnless(NODE, "node is not installed")
 class SparkModel(unittest.TestCase):
     """What the 3D scene's model must do in every scenario, with its defaults and fixed seed."""

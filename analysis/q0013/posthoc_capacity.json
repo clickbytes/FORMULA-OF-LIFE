@@ -1,0 +1,122 @@
+{
+ "mode": "capacity",
+ "K": 400,
+ "seeds": 200,
+ "seed0": 9000,
+ "sites_per_seed": 64,
+ "mig": 0,
+ "I": 0,
+ "defaults": {
+  "scenario": "drying",
+  "seed": 20261207,
+  "meanLogR": 0.1,
+  "spread": 0.3,
+  "k": 5,
+  "m": 6,
+  "K": 40,
+  "J": 1,
+  "u": 0.03,
+  "I": 0,
+  "mig": 0.01,
+  "gspark": 10,
+  "tau": 10,
+  "tauP": 2,
+  "cut": 200,
+  "close": 200,
+  "tEnd": 300,
+  "dt": 0.1,
+  "snap": 1
+ },
+ "scenarios": {
+  "fixed": {
+   "sites": 12800,
+   "predicted_keep": 0.6155,
+   "observed_keep": 0.5944,
+   "predicted_median_founding": 32.55,
+   "observed_median_founding": 33.9,
+   "bins": [
+    {
+     "from": 0,
+     "to": 0.2,
+     "sites": 4024,
+     "predicted": 0.0365,
+     "observed": 0.0286
+    },
+    {
+     "from": 0.2,
+     "to": 0.4,
+     "sites": 627,
+     "predicted": 0.2961,
+     "observed": 0.2376
+    },
+    {
+     "from": 0.4,
+     "to": 0.6,
+     "sites": 481,
+     "predicted": 0.505,
+     "observed": 0.3701
+    },
+    {
+     "from": 0.6,
+     "to": 0.8,
+     "sites": 644,
+     "predicted": 0.7108,
+     "observed": 0.5963
+    },
+    {
+     "from": 0.8,
+     "to": 1,
+     "sites": 7024,
+     "predicted": 0.9746,
+     "observed": 0.9655
+    }
+   ],
+   "seconds": 195.2
+  },
+  "drying": {
+   "sites": 12800,
+   "predicted_keep": 0.5404,
+   "observed_keep": 0.525,
+   "predicted_median_founding": 124.05,
+   "observed_median_founding": 124.4,
+   "bins": [
+    {
+     "from": 0,
+     "to": 0.2,
+     "sites": 4296,
+     "predicted": 0.0402,
+     "observed": 0.0365
+    },
+    {
+     "from": 0.2,
+     "to": 0.4,
+     "sites": 884,
+     "predicted": 0.2955,
+     "observed": 0.2523
+    },
+    {
+     "from": 0.4,
+     "to": 0.6,
+     "sites": 836,
+     "predicted": 0.5051,
+     "observed": 0.4294
+    },
+    {
+     "from": 0.6,
+     "to": 0.8,
+     "sites": 1293,
+     "predicted": 0.7121,
+     "observed": 0.669
+    },
+    {
+     "from": 0.8,
+     "to": 1,
+     "sites": 5491,
+     "predicted": 0.9362,
+     "observed": 0.9317
+    }
+   ],
+   "seconds": 129.1
+  }
+ }
+}

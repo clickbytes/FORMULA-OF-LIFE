@@ -28,11 +28,17 @@ Generated from the question records in `questions/`: where the thinking forks, w
 
 **What would close it.** Rerun the grids of C-0012 (window 3 lifetimes, 10 percent noise), C-0013 (windows 3 to 24 lifetimes) and C-0021 (noise 10, 5 and 2 percent at 10 readings) with the converged budget of I-0008 and the same seeds, prediction fixed before the runs. The rule of D-0008 then decides: if 10 readings at 10 percent noise reach 80 percent on the correct side at both values, the noise limit goes; if not, the converged shares replace the old ones and the limit is restated.
 
-## Q-0013 · Does the spark function, founders times the probability of establishment, predict where and when lineages that keep themselves are founded?
+## Q-0014 · Does the spark function with the quasi-extinction of a saturated population predict which sites keep a lineage?
 
-**Status:** open · **Needs:** data · [record](questions/Q-0013.md)
+**Status:** open · **Needs:** data · [record](questions/Q-0014.md)
 
-**What would close it.** An ensemble of the scene's model (`maquette/spark-model.js`) with independent sites (no exchange, no influx), five scenarios and 200 seeds of 64 sites each, compared with the formula evaluated on the same sites, with the prediction fixed before the runs: the share of sites that keep a lineage, its calibration across sites, and the median founding time of the first lineage that keeps itself. Exchange between sites and influx are a second step with their own prediction. The formula's code and its identity test (constant rates give 1 - 1/R) are on `research/spark-function`.
+**What would close it.** A corrected `sparkTheory()` with the quasi-extinction rate of the saturated population, its prediction written before rerunning `node analysis/q0013/spark_test.js run` on the same seeds, with the criteria of I-0009 (share within 0.02, bins within 0.05, medians within 5).
+
+## Q-0015 · Does the share of single-founder compartments in which a replicator takes off equal 1 - 1/R, with R measured independently from growth and decay?
+
+**Status:** open · **Needs:** laboratory · [record](questions/Q-0015.md)
+
+**What would close it.** A paired measurement on one replicator system, for example a cross-catalytic RNA ligase pair (Lincoln and Joyce 2009) or a Qβ replicase template: R from growth and decay curves, π̂ from limiting dilution, at two or more conditions with R on both sides of one. Agreement within the errors would make the survival term an observed law for that system; a systematic gap would name what the linear process leaves out (non-exponential lifetimes, cooperativity, parasites).
 
 ## Settled
 
@@ -44,3 +50,4 @@ Generated from the question records in `questions/`: where the thinking forks, w
 - [Q-0008](questions/Q-0008.md) · Do the Project LIFE vesicle data show the copy-number signature of compositional fidelity? · answered by D-0006
 - [Q-0009](questions/Q-0009.md) · What sets the share of FR2 transfers that lose donor dependence: transfer volume, pre-feed reading, plate position or generation? · answered by D-0007
 - [Q-0011](questions/Q-0011.md) · Why do more readings at low noise lower the share on the correct side: the optimiser's iteration cap, or the model? · answered by D-0009
+- [Q-0013](questions/Q-0013.md) · Does the spark function, founders times the probability of establishment, predict where and when lineages that keep themselves are founded? · answered by C-0025, C-0026
