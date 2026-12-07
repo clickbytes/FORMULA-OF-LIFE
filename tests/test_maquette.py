@@ -6,6 +6,9 @@ import subprocess
 import sys
 import unittest
 
+sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
+import restore  # noqa: E402
+
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 DATA = ROOT / "maquette" / "data.js"
 
@@ -13,6 +16,7 @@ DATA = ROOT / "maquette" / "data.js"
 class Maquette(unittest.TestCase):
     def test_data_is_what_the_script_produces(self):
         saved = DATA.read_text(encoding="utf-8")
+        restore.keep(self, DATA)
         subprocess.run([sys.executable, "-I", str(ROOT / "analysis" / "maquette_data.py")], check=True, capture_output=True)
         self.assertEqual(saved, DATA.read_text(encoding="utf-8"), "run python analysis/maquette_data.py and commit maquette/data.js")
 
