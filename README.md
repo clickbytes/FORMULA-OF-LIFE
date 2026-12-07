@@ -64,7 +64,7 @@ Every symbol of the formula: what it is, its unit, its role, and which of the fi
 
 ## State
 
-**Version 0.12.0**, released 2026-12-07.
+**Version 0.13.0**, in progress, draft: this is not a release. The last released version is 0.12.0, on 2026-12-07.
 
 ## What is happening now
 
@@ -72,9 +72,10 @@ Every symbol of the formula: what it is, its unit, its role, and which of the fi
   - Question: [Q-0018](questions/Q-0018.md) Do the fit studies' shares hold when every replicate has an independent random stream?
   - Decision: By the rules fixed before the run: C-0031 is withdrawn and restated with independent streams as C-0034; the five-seed mean at 5 percent noise does not reach 0.80 at both values, so D-0010 stands; 2 percent noise still qualifies.
   - Direction of its changes: neutral
-- Recommended next: [Q-0017](questions/Q-0017.md) Does the origin term hold with exchange between neighbouring sites and with influx, when founders come from outside the site?
+- Under way: [I-0013](iterations/I-0013.md) Does the origin term hold with exchange between neighbouring sites and with influx, when founders come from outside the site? · running · on the branch `version/0.13`
+- Recommended next: [Q-0016](questions/Q-0016.md) When was the lineage that lasts founded: does a form with competition between lineages on one site place its founding time?
   - Needs: data
-  - To be worked on the branch `version/0.13`
+  - To be worked on the branch `version/0.14`
 
 ## What has been overturned
 

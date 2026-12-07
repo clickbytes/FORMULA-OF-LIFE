@@ -2,7 +2,7 @@
 
 # Brief
 
-**Version 0.12.0** · a research programme, not peer reviewed
+**Version 0.13.0** · a research programme, not peer reviewed
 
 The state of the project in computed numbers, for a reviewer or an agent that starts cold. Nothing here is typed by hand.
 
@@ -11,7 +11,7 @@ The state of the project in computed numbers, for a reviewer or an agent that st
 | Claims | 35: 3 assumed, 1 reported, 25 computed, 6 withdrawn |
 | Questions | 6 open or proposed, of 18 |
 | Decisions | 10 in force, 2 superseded |
-| Iterations | 12: 12 closed |
+| Iterations | 13: 1 running, 12 closed |
 | Sources | 7: 7 extract |
 | Open tasks | 0, of which 0 wait for a decision or for someone outside |
 | Changes, by the way each cut | 8 against, 5 for, 10 neutral |
@@ -72,7 +72,7 @@ The state of the project in computed numbers, for a reviewer or an agent that st
 
 ## Iterations under way
 
-None.
+- [I-0013](../iterations/I-0013.md) · running · Does the origin term hold with exchange between neighbouring sites and with influx, when founders come from outside the site? · on Q-0017
 
 ## What waits for a decision or for someone outside
 
