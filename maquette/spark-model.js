@@ -40,6 +40,11 @@
   }
   const smooth = (t, a, b) => { const x = Math.min(1, Math.max(0, (t - a) / (b - a))); return x * x * (3 - 2 * x); };
   const fidelity = (m, k) => Math.pow(1 - Math.pow(2, -m), k);
+  // A capacity that grows (Q-0021): the factor on K at time t, 1 + (f - 1) smooth(t; 2 tau, 14 tau), the schedule the
+  // scenarios use for their own conditions. f = p.Kgrow, default 1, and then the factor is exactly 1, so every result
+  // is unchanged. In this model capacity changes g and nothing else: a unit's rate does not depend on the volume it
+  // sits in, so there is no dilution here (that is the second branch of Q-0021, and the model has no term for it).
+  const capacityFactor = (p, t) => { const f = p.Kgrow == null ? 1 : p.Kgrow; return f === 1 ? 1 : 1 + (f - 1) * smooth(t, 2 * p.tau, 14 * p.tau); };
 
   // Each scenario changes one factor of R in time; at its end conditions are the reference ones (for the cycles, the
   // reference is the dry peak). Times are in lifetimes tau: conditions improve from 2 tau to 14 tau.
@@ -197,7 +202,7 @@
       sites.forEach((s, si) => {
         let full = 0;
         for (const u of s.parts) full++;
-        const g = Math.max(0, 1 - full / p.K);
+        const g = Math.max(0, 1 - full / (p.K * capacityFactor(p, t)));
         const pBirth = pk(s.rRef * c.fr * g);
         // pool
         let pool = s.pool, made = 0;
@@ -353,7 +358,7 @@
       const drive = p.cut === null || t < p.cut, open = p.close === null || t < p.close;
       const k = 1 / p.tauP + (drive ? p.u : 0), target = drive ? p.J / k : 0;
       pool = target + (pool - target) * Math.exp(-k * h / 2);
-      steps[i] = { fr: c.fr, q: c.q, ftau: c.ftau, open, F: (drive ? p.u * pool : 0) + (open ? p.I : 0) };
+      steps[i] = { fr: c.fr, q: c.q, ftau: c.ftau, open, Kf: capacityFactor(p, t), F: (drive ? p.u * pool : 0) + (open ? p.I : 0) };
       pool = target + (pool - target) * Math.exp(-k * h / 2);
     }
     return { h, n, steps };
@@ -369,7 +374,7 @@
     if (!pre || pre.h !== h) pre = chainSteps(p, h);
     const n = pre.n, qRef = p.qOverride != null ? p.qOverride : fidelity(p.m, p.k);
     const rRef = Math.pow(10, base) / (qRef * p.tau);
-    const N = Math.max(1, Math.floor(qRef * p.K)) + 12;          // room above capacity for founders
+    const N = Math.max(1, Math.floor(qRef * p.K * Math.max(1, p.Kgrow == null ? 1 : p.Kgrow))) + 12;   // room above the largest capacity, for founders
     let P = new Float64Array(N + 1), Q = new Float64Array(N + 1);
     P[0] = 1;
     const lamA = new Float64Array(N + 1), muA = new Float64Array(N + 1);
@@ -377,7 +382,7 @@
     let hi = 0;                                                 // highest state that holds probability
     for (let i = 0; i < n; i++) {
       const c = pre.steps[i];
-      const b = rRef * c.fr * c.q, d = 1 / (p.tau * c.ftau) + (c.open ? p.mig : 0), cap = c.q * p.K;
+      const b = rRef * c.fr * c.q, d = 1 / (p.tau * c.ftau) + (c.open ? p.mig : 0), cap = c.q * p.K * c.Kf;
       const F = c.F + (Fext ? Fext[i] : 0);
       const maxRate = N * (b + d) + F, sub = Math.max(1, Math.ceil(h * maxRate / 0.3)), hs = h / sub;
       for (let m = 0; m <= N; m++) { lamA[m] = m * b * Math.max(0, 1 - m / cap); muA[m] = m * d; }
@@ -442,7 +447,7 @@
     };
   }
 
-  const api = { simulate, siteBases, neighbours, nodeConds, chainSteps, sparkTheory, sparkTheorySat, sparkSiteChain, sparkGridChain, rnaRate, conditions, effectiveShift, defaults, fidelity, SCENARIOS, REC, G, NS };
+  const api = { simulate, siteBases, neighbours, nodeConds, chainSteps, capacityFactor, sparkTheory, sparkTheorySat, sparkSiteChain, sparkGridChain, rnaRate, conditions, effectiveShift, defaults, fidelity, SCENARIOS, REC, G, NS };
   if (typeof module !== "undefined" && module.exports) module.exports = api;
   else root.SPARK = api;
 })(this);
