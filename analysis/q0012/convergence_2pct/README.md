@@ -1,0 +1,1 @@
+The convergence check required by D-0009, at the settings of I-0008 (2 percent noise, window 120, seed 7000, 1,000 replicates): 3,000 Nelder–Mead iterations and five starts, at 10 and 64 readings. Run on 2026-12-07 after I-0008 closed, with `--iters 3000 --starts 5`; compare with `analysis/q0011/n10.json` and `n64.json` (1,000 iterations).
