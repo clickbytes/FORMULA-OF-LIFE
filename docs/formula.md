@@ -104,13 +104,13 @@ p(s) = \frac{R-1}{R - e^{-(R-1)\,s/\tau}} \;\xrightarrow{\;s\to\infty\;}\; 1 - \
 
 <p align="center"><img src="figures/charts/parameters.svg" width="100%" alt="The parameters of the formula, with their units, roles and measurements"></p>
 
-D1 to D5 are the five measurements of I-0001. Which of them identify $r$, $q$ and $\tau$, and how well near $R = 1$, is in C-0008 to C-0012 and C-0034.
+D1 to D5 are the five measurements of I-0001. Which of them identify $r$, $q$ and $\tau$, and how well near $R = 1$, is in C-0008, C-0009, C-0010, C-0011, C-0034 and C-0035; the earlier C-0012 and C-0013 on the same question are withdrawn.
 
 ### Below the threshold a pattern lasts only while it is supplied
 
 <p align="center"><img src="figures/charts/stock-after-cut.svg" width="90%" alt="The stock of heritable units after the drive is cut"></p>
 
-The saturating test model of Q-0002 ([`analysis/q0002/fit_study.py`](../analysis/q0002/fit_study.py), $K = 40$, $q = 0.9$, $\tau = 10$), closed to influx, with the drive on for three lifetimes and then cut, at the four values of $R$ used in I-0001. At $R = 0.5$ the stock runs down to almost nothing within ten lifetimes; at $R = 2$ it settles at 18 units. At $R = 0.9$ and $1.1$ both curves still fall ten lifetimes after the cut, one towards zero and the other towards a small plateau: near one the two are slow to tell apart, which is what C-0012 measured for the fits.
+The saturating test model of Q-0002 ([`analysis/q0002/fit_study.py`](../analysis/q0002/fit_study.py), $K = 40$, $q = 0.9$, $\tau = 10$), closed to influx, with the drive on for three lifetimes and then cut, at the four values of $R$ used in I-0001. At $R = 0.5$ the stock runs down to almost nothing within ten lifetimes; at $R = 2$ it settles at 18 units. At $R = 0.9$ and $1.1$ both curves still fall ten lifetimes after the cut, one towards zero and the other towards a small plateau: near one the two are slow to tell apart, which is what C-0034 measures for the fits, restating the withdrawn C-0012 on independent random streams.
 
 ### One founder: the chance that its line lasts
 
