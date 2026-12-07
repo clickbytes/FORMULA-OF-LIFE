@@ -1,0 +1,256 @@
+{
+ "mode": "run",
+ "seeds": 200,
+ "seed0": 9000,
+ "sites_per_seed": 64,
+ "mig": 0,
+ "I": 0,
+ "defaults": {
+  "scenario": "drying",
+  "seed": 20261207,
+  "meanLogR": 0.1,
+  "spread": 0.3,
+  "k": 5,
+  "m": 6,
+  "K": 40,
+  "J": 1,
+  "u": 0.03,
+  "I": 0,
+  "mig": 0.01,
+  "gspark": 10,
+  "tau": 10,
+  "tauP": 2,
+  "cut": 200,
+  "close": 200,
+  "tEnd": 300,
+  "dt": 0.1,
+  "snap": 1
+ },
+ "scenarios": {
+  "drying": {
+   "sites": 12800,
+   "predicted_keep": 0.5404,
+   "observed_keep": 0.4386,
+   "predicted_median_founding": 124.05,
+   "observed_median_founding": 130.9,
+   "bins": [
+    {
+     "from": 0,
+     "to": 0.2,
+     "sites": 4296,
+     "predicted": 0.0402,
+     "observed": 0.0177
+    },
+    {
+     "from": 0.2,
+     "to": 0.4,
+     "sites": 884,
+     "predicted": 0.2955,
+     "observed": 0.1244
+    },
+    {
+     "from": 0.4,
+     "to": 0.6,
+     "sites": 836,
+     "predicted": 0.5051,
+     "observed": 0.2213
+    },
+    {
+     "from": 0.6,
+     "to": 0.8,
+     "sites": 1293,
+     "predicted": 0.7121,
+     "observed": 0.3805
+    },
+    {
+     "from": 0.8,
+     "to": 1,
+     "sites": 5491,
+     "predicted": 0.9362,
+     "observed": 0.8652
+    }
+   ],
+   "seconds": 53.9
+  },
+  "cycles": {
+   "sites": 12800,
+   "predicted_keep": 0.2112,
+   "observed_keep": 0.1177,
+   "predicted_median_founding": 47.6,
+   "observed_median_founding": 102.1,
+   "bins": [
+    {
+     "from": 0,
+     "to": 0.2,
+     "sites": 9488,
+     "predicted": 0.0189,
+     "observed": 0.0069
+    },
+    {
+     "from": 0.2,
+     "to": 0.4,
+     "sites": 549,
+     "predicted": 0.2847,
+     "observed": 0.0638
+    },
+    {
+     "from": 0.4,
+     "to": 0.6,
+     "sites": 368,
+     "predicted": 0.5004,
+     "observed": 0.1168
+    },
+    {
+     "from": 0.6,
+     "to": 0.8,
+     "sites": 405,
+     "predicted": 0.7042,
+     "observed": 0.1605
+    },
+    {
+     "from": 0.8,
+     "to": 1,
+     "sites": 1990,
+     "predicted": 0.9541,
+     "observed": 0.6528
+    }
+   ],
+   "seconds": 61.6
+  },
+  "mineral": {
+   "sites": 12800,
+   "predicted_keep": 0.5495,
+   "observed_keep": 0.4433,
+   "predicted_median_founding": 116.95,
+   "observed_median_founding": 124.95,
+   "bins": [
+    {
+     "from": 0,
+     "to": 0.2,
+     "sites": 4264,
+     "predicted": 0.0396,
+     "observed": 0.0174
+    },
+    {
+     "from": 0.2,
+     "to": 0.4,
+     "sites": 851,
+     "predicted": 0.2938,
+     "observed": 0.1046
+    },
+    {
+     "from": 0.4,
+     "to": 0.6,
+     "sites": 803,
+     "predicted": 0.5043,
+     "observed": 0.193
+    },
+    {
+     "from": 0.6,
+     "to": 0.8,
+     "sites": 1174,
+     "predicted": 0.7102,
+     "observed": 0.3382
+    },
+    {
+     "from": 0.8,
+     "to": 1,
+     "sites": 5708,
+     "predicted": 0.9418,
+     "observed": 0.8688
+    }
+   ],
+   "seconds": 60.8
+  },
+  "copies": {
+   "sites": 12800,
+   "predicted_keep": 0.5781,
+   "observed_keep": 0.462,
+   "predicted_median_founding": 90.9,
+   "observed_median_founding": 106.8,
+   "bins": [
+    {
+     "from": 0,
+     "to": 0.2,
+     "sites": 4153,
+     "predicted": 0.0384,
+     "observed": 0.0171
+    },
+    {
+     "from": 0.2,
+     "to": 0.4,
+     "sites": 749,
+     "predicted": 0.293,
+     "observed": 0.0681
+    },
+    {
+     "from": 0.4,
+     "to": 0.6,
+     "sites": 660,
+     "predicted": 0.5014,
+     "observed": 0.1712
+    },
+    {
+     "from": 0.6,
+     "to": 0.8,
+     "sites": 959,
+     "predicted": 0.7078,
+     "observed": 0.3253
+    },
+    {
+     "from": 0.8,
+     "to": 1,
+     "sites": 6279,
+     "predicted": 0.9572,
+     "observed": 0.8546
+    }
+   ],
+   "seconds": 58.9
+  },
+  "fixed": {
+   "sites": 12800,
+   "predicted_keep": 0.6155,
+   "observed_keep": 0.4807,
+   "predicted_median_founding": 32.55,
+   "observed_median_founding": 56.2,
+   "bins": [
+    {
+     "from": 0,
+     "to": 0.2,
+     "sites": 4024,
+     "predicted": 0.0365,
+     "observed": 0.0147
+    },
+    {
+     "from": 0.2,
+     "to": 0.4,
+     "sites": 627,
+     "predicted": 0.2961,
+     "observed": 0.0845
+    },
+    {
+     "from": 0.4,
+     "to": 0.6,
+     "sites": 481,
+     "predicted": 0.505,
+     "observed": 0.1185
+    },
+    {
+     "from": 0.6,
+     "to": 0.8,
+     "sites": 644,
+     "predicted": 0.7108,
+     "observed": 0.2112
+    },
+    {
+     "from": 0.8,
+     "to": 1,
+     "sites": 7024,
+     "predicted": 0.9746,
+     "observed": 0.8326
+    }
+   ],
+   "seconds": 61.7
+  }
+ }
+}

@@ -6,6 +6,10 @@ Version numbers: `0.Y.Z`, where `Y` is the iteration and `Z` an erratum to it. W
 
 ## Unreleased
 
+## 0.9.0 (2026-12-07)
+
+- [against] The spark function in its linear form fails its first test: on 64,000 independent sites of the scene's model it overpredicts which sites keep a lineage by 0.09 to 0.13, by up to 0.54 in bins, and puts the founding of lasting lineages too early (C-0025). All three parts of the prediction failed; it does not enter the formulation. After the result, a capacity ten times larger brings it within 0.02 (C-0026): what it leaves out is the extinction of a saturated population on sites just above one, the repair is Q-0014. Q-0015 asks for the laboratory counterpart, a limiting-dilution measurement of establishment against an independently measured R. T-0003 records that the ribozyme budget used a fidelity from the wrong reaction.
+
 ## 0.8.0 (2026-12-07)
 
 - [for] The fall of the share with more readings was the optimiser's: with 1,000 iterations and five starts the drive-cut measurements at 2 percent noise place R 0.9 and 1.1 on the correct side of one in 97 to 99 percent of replicates at 10 to 64 readings (C-0023). C-0022 is withdrawn. The budget of every earlier study had not converged (C-0024; one prediction failed: the small problem was expected to have converged); D-0009 makes the shares of C-0012, C-0013 and C-0021 provisional until rerun (Q-0012, running).

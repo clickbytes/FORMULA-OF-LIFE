@@ -34,8 +34,9 @@ Written on 2026-12-06, before any measurement of a natural setting (D-0002):
 
 ## What remains
 
-1. Q-0013: the spark function, founders times the probability of establishment, as the term that says when an origin happens. It needs only computation and could add a second part to the formulation.
+1. Q-0014: the spark function with the extinction of a saturated population. Its linear form failed (C-0025); the repair is named (C-0026) and its test is built.
 2. Q-0012: the studies that narrowed the falsifier, rerun with a converged fit. It needs only computation; its grid is running.
-3. Q-0010: single vesicles in a transfer, to read the FR2 split directly. It needs laboratory data.
-4. Q-0003: which natural setting can carry the measurements on one unit, now at a stated precision (at most 5 percent, better 2).
-5. Q-0004: additive or multiplicative production, on a graded series.
+3. Q-0015: establishment measured in the laboratory by limiting dilution against an independently measured R.
+4. Q-0010: single vesicles in a transfer, to read the FR2 split directly. It needs laboratory data.
+5. Q-0003: which natural setting can carry the measurements on one unit, now at a stated precision (at most 5 percent, better 2).
+6. Q-0004: additive or multiplicative production, on a graded series.

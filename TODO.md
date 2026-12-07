@@ -10,7 +10,7 @@ Nothing.
 
 ## Work the project can do unaided
 
-Nothing.
+- [T-0003](tasks/T-0003.md) · Correct the ribozyme budget: 94.1 percent per nucleotide is the complementary-strand fidelity, not self-copying (Gianni et al. 2026) · needs data · raised in 0.9.0
 
 ## Work that needs someone or something outside
 

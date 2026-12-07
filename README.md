@@ -11,16 +11,15 @@ The full formulation, with what is assumed and what would refute it, is in [`HYP
 
 ## State
 
-**Version 0.9.0**, in progress, draft: this is not a release. The last released version is 0.8.0, on 2026-12-07.
+**Version 0.9.0**, released 2026-12-07.
 
 ## What is happening now
 
-- Last closed iteration: [I-0008](iterations/I-0008.md) Is the fall of the share with more readings an artefact of the optimiser's budget?
-  - Question: [Q-0011](questions/Q-0011.md) Why do more readings at low noise lower the share on the correct side: the optimiser's iteration cap, or the model?
-  - Decision: By the rule fixed before the run, C-0022 is withdrawn as an artefact of the method.
-  - Direction of its changes: for
-- Under way: [I-0009](iterations/I-0009.md) Does the spark function, founders times the probability of establishment, predict where and when lineages that keep themselves are founded? · running · on the branch `version/0.9`
-- Recommended next: [Q-0012](questions/Q-0012.md) With a converged optimiser, do the earlier fit studies stand: can the five designed measurements separate R 0.9 from 1.1 at 10 percent noise after all?
+- Last closed iteration: [I-0009](iterations/I-0009.md) Does the spark function, founders times the probability of establishment, predict where and when lineages that keep themselves are founded?
+  - Question: [Q-0013](questions/Q-0013.md) Does the spark function, founders times the probability of establishment, predict where and when lineages that keep themselves are founded?
+  - Decision: By the rule fixed before the run, part 3 failed, so the spark function does not enter the formulation; the formulation is unchanged.
+  - Direction of its changes: against
+- Recommended next: [Q-0014](questions/Q-0014.md) Does the spark function with the quasi-extinction of a saturated population predict which sites keep a lineage?
   - Needs: data
   - To be worked on the branch `version/0.10`
 
@@ -30,7 +29,7 @@ The full formulation, with what is assumed and what would refute it, is in [`HYP
 
 ## What stands
 
-23 claims stand: 3 assumed, 1 reported, 19 computed.
+25 claims stand: 3 assumed, 1 reported, 21 computed.
 
 No claim is derived yet.
 
@@ -57,26 +56,28 @@ No claim is derived yet.
 - [C-0021](claims/C-0021.md) · computation, computed · With all five designs, a window of 12 lifetimes, the saturating fitted model and 1,000 replicates per condition, the share of replicates on the correct side of one (R = 0.9 / R = 1.1) is: | Readings | noise 0.10 | noise 0.05 | noise 0.02 |…
 - [C-0023](claims/C-0023.md) · computation, computed · With all five designs, a window of 12 lifetimes, the saturating fitted model, 2 percent measurement noise and 1,000 replicates per condition, a fit with 1,000 Nelder–Mead iterations and five starts places R = 0.9 and R = 1.1 on the correct…
 - [C-0024](claims/C-0024.md) · computation, computed · On the same simulated data (10 readings, 2 percent noise, window of 12 lifetimes, seed 7000, 1,000 replicates), the share of replicates on the correct side of one depends on the optimiser's budget: | Iterations, starts | R = 0.9 | R = 1.1…
+- [C-0025](claims/C-0025.md) · computation, computed · On 12,800 independent sites per scenario (the model of the 3D scene, no exchange, no influx, capacity K = 40, drive cut and closure at 20 lifetimes, end at 30), the spark function evaluated on the same sites predicts and the simulation giv…
+- [C-0026](claims/C-0026.md) · computation, computed · Run after the result, not predicted: on the same sites with a capacity ten times larger (K = 400), the shortfall of C-0025 nearly vanishes: | Scenario | predicted share | observed | worst bin (≥ 200 sites) | predicted median founding time…
 
 ## What is open, and who has to move it
 
 | Needs | Open |
 | --- | --- |
-| data (the project can do these unaided) | Q-0003 Which natural setting can carry the five measurements on one and the same unit?<br>Q-0004 In a graded series from sterile brine to biofilm, does an additive production term or the multiplicative rate model of recurrent-abiogenesis fit better?<br>Q-0010 Does a single-vesicle record of the FR2 transfers show which vesicles carry the donor's state and which do not?<br>Q-0012 With a converged optimiser, do the earlier fit studies stand: can the five designed measurements separate R 0.9 from 1.1 at 10 percent noise after all?<br>Q-0013 Does the spark function, founders times the probability of establishment, predict where and when lineages that keep themselves are founded? |
-| laboratory | Q-0010 Does a single-vesicle record of the FR2 transfers show which vesicles carry the donor's state and which do not? |
+| data (the project can do these unaided) | Q-0003 Which natural setting can carry the five measurements on one and the same unit?<br>Q-0004 In a graded series from sterile brine to biofilm, does an additive production term or the multiplicative rate model of recurrent-abiogenesis fit better?<br>Q-0010 Does a single-vesicle record of the FR2 transfers show which vesicles carry the donor's state and which do not?<br>Q-0012 With a converged optimiser, do the earlier fit studies stand: can the five designed measurements separate R 0.9 from 1.1 at 10 percent noise after all?<br>Q-0014 Does the spark function with the quasi-extinction of a saturated population predict which sites keep a lineage?<br>T-0003 Correct the ribozyme budget: 94.1 percent per nucleotide is the complementary-strand fidelity, not self-copying (Gianni et al. 2026) |
+| laboratory | Q-0010 Does a single-vesicle record of the FR2 transfers show which vesicles carry the donor's state and which do not?<br>Q-0015 Does the share of single-founder compartments in which a replicator takes off equal 1 - 1/R, with R measured independently from growth and decay? |
 | field | Q-0003 Which natural setting can carry the five measurements on one and the same unit? |
 
 ## Recent versions
 
 | Version | Released | Iteration | Question | Decision | Formulation changed | Cut | Tag | Release |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| 0.9.0 | 2026-12-07 | [I-0009](iterations/I-0009.md) | Q-0013 Does the spark function, founders times the probability of establishment, predict where and when lineages that keep themselves are founded? | By the rule fixed before the run, part 3 failed, so the spark function does not enter the formulation; the formulation is unchanged. | no | against | [v0.9.0](https://github.com/clickbytes/FORMULA-OF-LIFE/tree/v0.9.0) | [notes](https://github.com/clickbytes/FORMULA-OF-LIFE/releases/tag/v0.9.0) |
 | 0.8.0 | 2026-12-07 | [I-0008](iterations/I-0008.md) | Q-0011 Why do more readings at low noise lower the share on the correct side: the optimiser's iteration cap, or the model? | By the rule fixed before the run, C-0022 is withdrawn as an artefact of the method. | no | for | [v0.8.0](https://github.com/clickbytes/FORMULA-OF-LIFE/tree/v0.8.0) | [notes](https://github.com/clickbytes/FORMULA-OF-LIFE/releases/tag/v0.8.0) |
 | 0.7.0 | 2026-12-07 | [I-0007](iterations/I-0007.md) | Q-0007 Which added observable separates R just below one from just above it: more readings per window, lower noise, the age distribution of the stock, or replicate settings? | C-0021 and C-0022 recorded as computed. | yes | neutral | [v0.7.0](https://github.com/clickbytes/FORMULA-OF-LIFE/tree/v0.7.0) | [notes](https://github.com/clickbytes/FORMULA-OF-LIFE/releases/tag/v0.7.0) |
 | 0.6.0 | 2026-12-07 | [I-0006](iterations/I-0006.md) | Q-0009 What sets the share of FR2 transfers that lose donor dependence: transfer volume, pre-feed reading, plate position or generation? | C-0020 recorded as computed. | no | neutral | [v0.6.0](https://github.com/clickbytes/FORMULA-OF-LIFE/tree/v0.6.0) | [notes](https://github.com/clickbytes/FORMULA-OF-LIFE/releases/tag/v0.6.0) |
 | 0.5.0 | 2026-12-07 | [I-0005](iterations/I-0005.md) | Q-0008 Do the Project LIFE vesicle data show the copy-number signature of compositional fidelity? | C-0018 is recorded as computed under the pre-registered rule. | no | neutral | [v0.5.0](https://github.com/clickbytes/FORMULA-OF-LIFE/tree/v0.5.0) | [notes](https://github.com/clickbytes/FORMULA-OF-LIFE/releases/tag/v0.5.0) |
-| 0.4.0 | 2026-12-07 | [I-0004](iterations/I-0004.md) | Q-0005 What is the observable counterpart of the fidelity q in systems that inherit composition rather than sequence? | C-0014 and C-0015 recorded as computed, C-0016 and C-0017 as exploratory computations. | yes | for | [v0.4.0](https://github.com/clickbytes/FORMULA-OF-LIFE/tree/v0.4.0) | [notes](https://github.com/clickbytes/FORMULA-OF-LIFE/releases/tag/v0.4.0) |
 
-The 5 newest of 8. All of them: [VERSIONS.md](VERSIONS.md).
+The 5 newest of 9. All of them: [VERSIONS.md](VERSIONS.md).
 
 ## What to read
 

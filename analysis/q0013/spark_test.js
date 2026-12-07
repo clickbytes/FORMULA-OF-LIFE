@@ -80,6 +80,14 @@ const mode = process.argv[2] || "theory";
 const meta = { seeds: SEEDS, seed0: SEED0, sites_per_seed: M.NS, mig: 0, I: 0, defaults: M.defaults(FOL) };
 if (mode === "theory") console.log(JSON.stringify(Object.assign({ mode }, meta, { scenarios: theory() }), null, 1));
 else if (mode === "run") fs.writeFileSync(path.join(__dirname, "results.json"), JSON.stringify(Object.assign({ mode }, meta, { scenarios: run() }), null, 1) + "\n");
+else if (mode === "capacity") {
+  // run after the result, not predicted: the same sites with a capacity ten times larger, to see whether saturation
+  // (the small population K (1 - 1/R) of a site just above one) is what the formula leaves out
+  const save = SCENARIOS.splice(0, SCENARIOS.length, "fixed", "drying");
+  const out = run({ K: 10 * M.defaults(FOL).K });
+  SCENARIOS.splice(0, SCENARIOS.length, ...save);
+  fs.writeFileSync(path.join(__dirname, "posthoc_capacity.json"), JSON.stringify(Object.assign({ mode, K: 10 * M.defaults(FOL).K }, meta, { scenarios: out }), null, 1) + "\n");
+}
 else if (mode === "dt") {
   const save = SCENARIOS.splice(0, SCENARIOS.length, "drying");
   const a = run({ dt: 0.1 }).drying, b = run({ dt: 0.05 }).drying;
