@@ -20,7 +20,7 @@ Organised material of every kind the lab's projects study, from one-carbon compo
 
 Written on 2026-12-06, before any measurement of a natural setting (D-0002):
 
-- A setting closed to influx, with the stock, a lifetime clock, a series after the drive is cut and repeated readings of one unit's descendants measured on the same unit, in which a pattern persists after the drive is cut while the measured R is below one, or decays while R is above one. Since D-0003 (2026-12-07) this counts only where the measured R and its interval exclude one, and the fit behind it carries saturation: near one the five measurements cannot yet decide (C-0012). Since D-0008 it applies at the threshold itself again when the measurements have at most 5 percent relative noise, with a window of at least 12 lifetimes (C-0021).
+- A setting closed to influx, with the stock, a lifetime clock, a series after the drive is cut and repeated readings of one unit's descendants measured on the same unit, in which a pattern persists after the drive is cut while the measured R is below one, or decays while R is above one. Since D-0003 (2026-12-07) this counts only where the measured R and its interval exclude one, and the fit behind it carries saturation: near one the five measurements cannot yet decide (C-0029, C-0030). Since D-0010 it applies at the threshold itself when the measurements have at most 2 percent relative noise, with at least 10 readings, a window of at least 12 lifetimes and a converged fit (C-0031).
 - A demonstration that R near one cannot be identified even with closure and stock at realistic noise (Q-0002): the formulation would then have no falsifier and would be withdrawn.
 
 ## What is meant by the words
@@ -35,8 +35,7 @@ Written on 2026-12-06, before any measurement of a natural setting (D-0002):
 ## What remains
 
 1. Q-0014: the spark function with the extinction of a saturated population. Its linear form failed (C-0025); the repair is named (C-0026) and its test is built.
-2. Q-0012: the studies that narrowed the falsifier, rerun with a converged fit. It needs only computation; its grid is running.
-3. Q-0015: establishment measured in the laboratory by limiting dilution against an independently measured R.
-4. Q-0010: single vesicles in a transfer, to read the FR2 split directly. It needs laboratory data.
-5. Q-0003: which natural setting can carry the measurements on one unit, now at a stated precision (at most 5 percent, better 2).
-6. Q-0004: additive or multiplicative production, on a graded series.
+2. Q-0015: establishment measured in the laboratory by limiting dilution against an independently measured R.
+3. Q-0010: single vesicles in a transfer, to read the FR2 split directly. It needs laboratory data.
+4. Q-0003: which natural setting can carry the measurements on one unit, now at a stated precision (at most 2 percent at 10 readings; 5 percent may do with 20 or more, not yet adopted).
+5. Q-0004: additive or multiplicative production, on a graded series.

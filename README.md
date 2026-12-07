@@ -11,23 +11,26 @@ The full formulation, with what is assumed and what would refute it, is in [`HYP
 
 ## State
 
-**Version 0.10.0**, in progress, draft: this is not a release. The last released version is 0.9.0, on 2026-12-07.
+**Version 0.10.0**, released 2026-12-07.
 
 ## What is happening now
 
-- Last closed iteration: [I-0009](iterations/I-0009.md) Does the spark function, founders times the probability of establishment, predict where and when lineages that keep themselves are founded?
-  - Question: [Q-0013](questions/Q-0013.md) Does the spark function, founders times the probability of establishment, predict where and when lineages that keep themselves are founded?
-  - Decision: By the rule fixed before the run, part 3 failed, so the spark function does not enter the formulation; the formulation is unchanged.
+- Last closed iteration: [I-0010](iterations/I-0010.md) With a converged optimiser, do the earlier fit studies stand: can the five designed measurements separate R 0.9 from 1.1 at 10 percent noise after all?
+  - Question: [Q-0012](questions/Q-0012.md) With a converged optimiser, do the earlier fit studies stand: can the five designed measurements separate R 0.9 from 1.1 at 10 percent noise after all?
+  - Decision: By the rules fixed before the run: C-0012, C-0013 and C-0021 are withdrawn and replaced by C-0030, C-0029 and C-0031 with converged numbers; D-0010 supersedes D-0008 and restates the noise limit as the cheapest that reaches 0.80 at 10 read…
   - Direction of its changes: against
-- Under way: [I-0010](iterations/I-0010.md) With a converged optimiser, do the earlier fit studies stand: can the five designed measurements separate R 0.9 from 1.1 at 10 percent noise after all? · running · on the branch `version/0.10`
 - Recommended next: [Q-0014](questions/Q-0014.md) Does the spark function with the quasi-extinction of a saturated population predict which sites keep a lineage?
   - Needs: data
   - To be worked on the branch `version/0.11`
 
 ## What has been overturned
 
+- [C-0012](claims/C-0012.md) · withdrawn · With saturation in the fitted model the bias goes but the threshold stays blurred: R 0.9 and 1.1 are placed on the correct side of one in only 68 to 71 percent of replicates
+- [C-0013](claims/C-0013.md) · withdrawn · A window of up to 24 lifetimes after the drive cut does not separate R 0.9 from 1.1: the correct side of one plateaus at 79 and 74 percent from 12 lifetimes on
 - [C-0017](claims/C-0017.md) · withdrawn · A set of kinds that make each other can cross the threshold when no kind does alone: the threshold is the spectral radius of the next-generation matrix
+- [C-0021](claims/C-0021.md) · withdrawn · Halving measurement noise lets the drive-cut measurements separate R 0.9 from 1.1: at 5 percent noise 83 and 80 percent of replicates fall on the correct side, at 2 percent 86 and 88
 - [C-0022](claims/C-0022.md) · withdrawn · More readings after the drive cut do not help: at 2 percent noise 64 readings separate R 0.9 from 1.1 worse than 10
+- [D-0008](decisions/D-0008.md) · superseded by D-0010 · The falsifier returns to the threshold itself for designs whose measurement noise is at most 5 percent
 
 ## What stands
 
@@ -46,27 +49,27 @@ No claim is derived yet.
 - [C-0009](claims/C-0009.md) · computation, computed · In the test model of I-0001 with supply J and influx I unknown, the standard error of log R from D2 + D3 + D4 is 1.8 at R = 0.9 and 0.7 at R = 1.1, so R just below and just above one cannot be told apart; with the stock (D1) and closure (D…
 - [C-0010](claims/C-0010.md) · computation, computed · In the test model of I-0001, a stock that counts the material copied with errors (D1) together with the clock and the drive-cut series separates r from q without repeated readings; without the stock (D2 + D3 only) r and q stay confounded a…
 - [C-0011](claims/C-0011.md) · computation, computed · When the true system saturates (production multiplied by 1 − (N + W)/K, K = 40) and the fitted model does not, the fitted R is biased downward: at a true R of 1.1 it falls below one in 99 of 100 replicates with all five designs of I-0001 (…
-- [C-0012](claims/C-0012.md) · computation, computed · With saturation in the fitted model and the capacity K free, the medians of the fitted R are within 3 percent of the truth at R = 0.9 and 1.1, but each replicate lands on the correct side of one in only 68 percent (R = 0.9) and 71 percent…
-- [C-0013](claims/C-0013.md) · computation, computed · With the saturating fitted model, all parameters free, ten readings after the drive cut and 1,000 replicates per condition, the share of replicates on the correct side of one with all five designs rises from 0.658 (R = 0.9) and 0.669 (R =…
 - [C-0014](claims/C-0014.md) · computation, computed · When copies of each of k essential kinds are made up to m before division and each copy goes to either daughter with probability 1/2, the share of daughters holding every kind is (1 − 2^−m)^k: a simulation of 200,000 divisions per cell (k…
 - [C-0015](claims/C-0015.md) · computation, computed · For a lineage in which each viable compartment divides into two (R = 2q), the smallest copy number with q above 1/2 is 2, 2, 3, 4, 5, 7 and 8 for k = 1, 2, 5, 10, 20, 50 and 100 essential kinds, about log2(k / ln 2) + 1; when the copies be…
 - [C-0016](claims/C-0016.md) · computation, computed · For Candidatus Desulforudis audaxviator, if the Siberian and South African populations had been closed for the 20-million-year water age, at the measured doubling time of 1 to 10 years and a typical rate of 0.003 mutations per genome per g…
 - [C-0018](claims/C-0018.md) · computation, computed · In the Project LIFE FR2 data (960 donor-to-recipient transfers per arm, generations 1 to 10), the recipient's final absorbance given its donor's is described better by a mixture than by a regression with heavy-tailed noise.
 - [C-0019](claims/C-0019.md) · computation, computed · The donor-independent component of C-0018 does not lie at the background of fresh wells.
 - [C-0020](claims/C-0020.md) · computation, computed · On the 864 FR2 transfers per arm that have a pre-feed reading (generations 1 to 9), the mixture of a donor-tracking and a donor-independent share still beats a heavy-tailed regression with covariate-dependent scale by more than 10 in BIC w…
-- [C-0021](claims/C-0021.md) · computation, computed · With all five designs, a window of 12 lifetimes, the saturating fitted model and 1,000 replicates per condition, the share of replicates on the correct side of one (R = 0.9 / R = 1.1) is: | Readings | noise 0.10 | noise 0.05 | noise 0.02 |…
 - [C-0023](claims/C-0023.md) · computation, computed · With all five designs, a window of 12 lifetimes, the saturating fitted model, 2 percent measurement noise and 1,000 replicates per condition, a fit with 1,000 Nelder–Mead iterations and five starts places R = 0.9 and R = 1.1 on the correct…
 - [C-0024](claims/C-0024.md) · computation, computed · On the same simulated data (10 readings, 2 percent noise, window of 12 lifetimes, seed 7000, 1,000 replicates), the share of replicates on the correct side of one depends on the optimiser's budget: | Iterations, starts | R = 0.9 | R = 1.1…
 - [C-0025](claims/C-0025.md) · computation, computed · On 12,800 independent sites per scenario (the model of the 3D scene, no exchange, no influx, capacity K = 40, drive cut and closure at 20 lifetimes, end at 30), the spark function evaluated on the same sites predicts and the simulation giv…
 - [C-0026](claims/C-0026.md) · computation, computed · Run after the result, not predicted: on the same sites with a capacity ten times larger (K = 400), the shortfall of C-0025 nearly vanishes: | Scenario | predicted share | observed | worst bin (≥ 200 sites) | predicted median founding time…
 - [C-0027](claims/C-0027.md) · computation, computed · With several kinds of unit, the threshold R = 1 becomes the spectral radius of the next-generation matrix K (K[i][j] = new units of kind i made by one unit of kind j over its lifetime): two kinds that only make each other with entries 2.0…
 - [C-0028](claims/C-0028.md) · computation, computed · From Gianni et al.
+- [C-0029](claims/C-0029.md) · computation, computed · At 10 percent measurement noise, with 10 readings, all five designs, the saturating fitted model, 1,000 replicates and a converged fit (1,000 Nelder–Mead iterations, five starts), the share of replicates on the correct side of one (R = 0.9…
+- [C-0030](claims/C-0030.md) · computation, computed · With a window of 3 lifetimes after the drive cut, 10 percent noise and a converged fit of the saturating model, the median fitted R is 0.838 for a true 0.9 and 1.028 for a true 1.1 (16th–84th percentiles 0.68–1.18 and 0.80–1.64), and the s…
+- [C-0031](claims/C-0031.md) · computation, computed · With all five designs, a window of 12 lifetimes, the saturating fitted model, 1,000 replicates and a converged fit, the share on the correct side of one (R = 0.9 / R = 1.1), old budget → converged: | Readings | noise 0.10 | noise 0.05 | no…
 
 ## What is open, and who has to move it
 
 | Needs | Open |
 | --- | --- |
-| data (the project can do these unaided) | Q-0003 Which natural setting can carry the five measurements on one and the same unit?<br>Q-0004 In a graded series from sterile brine to biofilm, does an additive production term or the multiplicative rate model of recurrent-abiogenesis fit better?<br>Q-0010 Does a single-vesicle record of the FR2 transfers show which vesicles carry the donor's state and which do not?<br>Q-0012 With a converged optimiser, do the earlier fit studies stand: can the five designed measurements separate R 0.9 from 1.1 at 10 percent noise after all?<br>Q-0014 Does the spark function with the quasi-extinction of a saturated population predict which sites keep a lineage? |
+| data (the project can do these unaided) | Q-0003 Which natural setting can carry the five measurements on one and the same unit?<br>Q-0004 In a graded series from sterile brine to biofilm, does an additive production term or the multiplicative rate model of recurrent-abiogenesis fit better?<br>Q-0010 Does a single-vesicle record of the FR2 transfers show which vesicles carry the donor's state and which do not?<br>Q-0014 Does the spark function with the quasi-extinction of a saturated population predict which sites keep a lineage? |
 | laboratory | Q-0010 Does a single-vesicle record of the FR2 transfers show which vesicles carry the donor's state and which do not?<br>Q-0015 Does the share of single-founder compartments in which a replicator takes off equal 1 - 1/R, with R measured independently from growth and decay? |
 | field | Q-0003 Which natural setting can carry the five measurements on one and the same unit? |
 
@@ -74,13 +77,13 @@ No claim is derived yet.
 
 | Version | Released | Iteration | Question | Decision | Formulation changed | Cut | Tag | Release |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| 0.10.0 | 2026-12-07 | [I-0010](iterations/I-0010.md) | Q-0012 With a converged optimiser, do the earlier fit studies stand: can the five designed measurements separate R 0.9 from 1.1 at 10 percent noise after all? | By the rules fixed before the run: C-0012, C-0013 and C-0021 are withdrawn and replaced by C-0030, C-0029 and C-0031 with converged numbers; D-0010 supersedes D-0008 and restates the noise limit as the cheapest that reaches 0.80 at 10 read… | yes | against | [v0.10.0](https://github.com/clickbytes/FORMULA-OF-LIFE/tree/v0.10.0) | [notes](https://github.com/clickbytes/FORMULA-OF-LIFE/releases/tag/v0.10.0) |
 | 0.9.0 | 2026-12-07 | [I-0009](iterations/I-0009.md) | Q-0013 Does the spark function, founders times the probability of establishment, predict where and when lineages that keep themselves are founded? | By the rule fixed before the run, part 3 failed, so the spark function does not enter the formulation; the formulation is unchanged. | no | against | [v0.9.0](https://github.com/clickbytes/FORMULA-OF-LIFE/tree/v0.9.0) | [notes](https://github.com/clickbytes/FORMULA-OF-LIFE/releases/tag/v0.9.0) |
 | 0.8.0 | 2026-12-07 | [I-0008](iterations/I-0008.md) | Q-0011 Why do more readings at low noise lower the share on the correct side: the optimiser's iteration cap, or the model? | By the rule fixed before the run, C-0022 is withdrawn as an artefact of the method. | no | for | [v0.8.0](https://github.com/clickbytes/FORMULA-OF-LIFE/tree/v0.8.0) | [notes](https://github.com/clickbytes/FORMULA-OF-LIFE/releases/tag/v0.8.0) |
 | 0.7.0 | 2026-12-07 | [I-0007](iterations/I-0007.md) | Q-0007 Which added observable separates R just below one from just above it: more readings per window, lower noise, the age distribution of the stock, or replicate settings? | C-0021 and C-0022 recorded as computed. | yes | neutral | [v0.7.0](https://github.com/clickbytes/FORMULA-OF-LIFE/tree/v0.7.0) | [notes](https://github.com/clickbytes/FORMULA-OF-LIFE/releases/tag/v0.7.0) |
 | 0.6.0 | 2026-12-07 | [I-0006](iterations/I-0006.md) | Q-0009 What sets the share of FR2 transfers that lose donor dependence: transfer volume, pre-feed reading, plate position or generation? | C-0020 recorded as computed. | no | neutral | [v0.6.0](https://github.com/clickbytes/FORMULA-OF-LIFE/tree/v0.6.0) | [notes](https://github.com/clickbytes/FORMULA-OF-LIFE/releases/tag/v0.6.0) |
-| 0.5.0 | 2026-12-07 | [I-0005](iterations/I-0005.md) | Q-0008 Do the Project LIFE vesicle data show the copy-number signature of compositional fidelity? | C-0018 is recorded as computed under the pre-registered rule. | no | neutral | [v0.5.0](https://github.com/clickbytes/FORMULA-OF-LIFE/tree/v0.5.0) | [notes](https://github.com/clickbytes/FORMULA-OF-LIFE/releases/tag/v0.5.0) |
 
-The 5 newest of 9. All of them: [VERSIONS.md](VERSIONS.md).
+The 5 newest of 10. All of them: [VERSIONS.md](VERSIONS.md).
 
 ## What to read
 

@@ -6,6 +6,10 @@ Version numbers: `0.Y.Z`, where `Y` is the iteration and `Z` an erratum to it. W
 
 ## Unreleased
 
+## 0.10.0 (2026-12-07)
+
+- [against] The earlier fit studies do not stand with a converged fit: at 10 percent noise the drive-cut measurements place R 0.9 and 1.1 on the correct side in only 65 to 66 percent of replicates, not 79 and 74 (C-0029); at 3 lifetimes the saturating fit is still biased (C-0030); at 10 readings only 2 percent noise reaches 80 percent (C-0031). The unconverged optimiser had flattered high-noise results by staying near true-valued starts. C-0012, C-0013 and C-0021 are withdrawn; D-0010 supersedes D-0008 and narrows the falsifier at the threshold from 5 to 2 percent noise. Three parts of the prediction failed, two held. Found after the result: 5 percent with 20 or more readings reaches 82 to 87 percent; not adopted.
+
 - [against] The ribozyme budget was wrong in its inputs: it used the complementary-strand fidelity of QT45 and a half-life from another record. With r, q and τ from the one paper, QT45 copying itself has R ≈ 1.8 × 10⁻⁴ (C-0028), and production, not fidelity, keeps it below one. C-0017 is withdrawn and its spectral-radius part restated as C-0027.
 - [neutral] The research of 2026-12-07 (`docs/research/2026-12-07-sources/`) enters as data: 28 material classes with r, q and τ flagged as measured, inferred or missing (none has all three from one experiment), nine environments in physical units (Enceladus with two pH branches), and the RNA cleavage law of Li & Breaker. The 3D scene lets the reader pick a material and an editable environment. The spark function's mathematics is a transfer of evolutionary-rescue and seasonal-emergence theory; what may be new is its use for the origin of life with π tied to the same r, q and τ.
 

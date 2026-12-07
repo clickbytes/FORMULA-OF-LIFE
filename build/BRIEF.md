@@ -8,18 +8,22 @@ The state of the project in computed numbers, for a reviewer or an agent that st
 
 | | |
 | --- | --- |
-| Claims | 28: 3 assumed, 1 reported, 22 computed, 2 withdrawn |
-| Questions | 6 open or proposed, of 15 |
-| Decisions | 9 in force, 0 superseded |
-| Iterations | 10: 1 running, 9 closed |
+| Claims | 31: 3 assumed, 1 reported, 22 computed, 5 withdrawn |
+| Questions | 5 open or proposed, of 15 |
+| Decisions | 9 in force, 1 superseded |
+| Iterations | 10: 10 closed |
 | Sources | 7: 7 extract |
 | Open tasks | 0, of which 0 wait for a decision or for someone outside |
-| Changes, by the way each cut | 7 against, 4 for, 7 neutral |
+| Changes, by the way each cut | 8 against, 4 for, 7 neutral |
 
 ## What has been overturned
 
+- [C-0012](../claims/C-0012.md) · withdrawn · With saturation in the fitted model the bias goes but the threshold stays blurred: R 0.9 and 1.1 are placed on the correct side of one in only 68 to 71 percent of replicates
+- [C-0013](../claims/C-0013.md) · withdrawn · A window of up to 24 lifetimes after the drive cut does not separate R 0.9 from 1.1: the correct side of one plateaus at 79 and 74 percent from 12 lifetimes on
 - [C-0017](../claims/C-0017.md) · withdrawn · A set of kinds that make each other can cross the threshold when no kind does alone: the threshold is the spectral radius of the next-generation matrix
+- [C-0021](../claims/C-0021.md) · withdrawn · Halving measurement noise lets the drive-cut measurements separate R 0.9 from 1.1: at 5 percent noise 83 and 80 percent of replicates fall on the correct side, at 2 percent 86 and 88
 - [C-0022](../claims/C-0022.md) · withdrawn · More readings after the drive cut do not help: at 2 percent noise 64 readings separate R 0.9 from 1.1 worse than 10
+- [D-0008](../decisions/D-0008.md) · superseded by D-0010 · The falsifier returns to the threshold itself for designs whose measurement noise is at most 5 percent
 
 ## What stands
 
@@ -34,21 +38,21 @@ The state of the project in computed numbers, for a reviewer or an agent that st
 - [C-0009](../claims/C-0009.md) · computation, computed · In the test model of I-0001 with supply J and influx I unknown, the standard error of log R from D2 + D3 + D4 is 1.8 at R = 0.9 and 0.7 at R = 1.1, so R just below and just above one cannot be told apart; with the stock (D1) and closure (D5) added it is 0.08…
 - [C-0010](../claims/C-0010.md) · computation, computed · In the test model of I-0001, a stock that counts the material copied with errors (D1) together with the clock and the drive-cut series separates r from q without repeated readings; without the stock (D2 + D3 only) r and q stay confounded and only their produc…
 - [C-0011](../claims/C-0011.md) · computation, computed · When the true system saturates (production multiplied by 1 − (N + W)/K, K = 40) and the fitted model does not, the fitted R is biased downward: at a true R of 1.1 it falls below one in 99 of 100 replicates with all five designs of I-0001 (median 0.830), and a…
-- [C-0012](../claims/C-0012.md) · computation, computed · With saturation in the fitted model and the capacity K free, the medians of the fitted R are within 3 percent of the truth at R = 0.9 and 1.1, but each replicate lands on the correct side of one in only 68 percent (R = 0.9) and 71 percent (R = 1.1) of 100 rep…
-- [C-0013](../claims/C-0013.md) · computation, computed · With the saturating fitted model, all parameters free, ten readings after the drive cut and 1,000 replicates per condition, the share of replicates on the correct side of one with all five designs rises from 0.658 (R = 0.9) and 0.669 (R = 1.1) at a window of…
 - [C-0014](../claims/C-0014.md) · computation, computed · When copies of each of k essential kinds are made up to m before division and each copy goes to either daughter with probability 1/2, the share of daughters holding every kind is (1 − 2^−m)^k: a simulation of 200,000 divisions per cell (k from 1 to 100, m fro…
 - [C-0015](../claims/C-0015.md) · computation, computed · For a lineage in which each viable compartment divides into two (R = 2q), the smallest copy number with q above 1/2 is 2, 2, 3, 4, 5, 7 and 8 for k = 1, 2, 5, 10, 20, 50 and 100 essential kinds, about log2(k / ln 2) + 1; when the copies before division are Po…
 - [C-0016](../claims/C-0016.md) · computation, computed · For Candidatus Desulforudis audaxviator, if the Siberian and South African populations had been closed for the 20-million-year water age, at the measured doubling time of 1 to 10 years and a typical rate of 0.003 mutations per genome per generation, their cor…
 - [C-0018](../claims/C-0018.md) · computation, computed · In the Project LIFE FR2 data (960 donor-to-recipient transfers per arm, generations 1 to 10), the recipient's final absorbance given its donor's is described better by a mixture than by a regression with heavy-tailed noise. In the mixture, a share of 0.726 (a…
 - [C-0019](../claims/C-0019.md) · computation, computed · The donor-independent component of C-0018 does not lie at the background of fresh wells. Generation-0 wells have a median of 0.097 (D) and 0.091 (S). The donor-independent level is 0.441 and 0.512, and the 5th percentile of all recipient readings is 0.252 and…
 - [C-0020](../claims/C-0020.md) · computation, computed · On the 864 FR2 transfers per arm that have a pre-feed reading (generations 1 to 9), the mixture of a donor-tracking and a donor-independent share still beats a heavy-tailed regression with covariate-dependent scale by more than 10 in BIC with each recorded co…
-- [C-0021](../claims/C-0021.md) · computation, computed · With all five designs, a window of 12 lifetimes, the saturating fitted model and 1,000 replicates per condition, the share of replicates on the correct side of one (R = 0.9 / R = 1.1) is: | Readings | noise 0.10 | noise 0.05 | noise 0.02 | | --- | --- | --- |…
 - [C-0023](../claims/C-0023.md) · computation, computed · With all five designs, a window of 12 lifetimes, the saturating fitted model, 2 percent measurement noise and 1,000 replicates per condition, a fit with 1,000 Nelder–Mead iterations and five starts places R = 0.9 and R = 1.1 on the correct side of one in 96.8…
 - [C-0024](../claims/C-0024.md) · computation, computed · On the same simulated data (10 readings, 2 percent noise, window of 12 lifetimes, seed 7000, 1,000 replicates), the share of replicates on the correct side of one depends on the optimiser's budget: | Iterations, starts | R = 0.9 | R = 1.1 | | --- | --- | ---…
 - [C-0025](../claims/C-0025.md) · computation, computed · On 12,800 independent sites per scenario (the model of the 3D scene, no exchange, no influx, capacity K = 40, drive cut and closure at 20 lifetimes, end at 30), the spark function evaluated on the same sites predicts and the simulation gives: | Scenario | pre…
 - [C-0026](../claims/C-0026.md) · computation, computed · Run after the result, not predicted: on the same sites with a capacity ten times larger (K = 400), the shortfall of C-0025 nearly vanishes: | Scenario | predicted share | observed | worst bin (≥ 200 sites) | predicted median founding time | observed | | --- |…
 - [C-0027](../claims/C-0027.md) · computation, computed · With several kinds of unit, the threshold R = 1 becomes the spectral radius of the next-generation matrix K (K[i][j] = new units of kind i made by one unit of kind j over its lifetime): two kinds that only make each other with entries 2.0 and 0.8 give 1.26 al…
 - [C-0028](../claims/C-0028.md) · computation, computed · From Gianni et al. (2026, Science 391:1022–1028, doi:10.1126/science.adt2760) alone: the (+) strand of QT45 made by QT45 reached 0.17 percent of 8 nM primer with 80 nM ribozyme in 72 days, r ≈ 2.4 × 10⁻⁶ per day per ribozyme; 43.4 percent of full-length produ…
+- [C-0029](../claims/C-0029.md) · computation, computed · At 10 percent measurement noise, with 10 readings, all five designs, the saturating fitted model, 1,000 replicates and a converged fit (1,000 Nelder–Mead iterations, five starts), the share of replicates on the correct side of one (R = 0.9 / R = 1.1) against…
+- [C-0030](../claims/C-0030.md) · computation, computed · With a window of 3 lifetimes after the drive cut, 10 percent noise and a converged fit of the saturating model, the median fitted R is 0.838 for a true 0.9 and 1.028 for a true 1.1 (16th–84th percentiles 0.68–1.18 and 0.80–1.64), and the share on the correct…
+- [C-0031](../claims/C-0031.md) · computation, computed · With all five designs, a window of 12 lifetimes, the saturating fitted model, 1,000 replicates and a converged fit, the share on the correct side of one (R = 0.9 / R = 1.1), old budget → converged: | Readings | noise 0.10 | noise 0.05 | noise 0.02 (I-0008) |…
 
 ## Open questions
 
@@ -57,13 +61,12 @@ The state of the project in computed numbers, for a reviewer or an agent that st
 | [Q-0003](../questions/Q-0003.md) | Which natural setting can carry the five measurements on one and the same unit? | open | data, field | For each candidate, a written measurement plan saying which of the five measurements is possible on one unit and at what cost, or why it is not. |
 | [Q-0004](../questions/Q-0004.md) | In a graded series from sterile brine to biofilm, does an additive production term or the multiplicative rate model of recurrent-abiogenesis fit better? | open | data | A graded series searched with one detector, the appearance rate of new units plotted against biological density with closure and fresh supply subtracted: a rate that rises from zero where p0 is zero favours the additive… |
 | [Q-0010](../questions/Q-0010.md) | Does a single-vesicle record of the FR2 transfers show which vesicles carry the donor's state and which do not? | open | data, laboratory | Imaging or sorting of single vesicles before and after a transfer, with the donor state labelled, and the share of recipient vesicles that keep it compared with (1 − 2^−m)^k at the measured copy number. It needs laborat… |
-| [Q-0012](../questions/Q-0012.md) | With a converged optimiser, do the earlier fit studies stand: can the five designed measurements separate R 0.9 from 1.1 at 10 percent noise after all? | open | data | Rerun the grids of C-0012 (window 3 lifetimes, 10 percent noise), C-0013 (windows 3 to 24 lifetimes) and C-0021 (noise 10, 5 and 2 percent at 10 readings) with the converged budget of I-0008 and the same seeds, predicti… |
 | [Q-0014](../questions/Q-0014.md) | Does the spark function with the quasi-extinction of a saturated population predict which sites keep a lineage? | open | data | A corrected `sparkTheory()` with the quasi-extinction rate of the saturated population, its prediction written before rerunning `node analysis/q0013/spark_test.js run` on the same seeds, with the criteria of I-0009 (sha… |
 | [Q-0015](../questions/Q-0015.md) | Does the share of single-founder compartments in which a replicator takes off equal 1 - 1/R, with R measured independently from growth and decay? | open | laboratory | A paired measurement on one replicator system, for example a cross-catalytic RNA ligase pair (Lincoln and Joyce 2009) or a Qβ replicase template: R from growth and decay curves, π̂ from limiting dilution, at two or more… |
 
 ## Iterations under way
 
-- [I-0010](../iterations/I-0010.md) · running · With a converged optimiser, do the earlier fit studies stand: can the five designed measurements separate R 0.9 from 1.1 at 10 percent noise after all? · on Q-0012
+None.
 
 ## What waits for a decision or for someone outside
 
@@ -71,6 +74,8 @@ Nothing.
 
 ## Latest released changes
 
-**0.9.0 (2026-12-07)**
+**0.10.0 (2026-12-07)**
 
-- [against] The spark function in its linear form fails its first test: on 64,000 independent sites of the scene's model it overpredicts which sites keep a lineage by 0.09 to 0.13, by up to 0.54 in bins, and puts the founding of lasting lineages too early (C-0025). All three parts of the prediction failed; it does not enter the formulation. After the result, a capacity ten times larger brings it within 0.02 (C-0026): what it leaves out is the extinction of a saturated population on sites just above one, the repair is Q-0014. Q-0015 asks for the laboratory counterpart, a limiting-dilution measurement of establishment against an independently measured R. T-0003 records that the ribozyme budget used a fidelity from the wrong reaction.
+- [against] The earlier fit studies do not stand with a converged fit: at 10 percent noise the drive-cut measurements place R 0.9 and 1.1 on the correct side in only 65 to 66 percent of replicates, not 79 and 74 (C-0029); at 3 lifetimes the saturating fit is still biased (C-0030); at 10 readings only 2 percent noise reaches 80 percent (C-0031). The unconverged optimiser had flattered high-noise results by staying near true-valued starts. C-0012, C-0013 and C-0021 are withdrawn; D-0010 supersedes D-0008 and narrows the falsifier at the threshold from 5 to 2 percent noise. Three parts of the prediction failed, two held. Found after the result: 5 percent with 20 or more readings reaches 82 to 87 percent; not adopted.
+- [against] The ribozyme budget was wrong in its inputs: it used the complementary-strand fidelity of QT45 and a half-life from another record. With r, q and τ from the one paper, QT45 copying itself has R ≈ 1.8 × 10⁻⁴ (C-0028), and production, not fidelity, keeps it below one. C-0017 is withdrawn and its spectral-radius part restated as C-0027.
+- [neutral] The research of 2026-12-07 (`docs/research/2026-12-07-sources/`) enters as data: 28 material classes with r, q and τ flagged as measured, inferred or missing (none has all three from one experiment), nine environments in physical units (Enceladus with two pH branches), and the RNA cleavage law of Li & Breaker. The 3D scene lets the reader pick a material and an editable environment. The spark function's mathematics is a transfer of evolutionary-rescue and seasonal-emergence theory; what may be new is its use for the origin of life with π tied to the same r, q and τ.
