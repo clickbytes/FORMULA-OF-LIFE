@@ -11,7 +11,7 @@ The full formulation, with what is assumed and what would refute it, is in [`HYP
 
 ## State
 
-**Version 0.7.0**, in progress, draft: this is not a release. The last released version is 0.6.0, on 2026-12-07.
+**Version 0.7.0**, released 2026-12-07.
 
 ## What is happening now
 
@@ -68,13 +68,13 @@ No claim is derived yet.
 
 | Version | Released | Iteration | Question | Decision | Formulation changed | Cut | Tag | Release |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| 0.7.0 | 2026-12-07 | [I-0007](iterations/I-0007.md) | Q-0007 Which added observable separates R just below one from just above it: more readings per window, lower noise, the age distribution of the stock, or replicate settings? | C-0021 and C-0022 recorded as computed. | yes | neutral | [v0.7.0](https://github.com/clickbytes/FORMULA-OF-LIFE/tree/v0.7.0) | [notes](https://github.com/clickbytes/FORMULA-OF-LIFE/releases/tag/v0.7.0) |
 | 0.6.0 | 2026-12-07 | [I-0006](iterations/I-0006.md) | Q-0009 What sets the share of FR2 transfers that lose donor dependence: transfer volume, pre-feed reading, plate position or generation? | C-0020 recorded as computed. | no | neutral | [v0.6.0](https://github.com/clickbytes/FORMULA-OF-LIFE/tree/v0.6.0) | [notes](https://github.com/clickbytes/FORMULA-OF-LIFE/releases/tag/v0.6.0) |
 | 0.5.0 | 2026-12-07 | [I-0005](iterations/I-0005.md) | Q-0008 Do the Project LIFE vesicle data show the copy-number signature of compositional fidelity? | C-0018 is recorded as computed under the pre-registered rule. | no | neutral | [v0.5.0](https://github.com/clickbytes/FORMULA-OF-LIFE/tree/v0.5.0) | [notes](https://github.com/clickbytes/FORMULA-OF-LIFE/releases/tag/v0.5.0) |
 | 0.4.0 | 2026-12-07 | [I-0004](iterations/I-0004.md) | Q-0005 What is the observable counterpart of the fidelity q in systems that inherit composition rather than sequence? | C-0014 and C-0015 recorded as computed, C-0016 and C-0017 as exploratory computations. | yes | for | [v0.4.0](https://github.com/clickbytes/FORMULA-OF-LIFE/tree/v0.4.0) | [notes](https://github.com/clickbytes/FORMULA-OF-LIFE/releases/tag/v0.4.0) |
 | 0.3.0 | 2026-12-07 | [I-0003](iterations/I-0003.md) | Q-0006 Does a longer window after the drive cut, or another observable, separate R just below one from just above it? | C-0013 recorded as computed. | no | against | [v0.3.0](https://github.com/clickbytes/FORMULA-OF-LIFE/tree/v0.3.0) | [notes](https://github.com/clickbytes/FORMULA-OF-LIFE/releases/tag/v0.3.0) |
-| 0.2.0 | 2026-12-07 | [I-0002](iterations/I-0002.md) | Q-0002 Does the falsifier survive realistic noise, a saturating stock and unknown pool parameters, tested by fitting simulated data? | C-0011 and C-0012 recorded as computed. | yes | against | [v0.2.0](https://github.com/clickbytes/FORMULA-OF-LIFE/tree/v0.2.0) | [notes](https://github.com/clickbytes/FORMULA-OF-LIFE/releases/tag/v0.2.0) |
 
-The 5 newest of 6. All of them: [VERSIONS.md](VERSIONS.md).
+The 5 newest of 7. All of them: [VERSIONS.md](VERSIONS.md).
 
 ## What to read
 

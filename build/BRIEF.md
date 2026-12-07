@@ -64,6 +64,7 @@ Nothing.
 
 ## Latest released changes
 
-**0.6.0 (2026-12-07)**
+**0.7.0 (2026-12-07)**
 
-- [neutral] No recorded covariate removes the FR2 split into donor-tracking and donor-independent transfers (C-0020); the pre-feed reading comes within two BIC points and halves the donor-independent share. Read as a discrete event of the transfer (D-0007); one prediction failed narrowly (pre-feed was expected to explain it). Whether single vesicles carry the state is Q-0010.
+- [for] The threshold can be tested again: with measurement noise of 5 percent the designed measurements separate R = 0.9 from R = 1.1 in 83 and 80 percent of replicates, with 2 percent in 86 and 88 (C-0021); the falsifier returns to the threshold for such designs (D-0008). The cheapest one is within one standard error of the line.
+- [against] More readings do not help and at low noise lower the share (C-0022), suspected to be the optimiser's fixed budget (Q-0011). `simulations/fitcore` takes `--times` and `--noise`.
