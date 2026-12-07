@@ -52,7 +52,7 @@
       const near = V().project(mvp, [-EXT, 0, EXT], w, h), far = V().project(mvp, [EXT, 0, -EXT], w, h);
       const left = near && far ? (near[0] < far[0] ? [-EXT, EXT] : [EXT, -EXT]) : [-EXT, EXT];
       const lv = L.level;
-      return [[[left[0], lv.pool, left[1]], "pool", "left"], [[left[0], (lv.u0 + lv.spark) / 2, left[1]], "heritable units: height = generation", "left"],
+      return [[[left[0], lv.pool, left[1]], "pool", "left"], [[left[0], (lv.u0 + lv.spark) / 2, left[1]], "units: height = generation", "left"],
         [[left[0], lv.spark, left[1]], `spark level: generation ${ctx.gspark}`, "left hot"], [[left[0], lv.copy, left[1]], "error copies", "left"]];
     };
     return common(L);

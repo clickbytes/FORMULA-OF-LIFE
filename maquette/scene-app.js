@@ -73,6 +73,7 @@
       if (mat.logR) sliders.set("meanLogR", mat.logR.value);
     }
     msel.value = p.material || "";
+    $("matbox").open = Boolean(mat);
     matCard(); envEditor();
   }
   function matCard() {
@@ -273,6 +274,7 @@
       head = "Only chemistry";
       sub = enceladus() ? `With this material and pH branch, units die before they make more of themselves (lifetime ${fmtDays(snap.tauDays)}). The alkaline branch shortens RNA lifetimes about a hundredfold; time at hot vents shortens them most.` : "The pool assembles a unit now and then; with R below one on every site each lineage dies out within a few generations.";
     }
+    sparkTiles(s);
     const stage = $("stage");
     stage.replaceChildren(head);
     if (periodic()) { const dry = snap.shift > M.effectiveShift(p, 0); stage.append(el("span", { className: "phase " + (dry ? "dry" : "wet"), textContent: dry ? "dry phase" : "wet phase" })); }
@@ -307,6 +309,22 @@
     dl.replaceChildren();
     for (const [k, v] of rows) dl.append(el("dt", { textContent: k }), el("dd", { textContent: v }));
     $("moments").querySelectorAll("button").forEach((b) => b.classList.toggle("past", +b.dataset.t <= t));
+  }
+
+  // the spark at a glance: the threshold, the first spark, the spark in hindsight, and the origin term against the run
+  function sparkTiles(s) {
+    const end = A.series[A.series.length - 1], k = idx(state.t), fx = (t) => (t === null ? "–" : `t ${fmtT(t)}`);
+    const tile = (value, caption, colour, wide) => { const d = el("div", { className: "tile" + (wide ? " wide" : "") }, el("b", { textContent: value }), el("span", { textContent: caption })); d.style.setProperty("--tile", colour); return d; };
+    const gap = A.firstCross !== null && A.firstOwn ? A.firstOwn.t - A.firstCross : null;
+    const hind = A.lastingFirst;
+    $("sparkstats").replaceChildren(
+      tile(fx(A.firstCross), A.firstCross === null ? "R never passes one on any site" : "R first passes one on a site", "#e0a43a"),
+      tile(A.firstOwn ? fx(A.firstOwn.t) : "none", gap !== null ? `first spark: ${fmtT(gap)} after the threshold` : "first spark: a lineage of " + p.gspark + " generations", "#ffe9a8"),
+      tile(hind ? fx(hind.t) : "none", hind ? `spark in hindsight: the first lasting lineage is founded${A.firstCross === null || hind.t < A.firstCross ? ", before R = 1 anywhere" : ""}` : "no lineage lasts to the end", "#ffcc40"),
+      tile(`${s.litN} / ${NS}`, `established lineages now (own ${s.lit[0]} · caught ${s.lit[1]} · seeded ${s.lit[2]})`, "#59d98e"),
+      tile(TH ? `${s.holds} vs ${TH.expected[k].toFixed(1)}` : `${s.holds}`, TH ? "sites holding a unit now: observed vs the origin term (the site as one chain, D-0011)" : "sites holding a unit now (the origin term is not computed for these rates)", "#a0dcff", true),
+      tile(TH ? `${end.holds} vs ${TH.expected[TH.expected.length - 1].toFixed(1)}` : `${end.holds}`, "at the end of the run: observed vs the origin term" + (p.mig > 0 ? " (the term leaves out exchange between sites)" : ""), "#ffffff", true),
+    );
   }
 
   function moments() {
@@ -494,7 +512,7 @@
         c.strokeStyle = "rgba(255,255,255,0.6)"; c.lineWidth = 1; c.beginPath(); c.moveTo(x0 + 6, y); c.lineTo(x - 2, y); c.moveTo(x - 2, y - 3); c.lineTo(x - 2, y + 3); c.stroke();
         const label = `${fmtT(A.firstOwn.t - A.firstCross)} from R = 1 to the first spark`;
         c.fillStyle = "#e8eaee";
-        if (x0 - 10 - c.measureText(label).width > o.left) { c.textAlign = "right"; c.fillText(label, x0 - 10, y + 4); } else c.fillText(label, x + 8, y + 4);
+        c.fillText(label, Math.max(o.left + 4, x0 + 8), y + 15);   // inside the plot's top, clear of the event rows
         c.textAlign = "left";
       },
     });
@@ -540,6 +558,8 @@
     if (e.key === "c" || e.key === "C") { const i = COLOURS.findIndex((x) => x[0] === state.colour); setColour(COLOURS[(i + 1) % COLOURS.length][0]); }
   });
   window.addEventListener("resize", () => { if (res) { drawTimeline(); view.draw(); } });
+  if (window.ResizeObserver) new ResizeObserver(() => { if (res && !$("view-scene").hidden) { drawTimeline(); view.draw(); } }).observe($("viewport"));
+  $("legendbtn").addEventListener("click", () => { const box = $("legend"); box.hidden = !box.hidden; $("legendbtn").setAttribute("aria-expanded", String(!box.hidden)); });
   FW.on("tab", (id) => { if (id === "tab-scene" && res) { drawTimeline(); view.draw(); } });
 
   // a deep link such as index.html#view=scene&env=enceladus&branch=A&material=QT45-plus&t=120&site=19 opens a moment

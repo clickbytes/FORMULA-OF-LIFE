@@ -27,73 +27,72 @@
   </nav>
 
   <main>
-    <section id="view-scene" role="tabpanel" aria-labelledby="tab-scene" class="wide">
-      <p class="lede scene-lede">Where is the spark? Sixty-four sites run the model as discrete units; a scenario or an environment changes the conditions in time; lineages ignite, spread and go out, and the drive cut with closure shows what keeps itself. Choose <b>Enceladus</b> among the environments to put the sites on the vents of its rocky core, with the plume, the E ring and the moons it coats. Every site runs the test model of iterations I-0001 and I-0002; the scenarios are illustrations with synthetic values.</p>
-    <div class="scene-layout">
-      <aside class="panel" aria-label="Controls">
-        <label class="scenario" for="scenario">scenario or environment
-          <select id="scenario"></select>
-        </label>
-        <p class="scenario-note" id="scenario-note"></p>
-        <div class="envbox" id="envbox" hidden></div>
-        <label class="scenario" for="material">material
-          <select id="material"></select>
-        </label>
-        <div class="matcard" id="matcard"></div>
-
-        <div class="lamps" id="lamps" aria-label="Status lamps" aria-live="polite"></div>
-
-        <div class="timebox">
-          <label for="t">time <output id="t-out"></output></label>
-          <input id="t" type="range" min="0" max="300" step="1" value="0">
-          <div class="buttons">
-            <button id="play" type="button">Play</button>
-            <button id="reset" type="button" title="Back to the start, with the scenario's drive cut and closure">Reset</button>
-            <button id="cut" type="button" title="Cut the drive at the current time: supply and assembly stop">Cut the drive here</button>
-            <button id="close" type="button" title="Close every site at the current time: no influx from outside, no exchange between neighbours">Close the sites here</button>
-          </div>
-          <div class="moments" id="moments" aria-label="Key moments; each jumps to its time"></div>
+    <section id="view-scene" role="tabpanel" aria-labelledby="tab-scene" class="app">
+      <aside class="side left" aria-label="Setting">
+        <div class="card">
+          <label class="field" for="scenario">scenario or environment
+            <select id="scenario"></select>
+          </label>
+          <details class="note-box"><summary>what this setting does</summary><p class="scenario-note" id="scenario-note"></p></details>
         </div>
-
-        <div class="colours" id="colours" role="group" aria-label="Colour units by"></div>
-
-        <details class="params-box">
-          <summary>parameters</summary>
-          <form id="params" aria-label="Parameters"></form>
-        </details>
-        <dl class="readout" id="readout" aria-live="polite"></dl>
+        <div class="card envbox" id="envbox" hidden></div>
+        <div class="card">
+          <label class="field" for="material">material
+            <select id="material"></select>
+          </label>
+          <details class="note-box" id="matbox"><summary>what was measured for it</summary><div class="matcard" id="matcard"></div></details>
+        </div>
+        <details class="card"><summary>parameters of the sites</summary><form id="params" aria-label="Parameters"></form></details>
+        <div class="lamps" id="lamps" aria-label="Status lamps"></div>
+        <div class="card colours" id="colours" role="group" aria-label="Colour units by"></div>
+        <p class="side-warn">A model, not an observation: every site runs the test model of I-0001 and I-0002; the settings are illustrations with values flagged by how they are known. Nothing here is a detection of life or of its origin.</p>
       </aside>
 
-      <div class="mainview">
+      <div class="centre">
         <div class="viewport" id="viewport">
-          <canvas id="gl" aria-label="3D view of the microsites"></canvas>
-          <div class="stage" id="stage" aria-live="polite"></div>
+          <canvas id="gl" aria-label="3D view of the sites"></canvas>
           <div class="tags" id="tags"></div>
-          <button class="sysbtn" id="system" type="button" hidden>Show the Saturn system</button>
-          <div class="legend" id="legend" aria-hidden="true"></div>
-          <div class="siteinfo" id="siteinfo" hidden></div>
+          <button class="viewbtn legendbtn" id="legendbtn" type="button" aria-expanded="false">legend</button>
+          <button class="viewbtn sysbtn" id="system" type="button" hidden>Show the Saturn system</button>
+          <div class="legend" id="legend" hidden></div>
           <p class="nogl" id="nogl" hidden>This page needs WebGL2, which this browser does not provide.</p>
         </div>
+        <div class="timebar">
+          <button id="play" type="button" class="primary">Play</button>
+          <input id="t" type="range" min="0" max="300" step="1" value="0" aria-label="time">
+          <output id="t-out" class="tnow"></output>
+          <button id="cut" type="button" title="Cut the drive at the current time: supply and assembly stop">cut the drive</button>
+          <button id="close" type="button" title="Close every site at the current time: no influx from outside, no exchange between neighbours">close the sites</button>
+          <button id="reset" type="button" title="Back to the start, with the setting's drive cut and closure">reset</button>
+        </div>
         <figure class="timeline">
-          <canvas id="timeline" aria-label="Timeline: sites with R above one, sites holding an established lineage, ignitions, drive cut and closure; click or drag to move in time"></canvas>
+          <canvas id="timeline" aria-label="Timeline: sites with R above one, sites holding a lineage, ignitions, drive cut and closure; click or drag to move in time"></canvas>
           <figcaption>
-            <span class="k-above">▮ sites with R &gt; 1 now</span>
-            <span class="k-pred">┄ the formula's share, Φ(mean log R / spread)</span>
-            <span class="k-lit">━ sites holding an established lineage</span>
-            <span class="k-holds">━ sites holding any unit</span>
-            <span class="k-exp">┅ expected by the formula (the site as one chain, without exchange)</span>
-            <span class="k-own">│ spark (own founder)</span>
-            <span class="k-caught">│ caught from a neighbour</span>
-            <span class="k-seeded">│ seeded by influx</span>
-            <span class="k-lasting">◆ founding of a lineage that lasts (known only at the end)</span>
-            <span class="k-chance">• where R ≤ 1 (by chance)</span>
-            <span class="k-out">× went out</span>
-            <span class="k-export" id="k-export" hidden>┅ units exported by the plume, cumulative (scaled)</span>
-            · click or drag to move in time
+            <span class="k-above">▮ R &gt; 1 now</span>
+            <span class="k-pred">┄ Φ share</span>
+            <span class="k-lit">━ established lineages</span>
+            <span class="k-holds">━ holding any unit</span>
+            <span class="k-exp">┅ the origin term</span>
+            <span class="k-own">│ spark</span>
+            <span class="k-caught">│ caught</span>
+            <span class="k-seeded">│ seeded</span>
+            <span class="k-lasting">◆ lasting lineage founded</span>
+            <span class="k-chance">• R ≤ 1</span>
+            <span class="k-out">× out</span>
+            <span class="k-export" id="k-export" hidden>┅ plume export</span>
           </figcaption>
         </figure>
       </div>
-    </div>
+
+      <aside class="side right spark" aria-label="The spark">
+        <h2 class="spark-title">Spark</h2>
+        <div class="stage" id="stage" aria-live="polite"></div>
+        <div class="tiles" id="sparkstats"></div>
+        <div class="siteinfo" id="siteinfo" hidden></div>
+        <h3 class="sub">key moments</h3>
+        <div class="moments" id="moments" aria-label="Key moments; each jumps to its time"></div>
+        <details class="card"><summary>all the numbers now</summary><dl class="readout" id="readout"></dl></details>
+      </aside>
     </section>
 
     <section id="view-sim" role="tabpanel" aria-labelledby="tab-sim" hidden>
