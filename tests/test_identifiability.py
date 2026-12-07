@@ -8,6 +8,8 @@ import unittest
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 RES = ROOT / "analysis" / "results"
 sys.path.insert(0, str(ROOT / "analysis"))
+sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
+import restore  # noqa: E402
 import identifiability as M  # noqa: E402
 
 
@@ -24,6 +26,7 @@ class Identifiability(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
         cls.saved = {f: (RES / f).read_text(encoding="utf-8") for f in ("identifiability.csv", "identifiability_null.csv")}
+        restore.keep(cls, *(RES / f for f in cls.saved))
         subprocess.run([sys.executable, "-I", str(ROOT / "analysis" / "identifiability.py")], check=True, capture_output=True)
         cls.regenerated = {f: (RES / f).read_text(encoding="utf-8") for f in cls.saved}
         cls.best = rows("identifiability.csv")

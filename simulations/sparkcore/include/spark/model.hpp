@@ -10,6 +10,8 @@
 #pragma once
 #include <cmath>
 #include <cstdint>
+#include <cstdio>
+#include <cstdlib>
 #include <string>
 #include <vector>
 
@@ -44,7 +46,17 @@ struct Params {
     double K = 40, J = 1, u = 0.03, I = 0;
     int gspark = 10;
     double tau = 10, tauP = 2, cut = 200, close = 200, tEnd = 300;
+    // Emigration to neighbouring sites while the site is open, as in maquette/spark-model.js, where it is a loss of the
+    // chain. Only `site_chain_kept` reads it: `run_site` simulates one site alone, with no neighbours to send units to,
+    // so it has nothing to apply it to. It is not a command-line option for that reason, and it exists so that the
+    // chain can be compared with the JavaScript one at the JavaScript default (mig = 0.01) and not only at zero.
+    double mig = 0;
 };
+
+// The five scenarios of the scene. Anything else ran as 'fixed' without a word, so a misspelling gave plausible output.
+inline bool known_scenario(const std::string& s) {
+    return s == "drying" || s == "cycles" || s == "mineral" || s == "copies" || s == "fixed";
+}
 
 inline double smooth(double t, double a, double b) {
     double x = std::fmin(1.0, std::fmax(0.0, (t - a) / (b - a)));
@@ -68,6 +80,18 @@ inline Cond conditions(const Params& p, double t) {
 // Strict bounds over the whole run: fr <= 1 and ftau >= its minimum in every scenario.
 inline double frMax(const Params&) { return 1.0; }
 inline double ftauMin(const Params& p) { return p.scenario == "mineral" ? std::pow(10.0, -0.824) : 1.0; }
+
+// Thinning is exact only while the candidate rate bounds the true rate. The bounds above are right for the five scenarios
+// here (fr peaks at exactly 1 in drying and cycles, ftau bottoms at its minimum in mineral). A scenario ported from the
+// JavaScript model could break that: its 'env' scenario has fr = a cycle's concentration, which exceeds 1. Then the
+// acceptance probability would pass 1 and the simulation would be wrong without a sign, so it stops instead.
+inline void require_bound(double rate, double bound, const char* what) {
+    if (rate > bound * (1 + 1e-9)) {
+        std::fprintf(stderr, "sparkcore: the %s rate %.9g exceeds its thinning bound %.9g; the scenario needs a larger bound\n",
+                     what, rate, bound);
+        std::abort();
+    }
+}
 
 struct Unit { int gen; float rootBirth; };
 
@@ -99,6 +123,7 @@ inline SiteResult run_site(const Params& p, double base, uint64_t seed) {
         double x = rng.uniform() * total;
         if ((x -= wDeath) < 0) {                       // a unit or a copy is lost
             const Cond c = conditions(p, t);
+            require_bound(1.0 / (p.tau * c.ftau), dMax, "loss");
             if (rng.uniform() * dMax >= 1.0 / (p.tau * c.ftau)) continue;
             const double pick = rng.uniform() * (U + C);
             if (pick < U) { size_t i = (size_t)pick; units[i] = units.back(); units.pop_back(); }
@@ -106,6 +131,7 @@ inline SiteResult run_site(const Params& p, double base, uint64_t seed) {
         } else if ((x -= wBirth) < 0) {                // a unit makes a new one
             const Cond c = conditions(p, t);
             const double g = std::fmax(0.0, 1.0 - (U + C) / p.K);
+            require_bound(rRef * c.fr * g, bMax, "birth");
             if (rng.uniform() * bMax >= rRef * c.fr * g) continue;
             const Unit& parent = units[(size_t)(rng.uniform() * U)];
             if (rng.uniform() < c.q) {
@@ -132,7 +158,11 @@ inline SiteResult run_site(const Params& p, double base, uint64_t seed) {
 }
 
 // The site as one chain (maquette/spark-model.js, sparkSiteChain): P(the site holds a unit at tEnd).
-inline double site_chain_kept(const Params& p, double base, double h = 0.05) {
+// Fext (optional, one value per step): extra founders per unit time, e.g. units arriving from neighbours (Q-0017).
+// The arithmetic is the same as the JavaScript chain's but not in the same order: it adds the three flows into Q[m]
+// one after another and then P[m] += Q[m], where the JavaScript sums them as pm + ((carry - out) + down). The two agree
+// to rounding, about 1e-12, and not bit for bit; a comparison needs a tolerance.
+inline double site_chain_kept(const Params& p, double base, double h = 0.05, const std::vector<double>* Fext = nullptr) {
     const int n = (int)std::lround(p.tEnd / h);
     const double qRef = fidelity(p.m, p.k), rRef = std::pow(10.0, base) / (qRef * p.tau);
     const int N = std::max(1, (int)std::floor(qRef * p.K)) + 12;
@@ -143,10 +173,10 @@ inline double site_chain_kept(const Params& p, double base, double h = 0.05) {
         const double t = (i + 0.5) * h;
         const Cond c = conditions(p, t);
         const bool drive = t < p.cut, open = t < p.close;
-        const double b = rRef * c.fr * c.q, d = 1.0 / (p.tau * c.ftau), cap = c.q * p.K;
+        const double b = rRef * c.fr * c.q, d = 1.0 / (p.tau * c.ftau) + (open ? p.mig : 0.0), cap = c.q * p.K;
         const double k = 1.0 / p.tauP + (drive ? p.u : 0.0), target = drive ? p.J / k : 0.0;
         pool = target + (pool - target) * std::exp(-k * h / 2);
-        const double F = (drive ? p.u * pool : 0.0) + (open ? p.I : 0.0);
+        const double F = (drive ? p.u * pool : 0.0) + (open ? p.I : 0.0) + (Fext ? (*Fext)[i] : 0.0);
         pool = target + (pool - target) * std::exp(-k * h / 2);
         const double maxRate = N * (b + d) + F;
         const int sub = std::max(1, (int)std::ceil(h * maxRate / 0.3));

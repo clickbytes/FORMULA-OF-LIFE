@@ -87,7 +87,7 @@
     box.append(dl);
     const lines = [
       mat.logR ? `log10 R at its reference conditions: ${mat.logR.value} (${mat.logR.flag}; ${mat.logR.text}).` : "R was not measured for this class: the slider 'mean log10 R' is an assumption.",
-      p.qOverride != null ? `The scene uses q = ${p.qOverride.toPrecision(3)} for a whole copy${mat.q.per_copy != null ? "" : " (per-site fidelity to the power of the length: inferred)"}.` : "q of a whole copy is not known: the scene uses the copy-number rule (sliders k and m).",
+      p.qOverride != null ? `The scene uses q = ${p.qOverride.toPrecision(3)} for a whole copy${mat.q.per_copy != null ? "" : " (per-site fidelity to the power of the length: inferred)"}.` : (mat.q.per_site != null && !mat.length_nt ? `The fidelity per site is measured (${mat.q.per_site}), but the length of this entity is not in the table, so q of a whole copy cannot be formed from it: the scene uses the copy-number rule (sliders k and m).` : "q of a whole copy is not known: the scene uses the copy-number rule (sliders k and m)."),
       mat.tau.half_life_days ? `Reference lifetime ${fmtDays(p.tauRefDays)} (mean; half-life ${mat.tau.half_life_days} d).` : `Lifetime not measured: the scene assumes ${fmtDays(p.tauRefDays)} at the reference conditions.`,
       p.tauLaw === "rna" ? "In an environment, τ moves with the RNA cleavage law (Li & Breaker 1999): extrapolated outside 20–30 °C and pH 6–10." : "No measured law moves τ for this class: the environment leaves it unchanged.",
     ];
@@ -322,8 +322,8 @@
       tile(A.firstOwn ? fx(A.firstOwn.t) : "none", gap !== null ? `first spark: ${fmtT(gap)} after the threshold` : "first spark: a lineage of " + p.gspark + " generations", "#ffe9a8"),
       tile(hind ? fx(hind.t) : "none", hind ? `spark in hindsight: the first lasting lineage is founded${A.firstCross === null || hind.t < A.firstCross ? ", before R = 1 anywhere" : ""}` : "no lineage lasts to the end", "#ffcc40"),
       tile(`${s.litN} / ${NS}`, `established lineages now (own ${s.lit[0]} · caught ${s.lit[1]} · seeded ${s.lit[2]})`, "#59d98e"),
-      tile(TH ? `${s.holds} vs ${TH.expected[k].toFixed(1)}` : `${s.holds}`, TH ? "sites holding a unit now: observed vs the origin term (the site as one chain, D-0011)" : "sites holding a unit now (the origin term is not computed for these rates)", "#a0dcff", true),
-      tile(TH ? `${end.holds} vs ${TH.expected[TH.expected.length - 1].toFixed(1)}` : `${end.holds}`, "at the end of the run: observed vs the origin term" + (p.mig > 0 ? " (the term leaves out exchange between sites)" : ""), "#ffffff", true),
+      tile(TH ? `${s.holds} vs ${TH.expected[k].toFixed(1)}` : `${s.holds}`, TH ? "sites holding a unit now: observed vs the origin term (the site as one chain, D-0012): it predicts how many sites hold a unit, not which ones (D-0013)" : "sites holding a unit now (the origin term is not computed for these rates)", "#a0dcff", true),
+      tile(TH ? `${end.holds} vs ${TH.expected[TH.expected.length - 1].toFixed(1)}` : `${end.holds}`, "at the end of the run: observed vs the origin term, which predicts how many sites hold a unit, not which ones (D-0013)" + (p.mig > 0 ? "; it also leaves out exchange between sites" : ""), "#ffffff", true),
     );
   }
 

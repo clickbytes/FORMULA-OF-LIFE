@@ -6,6 +6,9 @@ import subprocess
 import sys
 import unittest
 
+sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
+import restore  # noqa: E402
+
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 DATA = ROOT / "maquette" / "data.js"
 
@@ -13,6 +16,7 @@ DATA = ROOT / "maquette" / "data.js"
 class Maquette(unittest.TestCase):
     def test_data_is_what_the_script_produces(self):
         saved = DATA.read_text(encoding="utf-8")
+        restore.keep(self, DATA)
         subprocess.run([sys.executable, "-I", str(ROOT / "analysis" / "maquette_data.py")], check=True, capture_output=True)
         self.assertEqual(saved, DATA.read_text(encoding="utf-8"), "run python analysis/maquette_data.py and commit maquette/data.js")
 
@@ -33,6 +37,19 @@ class Maquette(unittest.TestCase):
         for path in (ROOT / "maquette").rglob("*.js"):
             text = path.read_text(encoding="utf-8")
             self.assertNotRegex(text, r"(?m)^\s*(import|export)\s", path.name)
+
+    def test_the_origin_term_is_shown_with_what_it_does_not_predict(self):
+        # D-0013: it predicts how many sites hold a unit, not which ones. The caveat must not depend on exchange being on,
+        # because the per-site error was found with exchange off (analysis/q0017/influx_scan.json).
+        js = (ROOT / "maquette" / "scene-app.js").read_text(encoding="utf-8")
+        self.assertGreaterEqual(js.count("not which ones (D-0013)"), 2)             # the live tile and the end tile
+        self.assertNotIn('(p.mig > 0 ? " (the term leaves out exchange between sites)" : "")', js)
+        html = (ROOT / "maquette" / "index.html").read_text(encoding="utf-8")
+        self.assertIn("the count, not which sites", html)                          # the legend of the dashed curve
+
+    def test_a_measured_fidelity_without_a_length_is_not_called_unknown(self):
+        js = (ROOT / "maquette" / "scene-app.js").read_text(encoding="utf-8")
+        self.assertIn("the length of this entity is not in the table", js)
 
     def test_scene_defaults_come_from_data(self):
         data = DATA.read_text(encoding="utf-8")

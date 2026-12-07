@@ -32,5 +32,26 @@ int main() {
         std::snprintf(what, sizeof what, "q = 1, log10 R = %.2f, share kept (4 SE = %.4f)", base, 4 * se);
         check(std::fabs(obs - pred) < 4 * se + 0.002, what, obs, pred);
     }
+
+    // The same chain in two languages. tests/reference_chain.inc holds the values of maquette/spark-model.js on nine
+    // cases, made by tests/make_reference.js with every parameter set to this engine's defaults. They include mig = 0.01,
+    // the JavaScript default, which this chain ignored before `Params::mig` existed. The two sum the flows in a
+    // different order, so they agree to rounding and not bit for bit: the tolerance is 1e-9.
+    struct Ref { const char* scenario; double base, h, mig, I, kept; };
+    const Ref refs[] = {
+#include "reference_chain.inc"
+    };
+    for (const Ref& r : refs) {
+        Params q;
+        q.scenario = r.scenario;
+        q.K = 40; q.k = 5; q.m = 6; q.J = 1; q.u = 0.03; q.tau = 10; q.tauP = 2;
+        q.cut = 200; q.close = 200; q.tEnd = 300; q.mig = r.mig; q.I = r.I;
+        const double got = site_chain_kept(q, r.base, r.h);
+        char what[128];
+        std::snprintf(what, sizeof what, "against JavaScript: %s, log10 R = %.2f, h = %.2f, mig = %.2f, I = %.2f",
+                      r.scenario, r.base, r.h, r.mig, r.I);
+        check(std::fabs(got - r.kept) < 1e-9, what, got, r.kept);
+    }
+    check(!known_scenario("typo") && known_scenario("cycles"), "a misspelled scenario is not known", 0, 0);
     return failures ? 1 : 0;
 }

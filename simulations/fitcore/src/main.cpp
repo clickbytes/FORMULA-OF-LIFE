@@ -18,7 +18,10 @@ int main(int argc, char** argv) {
     int reps = 100;
     uint64_t seed0 = 0;
     std::string out = "results.json";
-    for (int i = 1; i + 1 < argc; i += 2) {
+    // Every option takes one value. The loop used to stop at i + 1 < argc, which dropped a trailing option with no value
+    // without a word ('fitcore --reps 1000 --sat' ran with sat = 0), and a misplaced flag shifted every later pair.
+    for (int i = 1; i < argc; i += 2) {
+        if (i + 1 >= argc) { fprintf(stderr, "option %s needs a value\n", argv[i]); return 2; }
         if (!strcmp(argv[i], "--reps")) reps = atoi(argv[i + 1]);
         else if (!strcmp(argv[i], "--sat")) c.fit_sat = atoi(argv[i + 1]);
         else if (!strcmp(argv[i], "--window")) c.t_win = atof(argv[i + 1]);

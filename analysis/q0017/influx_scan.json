@@ -1,0 +1,1271 @@
+{
+ "seeds": 150,
+ "seed0": 9700,
+ "mig": 0,
+ "influx": [
+  0,
+  0.005,
+  0.01,
+  0.02,
+  0.04
+ ],
+ "h": 0.25,
+ "seconds": 118,
+ "results": {
+  "I0": {
+   "influx": 0,
+   "per_scenario": {
+    "drying": {
+     "sites": 9600,
+     "share_predicted": 0.4488,
+     "share_observed": 0.4386,
+     "bins": [
+      {
+       "scenario": "drying",
+       "from": 0,
+       "sites": 4177,
+       "predicted": 0.0436,
+       "observed": 0.0462,
+       "gap": -0.0026
+      },
+      {
+       "scenario": "drying",
+       "from": 0.2,
+       "sites": 792,
+       "predicted": 0.2916,
+       "observed": 0.2677,
+       "gap": 0.0239
+      },
+      {
+       "scenario": "drying",
+       "from": 0.4,
+       "sites": 645,
+       "predicted": 0.5015,
+       "observed": 0.493,
+       "gap": 0.0085
+      },
+      {
+       "scenario": "drying",
+       "from": 0.6,
+       "sites": 763,
+       "predicted": 0.7044,
+       "observed": 0.6396,
+       "gap": 0.0648
+      },
+      {
+       "scenario": "drying",
+       "from": 0.8,
+       "sites": 3223,
+       "predicted": 0.9414,
+       "observed": 0.9308,
+       "gap": 0.0106
+      }
+     ]
+    },
+    "cycles": {
+     "sites": 9600,
+     "share_predicted": 0.1245,
+     "share_observed": 0.1188,
+     "bins": [
+      {
+       "scenario": "cycles",
+       "from": 0,
+       "sites": 7949,
+       "predicted": 0.0189,
+       "observed": 0.0161,
+       "gap": 0.0028
+      },
+      {
+       "scenario": "cycles",
+       "from": 0.2,
+       "sites": 502,
+       "predicted": 0.2908,
+       "observed": 0.2908,
+       "gap": 0
+      },
+      {
+       "scenario": "cycles",
+       "from": 0.4,
+       "sites": 280,
+       "predicted": 0.4968,
+       "observed": 0.4321,
+       "gap": 0.0647
+      },
+      {
+       "scenario": "cycles",
+       "from": 0.6,
+       "sites": 249,
+       "predicted": 0.7004,
+       "observed": 0.6747,
+       "gap": 0.0257
+      },
+      {
+       "scenario": "cycles",
+       "from": 0.8,
+       "sites": 620,
+       "predicted": 0.9444,
+       "observed": 0.9306,
+       "gap": 0.0138
+      }
+     ]
+    },
+    "mineral": {
+     "sites": 9600,
+     "share_predicted": 0.4544,
+     "share_observed": 0.4485,
+     "bins": [
+      {
+       "scenario": "mineral",
+       "from": 0,
+       "sites": 4158,
+       "predicted": 0.0432,
+       "observed": 0.0452,
+       "gap": -0.002
+      },
+      {
+       "scenario": "mineral",
+       "from": 0.2,
+       "sites": 781,
+       "predicted": 0.29,
+       "observed": 0.2804,
+       "gap": 0.0096
+      },
+      {
+       "scenario": "mineral",
+       "from": 0.4,
+       "sites": 621,
+       "predicted": 0.4987,
+       "observed": 0.4638,
+       "gap": 0.0349
+      },
+      {
+       "scenario": "mineral",
+       "from": 0.6,
+       "sites": 753,
+       "predicted": 0.704,
+       "observed": 0.6826,
+       "gap": 0.0214
+      },
+      {
+       "scenario": "mineral",
+       "from": 0.8,
+       "sites": 3287,
+       "predicted": 0.9479,
+       "observed": 0.9422,
+       "gap": 0.0058
+      }
+     ]
+    },
+    "copies": {
+     "sites": 9600,
+     "share_predicted": 0.4696,
+     "share_observed": 0.4635,
+     "bins": [
+      {
+       "scenario": "copies",
+       "from": 0,
+       "sites": 4095,
+       "predicted": 0.0426,
+       "observed": 0.041,
+       "gap": 0.0016
+      },
+      {
+       "scenario": "copies",
+       "from": 0.2,
+       "sites": 763,
+       "predicted": 0.2897,
+       "observed": 0.2818,
+       "gap": 0.0079
+      },
+      {
+       "scenario": "copies",
+       "from": 0.4,
+       "sites": 583,
+       "predicted": 0.4994,
+       "observed": 0.5094,
+       "gap": -0.0101
+      },
+      {
+       "scenario": "copies",
+       "from": 0.6,
+       "sites": 669,
+       "predicted": 0.7049,
+       "observed": 0.6936,
+       "gap": 0.0113
+      },
+      {
+       "scenario": "copies",
+       "from": 0.8,
+       "sites": 3490,
+       "predicted": 0.9599,
+       "observed": 0.9473,
+       "gap": 0.0126
+      }
+     ]
+    },
+    "fixed": {
+     "sites": 9600,
+     "share_predicted": 0.4848,
+     "share_observed": 0.4778,
+     "bins": [
+      {
+       "scenario": "fixed",
+       "from": 0,
+       "sites": 4034,
+       "predicted": 0.0415,
+       "observed": 0.0402,
+       "gap": 0.0014
+      },
+      {
+       "scenario": "fixed",
+       "from": 0.2,
+       "sites": 745,
+       "predicted": 0.2897,
+       "observed": 0.2617,
+       "gap": 0.028
+      },
+      {
+       "scenario": "fixed",
+       "from": 0.4,
+       "sites": 533,
+       "predicted": 0.5002,
+       "observed": 0.4972,
+       "gap": 0.003
+      },
+      {
+       "scenario": "fixed",
+       "from": 0.6,
+       "sites": 594,
+       "predicted": 0.7057,
+       "observed": 0.6751,
+       "gap": 0.0307
+      },
+      {
+       "scenario": "fixed",
+       "from": 0.8,
+       "sites": 3694,
+       "predicted": 0.9704,
+       "observed": 0.9648,
+       "gap": 0.0056
+      }
+     ]
+    }
+   },
+   "bins_over_005": 2,
+   "bins_counted": 25,
+   "worst_bin": {
+    "scenario": "drying",
+    "from": 0.6,
+    "sites": 763,
+    "predicted": 0.7044,
+    "observed": 0.6396,
+    "gap": 0.0648
+   },
+   "all_overpredictions": false
+  },
+  "I0.005": {
+   "influx": 0.005,
+   "per_scenario": {
+    "drying": {
+     "sites": 9600,
+     "share_predicted": 0.458,
+     "share_observed": 0.4488,
+     "bins": [
+      {
+       "scenario": "drying",
+       "from": 0,
+       "sites": 4110,
+       "predicted": 0.044,
+       "observed": 0.0404,
+       "gap": 0.0036
+      },
+      {
+       "scenario": "drying",
+       "from": 0.2,
+       "sites": 805,
+       "predicted": 0.2916,
+       "observed": 0.2596,
+       "gap": 0.032
+      },
+      {
+       "scenario": "drying",
+       "from": 0.4,
+       "sites": 609,
+       "predicted": 0.4996,
+       "observed": 0.4614,
+       "gap": 0.0382
+      },
+      {
+       "scenario": "drying",
+       "from": 0.6,
+       "sites": 772,
+       "predicted": 0.7046,
+       "observed": 0.7021,
+       "gap": 0.0025
+      },
+      {
+       "scenario": "drying",
+       "from": 0.8,
+       "sites": 3304,
+       "predicted": 0.9484,
+       "observed": 0.9413,
+       "gap": 0.0071
+      }
+     ]
+    },
+    "cycles": {
+     "sites": 9600,
+     "share_predicted": 0.1272,
+     "share_observed": 0.1223,
+     "bins": [
+      {
+       "scenario": "cycles",
+       "from": 0,
+       "sites": 7917,
+       "predicted": 0.0193,
+       "observed": 0.0173,
+       "gap": 0.002
+      },
+      {
+       "scenario": "cycles",
+       "from": 0.2,
+       "sites": 512,
+       "predicted": 0.2928,
+       "observed": 0.2754,
+       "gap": 0.0174
+      },
+      {
+       "scenario": "cycles",
+       "from": 0.4,
+       "sites": 280,
+       "predicted": 0.496,
+       "observed": 0.475,
+       "gap": 0.021
+      },
+      {
+       "scenario": "cycles",
+       "from": 0.6,
+       "sites": 258,
+       "predicted": 0.6994,
+       "observed": 0.6434,
+       "gap": 0.0559
+      },
+      {
+       "scenario": "cycles",
+       "from": 0.8,
+       "sites": 633,
+       "predicted": 0.9455,
+       "observed": 0.9431,
+       "gap": 0.0023
+      }
+     ]
+    },
+    "mineral": {
+     "sites": 9600,
+     "share_predicted": 0.463,
+     "share_observed": 0.455,
+     "bins": [
+      {
+       "scenario": "mineral",
+       "from": 0,
+       "sites": 4094,
+       "predicted": 0.0436,
+       "observed": 0.042,
+       "gap": 0.0016
+      },
+      {
+       "scenario": "mineral",
+       "from": 0.2,
+       "sites": 798,
+       "predicted": 0.291,
+       "observed": 0.2632,
+       "gap": 0.0279
+      },
+      {
+       "scenario": "mineral",
+       "from": 0.4,
+       "sites": 592,
+       "predicted": 0.4986,
+       "observed": 0.5034,
+       "gap": -0.0047
+      },
+      {
+       "scenario": "mineral",
+       "from": 0.6,
+       "sites": 745,
+       "predicted": 0.7046,
+       "observed": 0.6658,
+       "gap": 0.0388
+      },
+      {
+       "scenario": "mineral",
+       "from": 0.8,
+       "sites": 3371,
+       "predicted": 0.9535,
+       "observed": 0.9469,
+       "gap": 0.0066
+      }
+     ]
+    },
+    "copies": {
+     "sites": 9600,
+     "share_predicted": 0.4766,
+     "share_observed": 0.4699,
+     "bins": [
+      {
+       "scenario": "copies",
+       "from": 0,
+       "sites": 4031,
+       "predicted": 0.0428,
+       "observed": 0.0394,
+       "gap": 0.0034
+      },
+      {
+       "scenario": "copies",
+       "from": 0.2,
+       "sites": 783,
+       "predicted": 0.2901,
+       "observed": 0.2784,
+       "gap": 0.0116
+      },
+      {
+       "scenario": "copies",
+       "from": 0.4,
+       "sites": 568,
+       "predicted": 0.4997,
+       "observed": 0.4736,
+       "gap": 0.0262
+      },
+      {
+       "scenario": "copies",
+       "from": 0.6,
+       "sites": 666,
+       "predicted": 0.7056,
+       "observed": 0.6802,
+       "gap": 0.0254
+      },
+      {
+       "scenario": "copies",
+       "from": 0.8,
+       "sites": 3552,
+       "predicted": 0.9633,
+       "observed": 0.9606,
+       "gap": 0.0027
+      }
+     ]
+    },
+    "fixed": {
+     "sites": 9600,
+     "share_predicted": 0.4895,
+     "share_observed": 0.483,
+     "bins": [
+      {
+       "scenario": "fixed",
+       "from": 0,
+       "sites": 3983,
+       "predicted": 0.0421,
+       "observed": 0.0362,
+       "gap": 0.006
+      },
+      {
+       "scenario": "fixed",
+       "from": 0.2,
+       "sites": 751,
+       "predicted": 0.2896,
+       "observed": 0.2956,
+       "gap": -0.006
+      },
+      {
+       "scenario": "fixed",
+       "from": 0.4,
+       "sites": 542,
+       "predicted": 0.5004,
+       "observed": 0.4852,
+       "gap": 0.0151
+      },
+      {
+       "scenario": "fixed",
+       "from": 0.6,
+       "sites": 596,
+       "predicted": 0.7073,
+       "observed": 0.6745,
+       "gap": 0.0329
+      },
+      {
+       "scenario": "fixed",
+       "from": 0.8,
+       "sites": 3728,
+       "predicted": 0.9715,
+       "observed": 0.9673,
+       "gap": 0.0042
+      }
+     ]
+    }
+   },
+   "bins_over_005": 1,
+   "bins_counted": 25,
+   "worst_bin": {
+    "scenario": "cycles",
+    "from": 0.6,
+    "sites": 258,
+    "predicted": 0.6994,
+    "observed": 0.6434,
+    "gap": 0.0559
+   },
+   "all_overpredictions": false
+  },
+  "I0.01": {
+   "influx": 0.01,
+   "per_scenario": {
+    "drying": {
+     "sites": 9600,
+     "share_predicted": 0.466,
+     "share_observed": 0.4571,
+     "bins": [
+      {
+       "scenario": "drying",
+       "from": 0,
+       "sites": 4037,
+       "predicted": 0.0438,
+       "observed": 0.0419,
+       "gap": 0.0019
+      },
+      {
+       "scenario": "drying",
+       "from": 0.2,
+       "sites": 820,
+       "predicted": 0.2892,
+       "observed": 0.2634,
+       "gap": 0.0258
+      },
+      {
+       "scenario": "drying",
+       "from": 0.4,
+       "sites": 611,
+       "predicted": 0.4995,
+       "observed": 0.4779,
+       "gap": 0.0216
+      },
+      {
+       "scenario": "drying",
+       "from": 0.6,
+       "sites": 737,
+       "predicted": 0.7053,
+       "observed": 0.6716,
+       "gap": 0.0336
+      },
+      {
+       "scenario": "drying",
+       "from": 0.8,
+       "sites": 3395,
+       "predicted": 0.9529,
+       "observed": 0.9473,
+       "gap": 0.0056
+      }
+     ]
+    },
+    "cycles": {
+     "sites": 9600,
+     "share_predicted": 0.1296,
+     "share_observed": 0.124,
+     "bins": [
+      {
+       "scenario": "cycles",
+       "from": 0,
+       "sites": 7884,
+       "predicted": 0.0197,
+       "observed": 0.0188,
+       "gap": 0.0009
+      },
+      {
+       "scenario": "cycles",
+       "from": 0.2,
+       "sites": 516,
+       "predicted": 0.292,
+       "observed": 0.25,
+       "gap": 0.042
+      },
+      {
+       "scenario": "cycles",
+       "from": 0.4,
+       "sites": 288,
+       "predicted": 0.4916,
+       "observed": 0.434,
+       "gap": 0.0576
+      },
+      {
+       "scenario": "cycles",
+       "from": 0.6,
+       "sites": 271,
+       "predicted": 0.6997,
+       "observed": 0.7011,
+       "gap": -0.0014
+      },
+      {
+       "scenario": "cycles",
+       "from": 0.8,
+       "sites": 641,
+       "predicted": 0.9468,
+       "observed": 0.9329,
+       "gap": 0.0139
+      }
+     ]
+    },
+    "mineral": {
+     "sites": 9600,
+     "share_predicted": 0.4705,
+     "share_observed": 0.4645,
+     "bins": [
+      {
+       "scenario": "mineral",
+       "from": 0,
+       "sites": 4031,
+       "predicted": 0.0438,
+       "observed": 0.0484,
+       "gap": -0.0046
+      },
+      {
+       "scenario": "mineral",
+       "from": 0.2,
+       "sites": 807,
+       "predicted": 0.29,
+       "observed": 0.2813,
+       "gap": 0.0087
+      },
+      {
+       "scenario": "mineral",
+       "from": 0.4,
+       "sites": 597,
+       "predicted": 0.4998,
+       "observed": 0.469,
+       "gap": 0.0308
+      },
+      {
+       "scenario": "mineral",
+       "from": 0.6,
+       "sites": 699,
+       "predicted": 0.7038,
+       "observed": 0.6724,
+       "gap": 0.0314
+      },
+      {
+       "scenario": "mineral",
+       "from": 0.8,
+       "sites": 3466,
+       "predicted": 0.9567,
+       "observed": 0.9484,
+       "gap": 0.0083
+      }
+     ]
+    },
+    "copies": {
+     "sites": 9600,
+     "share_predicted": 0.4826,
+     "share_observed": 0.48,
+     "bins": [
+      {
+       "scenario": "copies",
+       "from": 0,
+       "sites": 3979,
+       "predicted": 0.0433,
+       "observed": 0.043,
+       "gap": 0.0003
+      },
+      {
+       "scenario": "copies",
+       "from": 0.2,
+       "sites": 792,
+       "predicted": 0.2907,
+       "observed": 0.2551,
+       "gap": 0.0356
+      },
+      {
+       "scenario": "copies",
+       "from": 0.4,
+       "sites": 565,
+       "predicted": 0.5004,
+       "observed": 0.5027,
+       "gap": -0.0023
+      },
+      {
+       "scenario": "copies",
+       "from": 0.6,
+       "sites": 660,
+       "predicted": 0.707,
+       "observed": 0.7348,
+       "gap": -0.0278
+      },
+      {
+       "scenario": "copies",
+       "from": 0.8,
+       "sites": 3604,
+       "predicted": 0.9659,
+       "observed": 0.9617,
+       "gap": 0.0042
+      }
+     ]
+    },
+    "fixed": {
+     "sites": 9600,
+     "share_predicted": 0.4937,
+     "share_observed": 0.482,
+     "bins": [
+      {
+       "scenario": "fixed",
+       "from": 0,
+       "sites": 3948,
+       "predicted": 0.0431,
+       "observed": 0.0367,
+       "gap": 0.0064
+      },
+      {
+       "scenario": "fixed",
+       "from": 0.2,
+       "sites": 742,
+       "predicted": 0.2903,
+       "observed": 0.2615,
+       "gap": 0.0289
+      },
+      {
+       "scenario": "fixed",
+       "from": 0.4,
+       "sites": 542,
+       "predicted": 0.4977,
+       "observed": 0.4686,
+       "gap": 0.0291
+      },
+      {
+       "scenario": "fixed",
+       "from": 0.6,
+       "sites": 609,
+       "predicted": 0.7064,
+       "observed": 0.6798,
+       "gap": 0.0266
+      },
+      {
+       "scenario": "fixed",
+       "from": 0.8,
+       "sites": 3759,
+       "predicted": 0.972,
+       "observed": 0.963,
+       "gap": 0.009
+      }
+     ]
+    }
+   },
+   "bins_over_005": 1,
+   "bins_counted": 25,
+   "worst_bin": {
+    "scenario": "cycles",
+    "from": 0.4,
+    "sites": 288,
+    "predicted": 0.4916,
+    "observed": 0.434,
+    "gap": 0.0576
+   },
+   "all_overpredictions": false
+  },
+  "I0.02": {
+   "influx": 0.02,
+   "per_scenario": {
+    "drying": {
+     "sites": 9600,
+     "share_predicted": 0.4791,
+     "share_observed": 0.4772,
+     "bins": [
+      {
+       "scenario": "drying",
+       "from": 0,
+       "sites": 3949,
+       "predicted": 0.045,
+       "observed": 0.0446,
+       "gap": 0.0004
+      },
+      {
+       "scenario": "drying",
+       "from": 0.2,
+       "sites": 822,
+       "predicted": 0.2916,
+       "observed": 0.2543,
+       "gap": 0.0374
+      },
+      {
+       "scenario": "drying",
+       "from": 0.4,
+       "sites": 595,
+       "predicted": 0.5003,
+       "observed": 0.5092,
+       "gap": -0.0089
+      },
+      {
+       "scenario": "drying",
+       "from": 0.6,
+       "sites": 706,
+       "predicted": 0.7058,
+       "observed": 0.7125,
+       "gap": -0.0066
+      },
+      {
+       "scenario": "drying",
+       "from": 0.8,
+       "sites": 3528,
+       "predicted": 0.9597,
+       "observed": 0.9609,
+       "gap": -0.0012
+      }
+     ]
+    },
+    "cycles": {
+     "sites": 9600,
+     "share_predicted": 0.1339,
+     "share_observed": 0.1297,
+     "bins": [
+      {
+       "scenario": "cycles",
+       "from": 0,
+       "sites": 7827,
+       "predicted": 0.0205,
+       "observed": 0.0199,
+       "gap": 0.0005
+      },
+      {
+       "scenario": "cycles",
+       "from": 0.2,
+       "sites": 516,
+       "predicted": 0.2892,
+       "observed": 0.2849,
+       "gap": 0.0044
+      },
+      {
+       "scenario": "cycles",
+       "from": 0.4,
+       "sites": 322,
+       "predicted": 0.489,
+       "observed": 0.4783,
+       "gap": 0.0107
+      },
+      {
+       "scenario": "cycles",
+       "from": 0.6,
+       "sites": 279,
+       "predicted": 0.7042,
+       "observed": 0.6452,
+       "gap": 0.059
+      },
+      {
+       "scenario": "cycles",
+       "from": 0.8,
+       "sites": 656,
+       "predicted": 0.9479,
+       "observed": 0.9268,
+       "gap": 0.0211
+      }
+     ]
+    },
+    "mineral": {
+     "sites": 9600,
+     "share_predicted": 0.4827,
+     "share_observed": 0.4745,
+     "bins": [
+      {
+       "scenario": "mineral",
+       "from": 0,
+       "sites": 3943,
+       "predicted": 0.045,
+       "observed": 0.0426,
+       "gap": 0.0024
+      },
+      {
+       "scenario": "mineral",
+       "from": 0.2,
+       "sites": 811,
+       "predicted": 0.2922,
+       "observed": 0.27,
+       "gap": 0.0221
+      },
+      {
+       "scenario": "mineral",
+       "from": 0.4,
+       "sites": 587,
+       "predicted": 0.5007,
+       "observed": 0.4719,
+       "gap": 0.0288
+      },
+      {
+       "scenario": "mineral",
+       "from": 0.6,
+       "sites": 682,
+       "predicted": 0.7063,
+       "observed": 0.6877,
+       "gap": 0.0187
+      },
+      {
+       "scenario": "mineral",
+       "from": 0.8,
+       "sites": 3577,
+       "predicted": 0.9628,
+       "observed": 0.9567,
+       "gap": 0.0061
+      }
+     ]
+    },
+    "copies": {
+     "sites": 9600,
+     "share_predicted": 0.4924,
+     "share_observed": 0.486,
+     "bins": [
+      {
+       "scenario": "copies",
+       "from": 0,
+       "sites": 3904,
+       "predicted": 0.0448,
+       "observed": 0.0387,
+       "gap": 0.0061
+      },
+      {
+       "scenario": "copies",
+       "from": 0.2,
+       "sites": 771,
+       "predicted": 0.2903,
+       "observed": 0.2827,
+       "gap": 0.0076
+      },
+      {
+       "scenario": "copies",
+       "from": 0.4,
+       "sites": 584,
+       "predicted": 0.4983,
+       "observed": 0.4623,
+       "gap": 0.0359
+      },
+      {
+       "scenario": "copies",
+       "from": 0.6,
+       "sites": 633,
+       "predicted": 0.706,
+       "observed": 0.7156,
+       "gap": -0.0096
+      },
+      {
+       "scenario": "copies",
+       "from": 0.8,
+       "sites": 3708,
+       "predicted": 0.9683,
+       "observed": 0.9639,
+       "gap": 0.0044
+      }
+     ]
+    },
+    "fixed": {
+     "sites": 9600,
+     "share_predicted": 0.5007,
+     "share_observed": 0.4949,
+     "bins": [
+      {
+       "scenario": "fixed",
+       "from": 0,
+       "sites": 3869,
+       "predicted": 0.0443,
+       "observed": 0.0401,
+       "gap": 0.0043
+      },
+      {
+       "scenario": "fixed",
+       "from": 0.2,
+       "sites": 752,
+       "predicted": 0.2903,
+       "observed": 0.2939,
+       "gap": -0.0036
+      },
+      {
+       "scenario": "fixed",
+       "from": 0.4,
+       "sites": 557,
+       "predicted": 0.4986,
+       "observed": 0.4704,
+       "gap": 0.0282
+      },
+      {
+       "scenario": "fixed",
+       "from": 0.6,
+       "sites": 603,
+       "predicted": 0.7069,
+       "observed": 0.7081,
+       "gap": -0.0012
+      },
+      {
+       "scenario": "fixed",
+       "from": 0.8,
+       "sites": 3819,
+       "predicted": 0.9721,
+       "observed": 0.9652,
+       "gap": 0.007
+      }
+     ]
+    }
+   },
+   "bins_over_005": 1,
+   "bins_counted": 25,
+   "worst_bin": {
+    "scenario": "cycles",
+    "from": 0.6,
+    "sites": 279,
+    "predicted": 0.7042,
+    "observed": 0.6452,
+    "gap": 0.059
+   },
+   "all_overpredictions": false
+  },
+  "I0.04": {
+   "influx": 0.04,
+   "per_scenario": {
+    "drying": {
+     "sites": 9600,
+     "share_predicted": 0.4976,
+     "share_observed": 0.4935,
+     "bins": [
+      {
+       "scenario": "drying",
+       "from": 0,
+       "sites": 3799,
+       "predicted": 0.0468,
+       "observed": 0.0508,
+       "gap": -0.004
+      },
+      {
+       "scenario": "drying",
+       "from": 0.2,
+       "sites": 811,
+       "predicted": 0.29,
+       "observed": 0.2737,
+       "gap": 0.0163
+      },
+      {
+       "scenario": "drying",
+       "from": 0.4,
+       "sites": 606,
+       "predicted": 0.4974,
+       "observed": 0.4967,
+       "gap": 0.0007
+      },
+      {
+       "scenario": "drying",
+       "from": 0.6,
+       "sites": 670,
+       "predicted": 0.7056,
+       "observed": 0.697,
+       "gap": 0.0086
+      },
+      {
+       "scenario": "drying",
+       "from": 0.8,
+       "sites": 3714,
+       "predicted": 0.9665,
+       "observed": 0.9572,
+       "gap": 0.0093
+      }
+     ]
+    },
+    "cycles": {
+     "sites": 9600,
+     "share_predicted": 0.1407,
+     "share_observed": 0.136,
+     "bins": [
+      {
+       "scenario": "cycles",
+       "from": 0,
+       "sites": 7732,
+       "predicted": 0.0218,
+       "observed": 0.0198,
+       "gap": 0.002
+      },
+      {
+       "scenario": "cycles",
+       "from": 0.2,
+       "sites": 550,
+       "predicted": 0.2912,
+       "observed": 0.2491,
+       "gap": 0.0421
+      },
+      {
+       "scenario": "cycles",
+       "from": 0.4,
+       "sites": 338,
+       "predicted": 0.4912,
+       "observed": 0.4763,
+       "gap": 0.0148
+      },
+      {
+       "scenario": "cycles",
+       "from": 0.6,
+       "sites": 291,
+       "predicted": 0.7032,
+       "observed": 0.7354,
+       "gap": -0.0322
+      },
+      {
+       "scenario": "cycles",
+       "from": 0.8,
+       "sites": 689,
+       "predicted": 0.9463,
+       "observed": 0.9303,
+       "gap": 0.016
+      }
+     ]
+    },
+    "mineral": {
+     "sites": 9600,
+     "share_predicted": 0.5,
+     "share_observed": 0.4961,
+     "bins": [
+      {
+       "scenario": "mineral",
+       "from": 0,
+       "sites": 3788,
+       "predicted": 0.0465,
+       "observed": 0.0494,
+       "gap": -0.0028
+      },
+      {
+       "scenario": "mineral",
+       "from": 0.2,
+       "sites": 810,
+       "predicted": 0.2898,
+       "observed": 0.2667,
+       "gap": 0.0231
+      },
+      {
+       "scenario": "mineral",
+       "from": 0.4,
+       "sites": 600,
+       "predicted": 0.498,
+       "observed": 0.4933,
+       "gap": 0.0047
+      },
+      {
+       "scenario": "mineral",
+       "from": 0.6,
+       "sites": 660,
+       "predicted": 0.7068,
+       "observed": 0.697,
+       "gap": 0.0098
+      },
+      {
+       "scenario": "mineral",
+       "from": 0.8,
+       "sites": 3742,
+       "predicted": 0.9683,
+       "observed": 0.9631,
+       "gap": 0.0052
+      }
+     ]
+    },
+    "copies": {
+     "sites": 9600,
+     "share_predicted": 0.5064,
+     "share_observed": 0.4971,
+     "bins": [
+      {
+       "scenario": "copies",
+       "from": 0,
+       "sites": 3750,
+       "predicted": 0.0461,
+       "observed": 0.0437,
+       "gap": 0.0023
+      },
+      {
+       "scenario": "copies",
+       "from": 0.2,
+       "sites": 808,
+       "predicted": 0.2903,
+       "observed": 0.2624,
+       "gap": 0.0279
+      },
+      {
+       "scenario": "copies",
+       "from": 0.4,
+       "sites": 574,
+       "predicted": 0.4982,
+       "observed": 0.4843,
+       "gap": 0.0139
+      },
+      {
+       "scenario": "copies",
+       "from": 0.6,
+       "sites": 642,
+       "predicted": 0.7059,
+       "observed": 0.6885,
+       "gap": 0.0175
+      },
+      {
+       "scenario": "copies",
+       "from": 0.8,
+       "sites": 3826,
+       "predicted": 0.971,
+       "observed": 0.9608,
+       "gap": 0.0102
+      }
+     ]
+    },
+    "fixed": {
+     "sites": 9600,
+     "share_predicted": 0.5112,
+     "share_observed": 0.5054,
+     "bins": [
+      {
+       "scenario": "fixed",
+       "from": 0,
+       "sites": 3720,
+       "predicted": 0.0455,
+       "observed": 0.0468,
+       "gap": -0.0013
+      },
+      {
+       "scenario": "fixed",
+       "from": 0.2,
+       "sites": 803,
+       "predicted": 0.2902,
+       "observed": 0.2939,
+       "gap": -0.0037
+      },
+      {
+       "scenario": "fixed",
+       "from": 0.4,
+       "sites": 551,
+       "predicted": 0.4973,
+       "observed": 0.4574,
+       "gap": 0.04
+      },
+      {
+       "scenario": "fixed",
+       "from": 0.6,
+       "sites": 617,
+       "predicted": 0.7029,
+       "observed": 0.671,
+       "gap": 0.032
+      },
+      {
+       "scenario": "fixed",
+       "from": 0.8,
+       "sites": 3909,
+       "predicted": 0.9716,
+       "observed": 0.966,
+       "gap": 0.0056
+      }
+     ]
+    }
+   },
+   "bins_over_005": 0,
+   "bins_counted": 25,
+   "worst_bin": {
+    "scenario": "cycles",
+    "from": 0.2,
+    "sites": 550,
+    "predicted": 0.2912,
+    "observed": 0.2491,
+    "gap": 0.0421
+   },
+   "all_overpredictions": false
+  }
+ }
+}

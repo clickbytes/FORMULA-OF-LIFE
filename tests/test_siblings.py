@@ -5,6 +5,9 @@ import subprocess
 import sys
 import unittest
 
+sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
+import restore  # noqa: E402
+
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 RES = ROOT / "analysis" / "siblings" / "results.json"
 
@@ -13,6 +16,7 @@ class Siblings(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
         cls.saved = RES.read_text(encoding="utf-8")
+        restore.keep(cls, RES)
         subprocess.run([sys.executable, "-I", str(ROOT / "analysis" / "siblings" / "calibration.py")], check=True, capture_output=True)
         cls.r = json.loads(RES.read_text(encoding="utf-8"))
 

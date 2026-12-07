@@ -1,0 +1,36 @@
+{
+ "seeds": 150,
+ "seed0": 9700,
+ "mig": 0,
+ "I": 0,
+ "grid": 161,
+ "seconds": 32,
+ "results": {
+  "A": {
+   "method": "h = 0.25, exact per site",
+   "bins_counted": 25,
+   "bins_over_005": 2,
+   "worst_bin": {
+    "scenario": "drying",
+    "from": 0.6,
+    "sites": 763,
+    "predicted": 0.7044,
+    "observed": 0.6396,
+    "gap": 0.0648
+   }
+  },
+  "B": {
+   "method": "h = 0.05, 161-base grid, interpolated",
+   "bins_counted": 25,
+   "bins_over_005": 2,
+   "worst_bin": {
+    "scenario": "cycles",
+    "from": 0.4,
+    "sites": 280,
+    "predicted": 0.4968,
+    "observed": 0.4321,
+    "gap": 0.0647
+   }
+  }
+ }
+}
