@@ -110,17 +110,22 @@
   // 6 generation on its site, 7 in an established lineage (0/1), 8 time of its last move (-1 none), 9 site it came from
   const REC = 10;
 
+  // The fixed log10 R of every site at the reference conditions: the first NS draws of the run's generator.
+  function siteBases(p, rng) {
+    rng = rng || mulberry32(p.seed);
+    const out = [];
+    for (let s = 0; s < NS; s++) { const z = normal(rng); out.push({ z, base: p.meanLogR + p.spread * z }); }
+    return out;
+  }
+
   function simulate(p) {
     const rng = mulberry32(p.seed);
     const qRef = fidelity(p.m, p.k);
-    const sites = [];
-    for (let s = 0; s < NS; s++) {
-      const z = normal(rng), base = p.meanLogR + p.spread * z;
-      sites.push({ z, base, rRef: Math.pow(10, base) / (qRef * p.tau), pool: 0, parts: [], est: new Map(), alive: 0, nb: neighbours(s) });
-    }
+    const sites = siteBases(p, rng).map(({ z, base }, s) =>
+      ({ z, base, rRef: Math.pow(10, base) / (qRef * p.tau), pool: 0, parts: [], est: new Map(), alive: 0, nb: neighbours(s) }));
     let nextId = 1;
     const snaps = [], events = [];
-    const steps = Math.round(p.tEnd / p.dt), every = Math.round(p.snap / p.dt);
+    const steps = Math.round(p.tEnd / p.dt), every = p.snap > 0 ? Math.round(p.snap / p.dt) : 0;
     const pk = (rate) => 1 - Math.exp(-rate * p.dt);
     const pPoolDie = pk(1 / p.tauP), pAsm = pk(p.u), pMig = pk(p.mig);
 
@@ -144,7 +149,7 @@
     for (let step = 0; step <= steps; step++) {
       const t = step * p.dt;
       const c = conditions(p, t);
-      if (step % every === 0) snaps.push(snapshot(t, c));
+      if (p.snap > 0 && step % every === 0) snaps.push(snapshot(t, c));
       const drive = p.cut === null || t < p.cut, open = p.close === null || t < p.close;
       const pDie = pk(1 / (p.tau * c.ftau));
       const migrants = [];
@@ -170,17 +175,17 @@
             if (rng() < pBirth) {
               const heritable = rng() < c.q;
               const child = { id: nextId++, type: heritable ? 1 : 2, birth: t, parent: u.id, origin: u.origin, root: heritable ? u.root : -1,
-                gen: u.gen + 1, moved: -1, from: -1 };
+                rootBirth: u.rootBirth, gen: u.gen + 1, moved: -1, from: -1 };
               born.push(child);
               if (heritable && child.gen >= p.gspark && !s.est.has(u.root)) newly.set(u.root, u.origin);
             }
           }
           keep.push(u);
         }
-        for (; made > 0; made--) { const id = nextId++; born.push({ id, type: 1, birth: t, parent: -1, origin: 0, root: id, gen: 0, moved: -1, from: -1 }); }
+        for (; made > 0; made--) { const id = nextId++; born.push({ id, type: 1, birth: t, parent: -1, origin: 0, root: id, rootBirth: t, gen: 0, moved: -1, from: -1 }); }
         if (open) for (let n = poisson(rng, p.I * p.dt); n > 0; n--) {
           const id = nextId++;
-          born.push({ id, type: 1, birth: t - 20 - 60 * rng(), parent: -1, origin: 2, root: id, gen: 0, moved: -1, from: -1 });
+          born.push({ id, type: 1, birth: t - 20 - 60 * rng(), parent: -1, origin: 2, root: id, rootBirth: t, gen: 0, moved: -1, from: -1 });
         }
         s.parts = keep.concat(born);
         let firstKind = -1;
@@ -195,11 +200,53 @@
       });
       for (const [from, u] of migrants) {
         const nb = sites[from].nb, to = nb[Math.floor(rng() * nb.length)];
-        Object.assign(u, { origin: 1, root: u.id, gen: 0, moved: t, from });
+        Object.assign(u, { origin: 1, root: u.id, rootBirth: t, gen: 0, moved: t, from });
         sites[to].parts.push(u);
       }
     }
     return { sites, snaps, events, qRef, REC, G, NS };
+  }
+
+  // ---- The spark function ----
+  // A lineage founded at time s on a site, alone: heritable births at b(t) = r(t) q(t), with r(t) = rRef fr(t) (saturation
+  // left out: g = 1 for a founder on a site holding few units), losses at d(t) = 1 / tau(t), plus emigration mig while
+  // the site is open. For this linear birth-death process with rates that change in time (Kendall 1948),
+  //   P(alive at T | founded at s) = 1 / ( exp(-rho(s,T)) + integral_s^T b(u) exp(-rho(s,u)) du ),  rho(s,u) = integral_s^u (b - d),
+  // and survival for ever follows with the conditions held at their last values after T. With constant rates it is
+  // 1 - 1/R for R > 1 and 0 otherwise. Founders arrive at F(t): assembly u * pool(t) while the drive is on (pool(t) the
+  // mean pool, from J, tauP and u), plus influx I while the site is open. Exchange with neighbours is not in F here.
+  //   sigma(t) = F(t) pi(t),  Lambda(t) = integral_0^t sigma,  P(the site keeps a lineage) = 1 - exp(-Lambda),
+  // and the founding time of the first lineage that keeps itself has density sigma(s) exp(-Lambda(s)).
+  // Returns arrays on a grid of step h: survival to the end of the run (piT) and for ever (pi), with their sigma and Lambda.
+  function sparkTheory(p, base, h) {
+    h = h || 0.05;
+    const n = Math.round(p.tEnd / h), rRef = Math.pow(10, base) / (fidelity(p.m, p.k) * p.tau);
+    const b = new Float64Array(n + 1), d = new Float64Array(n + 1), F = new Float64Array(n + 1);
+    let pool = 0;
+    for (let i = 0; i <= n; i++) {
+      const t = i * h, c = conditions(p, t);
+      const drive = p.cut === null || t < p.cut, open = p.close === null || t < p.close;
+      b[i] = rRef * c.fr * c.q;
+      d[i] = 1 / (p.tau * c.ftau) + (open ? p.mig : 0);
+      F[i] = (drive ? p.u * pool : 0) + (open ? p.I : 0);
+      const k = 1 / p.tauP + (drive ? p.u : 0), target = drive ? p.J / k : 0;   // the mean pool, exactly over one step
+      pool = target + (pool - target) * Math.exp(-k * h);
+    }
+    // backwards: Gt[i] = integral_{s_i}^T b(u) exp(-rho(s_i,u)) du, E[i] = rho(s_i, T)
+    const Gt = new Float64Array(n + 1), E = new Float64Array(n + 1);
+    for (let i = n - 1; i >= 0; i--) {
+      const step = h * ((b[i] - d[i]) + (b[i + 1] - d[i + 1])) / 2, w = Math.exp(-step);
+      Gt[i] = w * Gt[i + 1] + h * (b[i] + b[i + 1] * w) / 2;
+      E[i] = E[i + 1] + step;
+    }
+    const bT = b[n], dT = d[n];
+    const piT = new Float64Array(n + 1), pi = new Float64Array(n + 1);
+    for (let i = 0; i <= n; i++) {
+      piT[i] = 1 / (Math.exp(-E[i]) + Gt[i]);
+      pi[i] = bT > dT ? 1 / (Gt[i] + bT * Math.exp(-E[i]) / (bT - dT)) : 0;
+    }
+    const cum = (x) => { const L = new Float64Array(n + 1); for (let i = 1; i <= n; i++) L[i] = L[i - 1] + h * (F[i - 1] * x[i - 1] + F[i] * x[i]) / 2; return L; };
+    return { h, n, b, d, F, piT, pi, LambdaT: cum(piT), Lambda: cum(pi) };
   }
 
   // Defaults: the model's values come from the generated data file (I-0001, capacity K of I-0002); the rest are
@@ -213,7 +260,7 @@
     };
   }
 
-  const api = { simulate, conditions, effectiveShift, defaults, fidelity, SCENARIOS, REC, G, NS };
+  const api = { simulate, siteBases, sparkTheory, conditions, effectiveShift, defaults, fidelity, SCENARIOS, REC, G, NS };
   if (typeof module !== "undefined" && module.exports) module.exports = api;
   else root.SPARK = api;
 })(this);
