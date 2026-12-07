@@ -8,7 +8,7 @@ This file holds the current formulation and nothing else: no number that a recor
 
 ## Statement
 
-Organised material of every kind the lab's projects study, from one-carbon compounds to lineages, obeys one balance: what is present at each organisation rung and age is what was supplied fresh, what arrived already old, and what existing material made, less what was lost (C-0001). The origin of a self-maintaining organisation is the crossing, on some rung and in a setting closed to influx, of the threshold R = r·q·τ above one, where r is the rate at which existing units make new ones, q the fidelity with which they keep their state, and τ their lifetime (C-0002, D-0002). Below the threshold a pattern lasts only as long as it is supplied; above it, it keeps itself.
+Organised material of every kind the lab's projects study, from one-carbon compounds to lineages, obeys one balance: what is present at each organisation rung and age is what was supplied fresh, what arrived already old, and what existing material made, less what was lost (C-0001). The origin of a self-maintaining organisation is the crossing, on some rung and in a setting closed to influx, of the threshold R = r·q·τ above one, where r is the rate at which existing units make new ones, q the fidelity with which they keep their state, and τ their lifetime (C-0002, D-0002). Below the threshold a pattern lasts only as long as it is supplied; above it, it keeps itself. How probably a setting holds self-maintaining material by a time T is P(n(T) > 0) for the birth–death–immigration process of its organised units: founders arriving at a rate F(t), each unit making a heritable unit at rate r q g(n) with saturation g(n), and units lost at 1/τ (D-0011, C-0032). For rare founders far from saturation this is 1 − e^(−Λ), with Λ = ∫ F π dt and π the time-varying survival of one founder, 1 − 1/R when the rates are constant.
 
 ## What is assumed
 
@@ -34,8 +34,9 @@ Written on 2026-12-06, before any measurement of a natural setting (D-0002):
 
 ## What remains
 
-1. Q-0014: the spark function with the extinction of a saturated population. Its linear form failed (C-0025); the repair is named (C-0026) and its test is built.
-2. Q-0015: establishment measured in the laboratory by limiting dilution against an independently measured R.
-3. Q-0010: single vesicles in a transfer, to read the FR2 split directly. It needs laboratory data.
-4. Q-0003: which natural setting can carry the measurements on one unit, now at a stated precision (at most 2 percent at 10 readings; 5 percent may do with 20 or more, not yet adopted).
-5. Q-0004: additive or multiplicative production, on a graded series.
+1. Q-0017: the origin term with exchange between settings and influx, founders from outside the site.
+2. Q-0016: when the lasting lineage was founded, with competition between lineages.
+3. Q-0015: establishment measured in the laboratory by limiting dilution against an independently measured R.
+4. Q-0010: single vesicles in a transfer, to read the FR2 split directly. It needs laboratory data.
+5. Q-0003: which natural setting can carry the measurements on one unit, now at a stated precision (at most 2 percent at 10 readings; 5 percent may do with 20 or more, not yet adopted).
+6. Q-0004: additive or multiplicative production, on a graded series.

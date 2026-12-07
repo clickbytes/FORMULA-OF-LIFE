@@ -22,17 +22,23 @@ Generated from the question records in `questions/`: where the thinking forks, w
 
 **What would close it.** Imaging or sorting of single vesicles before and after a transfer, with the donor state labelled, and the share of recipient vesicles that keep it compared with (1 − 2^−m)^k at the measured copy number. It needs laboratory data that the lab's projects do not hold.
 
-## Q-0014 · Does the spark function with the quasi-extinction of a saturated population predict which sites keep a lineage?
-
-**Status:** open · **Needs:** data · [record](questions/Q-0014.md)
-
-**What would close it.** A corrected `sparkTheory()` with the quasi-extinction rate of the saturated population, its prediction written before rerunning `node analysis/q0013/spark_test.js run` on the same seeds, with the criteria of I-0009 (share within 0.02, bins within 0.05, medians within 5).
-
 ## Q-0015 · Does the share of single-founder compartments in which a replicator takes off equal 1 - 1/R, with R measured independently from growth and decay?
 
 **Status:** open · **Needs:** laboratory · [record](questions/Q-0015.md)
 
 **What would close it.** A paired measurement on one replicator system, for example a cross-catalytic RNA ligase pair (Lincoln and Joyce 2009) or a Qβ replicase template: R from growth and decay curves, π̂ from limiting dilution, at two or more conditions with R on both sides of one. Agreement within the errors would make the survival term an observed law for that system; a systematic gap would name what the linear process leaves out (non-exponential lifetimes, cooperativity, parasites).
+
+## Q-0016 · When was the lineage that lasts founded: does a form with competition between lineages on one site place its founding time?
+
+**Status:** open · **Needs:** data · [record](questions/Q-0016.md)
+
+**What would close it.** A two-type chain on one site (the lineage being followed and all the others) or a direct simulation of the first lasting lineage's founding time against a form that includes the others' occupancy, with its prediction fixed before the run, on the seeds and capacities of I-0011.
+
+## Q-0017 · Does the origin term hold with exchange between neighbouring sites and with influx, when founders come from outside the site?
+
+**Status:** open · **Needs:** data · [record](questions/Q-0017.md)
+
+**What would close it.** The site chain extended with immigration from neighbours (coupled sites, or a mean-field flux) and from influx, its prediction fixed before rerunning the ensembles of I-0011 with exchange and influx switched on.
 
 ## Settled
 
@@ -46,3 +52,4 @@ Generated from the question records in `questions/`: where the thinking forks, w
 - [Q-0011](questions/Q-0011.md) · Why do more readings at low noise lower the share on the correct side: the optimiser's iteration cap, or the model? · answered by D-0009
 - [Q-0012](questions/Q-0012.md) · With a converged optimiser, do the earlier fit studies stand: can the five designed measurements separate R 0.9 from 1.1 at 10 percent noise after all? · answered by D-0010
 - [Q-0013](questions/Q-0013.md) · Does the spark function, founders times the probability of establishment, predict where and when lineages that keep themselves are founded? · answered by C-0025, C-0026
+- [Q-0014](questions/Q-0014.md) · Does the spark function with the quasi-extinction of a saturated population predict which sites keep a lineage? · answered by D-0011
