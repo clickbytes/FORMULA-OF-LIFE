@@ -176,6 +176,9 @@ CASES = {
     "branch": (released, "pyproject.toml", {"RESEARCH_BRANCH": "version/0.99"}),
     "readme": (lambda r: write(r, "tools/readme-template.md", read(r, "tools/readme-template.md") + "\nIt has 37 claims.\n"),
                "tools/readme-template.md"),
+    # a withdrawn claim cited on the equations page, which is what C-0012 was doing in two charts and a sentence
+    "face": (lambda r: write(r, "docs/formula.md", read(r, "docs/formula.md") + "\nThe fits are measured in C-0012.\n"),
+             "docs/formula.md"),
 }
 
 # Rules inside a check that the table above does not reach, each seen to fail too.
@@ -196,6 +199,11 @@ MORE = [
                                read(r, "tools/readme-template.md") + "\nA promising project.\n"), "tools/readme-template.md"),
     ("generated", lambda r: write(r, "VERSIONS.md", read(r, "VERSIONS.md") + "\n| 9.9.9 | typed by hand |\n"), "VERSIONS.md"),
     ("ledger", lambda r: write(r, "IDS.txt", read(r, "IDS.txt") + "T-9001\n"), "IDS.txt"),
+    # a superseded decision cited on its own, and a refuted claim cited in a figure generator
+    ("face", lambda r: write(r, "docs/formula.md", read(r, "docs/formula.md") + "\nThe term is D-0011.\n"), "docs/formula.md"),
+    ("face", lambda r: write(r, "docs/figures/charts/make_charts.py",
+                             read(r, "docs/figures/charts/make_charts.py") + '\nNOTE = "see C-0012"\n'),
+     "docs/figures/charts/make_charts.py"),
     ("links", lambda r: (add(r, "questions/Q-9001.md", QUESTION.replace("blocks: []", "blocks: [Q-9002]"), "Q-9001"),
                          add(r, "questions/Q-9002.md", QUESTION.replace("Q-9001", "Q-9002"), "Q-9002")),
      "questions/Q-9001.md"),
