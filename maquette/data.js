@@ -953,6 +953,7 @@ window.FOL = {
    ]
   },
   "dt": 0.01,
+  "k_true": 40.0,
   "n_desc": 100,
   "rel_noise": 0.1,
   "t_pre": 30.0,

@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>FORMULA-OF-LIFE · 3D scene</title>
+  <meta name="description" content="A 3D scene of the balance equation: units of organised matter on microsites, coloured by age, with a time slider, a drive cut and closure.">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="scene.css">
+</head>
+<body class="scene-page">
+  <header class="scene-head">
+    <p class="kicker">FORMULA-OF-LIFE · 3D scene · <a href="index.html">back to the maquette</a></p>
+    <h1>Where does organised matter keep itself?</h1>
+    <p class="warn">A model, not an observation. Every site runs the test model of iteration I-0001 with saturation; parameters are synthetic. Nothing here is a detection of life or of its origin.</p>
+  </header>
+
+  <div class="scene-layout">
+    <aside class="panel" aria-label="Controls">
+      <div class="timebox">
+        <label for="t">time <output id="t-out"></output></label>
+        <input id="t" type="range" min="0" max="120" step="0.5" value="0">
+        <div class="buttons">
+          <button id="play" type="button">Play</button>
+          <button id="cut" type="button" title="Cut the drive at the current time: supply and assembly stop">Cut the drive here</button>
+          <button id="close" type="button" title="Close the setting at the current time: no more influx of old units">Close to influx here</button>
+          <button id="reset" type="button">Reset</button>
+        </div>
+        <p class="events" id="events"></p>
+      </div>
+      <form id="params" aria-label="Parameters"></form>
+      <dl class="readout" id="readout" aria-live="polite"></dl>
+    </aside>
+
+    <div class="viewport">
+      <canvas id="gl" aria-label="3D view of microsites, layers and units"></canvas>
+      <div class="legend" aria-hidden="true">
+        <div><b>height</b>: pool (bottom) · heritable units (middle) · error copies (top)</div>
+        <div><b>colour</b>: age, <span class="young">young</span> → <span class="old">old</span>; grey = arrived by influx</div>
+        <div><b>floor</b>: drive of the site; <span class="ring">ring</span> = R &gt; 1 at this site</div>
+        <div><b>threads</b>: a unit made by another unit (β), recent births</div>
+        <div class="hint">drag to rotate · wheel to zoom</div>
+      </div>
+      <p class="nogl" id="nogl" hidden>This page needs WebGL2, which this browser does not provide.</p>
+    </div>
+  </div>
+  <script src="data.js"></script>
+  <script src="scene.js"></script>
+</body>
+</html>

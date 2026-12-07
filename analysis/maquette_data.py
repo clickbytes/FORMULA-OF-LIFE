@@ -14,6 +14,9 @@ import importlib.util  # noqa: E402
 spec = importlib.util.spec_from_file_location("ident", ROOT / "analysis" / "identifiability.py")
 ident = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(ident)
+spec_fs = importlib.util.spec_from_file_location("fit_study", ROOT / "analysis" / "q0002" / "fit_study.py")
+fit_study = importlib.util.module_from_spec(spec_fs)
+spec_fs.loader.exec_module(fit_study)
 
 
 def table(name):
@@ -32,7 +35,7 @@ def main():
     free = table("identifiability_null.csv")
     classes = json.loads((ROOT / "data" / "beta_classification.json").read_text(encoding="utf-8"))["items"]
     data = {
-        "model": {"true": ident.TRUE, "R_values": ident.R_VALUES, "t_pre": ident.T_PRE, "t_win": ident.T_WIN,
+        "model": {"true": ident.TRUE, "k_true": fit_study.K, "R_values": ident.R_VALUES, "t_pre": ident.T_PRE, "t_win": ident.T_WIN,
                   "dt": ident.DT, "rel_noise": ident.REL_NOISE, "n_desc": ident.N_DESC,
                   "designs": {k: list(v) for k, v in ident.DESIGNS.items()}},
         "best": [{"R": float(r["R"]), "design": r["design"], "rank": int(r["rank_of_7"]),
