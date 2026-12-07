@@ -35,6 +35,8 @@ Done 2026-12-07 by three read-only searchers, each given one theme, while versio
 | C-0036 | the mean-field grid predicts the ensemble share | known, qualitatively | Barbour, McVinish and Pollett 2015, *J Math Biol* 71:1481 and 2018, 77:765; Alonso and McKane 2002, *Bull Math Biol* 64:913 | abstract |
 | C-0037 | the same prediction fails site by site | reformulation | Matsuda et al. 1992 and Keeling 2000, *J Anim Ecol* 69:725 on why pair and moment closures exist; Slade 2013 | bibliographic; snippet |
 
+**Totals, counted from the table above:** 23 live claims; **6 known** (C-0023, C-0024, C-0034, C-0035, and C-0026 and C-0036 qualitatively), **11 reformulation** (C-0008, C-0009, C-0010, C-0011, C-0015, C-0016, C-0025, C-0030, C-0032, C-0033, C-0037), **5 new, not found** (C-0018, C-0019, C-0020, C-0028, C-0029), **1 unknown** (C-0005). The commit message that introduced this file gave 4, 12 and 3; those were miscounted, and this line is the count.
+
 **C-0003** is an assumption about the axes of a count, taken from sibling projects, and was not searched.
 
 ## What is worth acting on, beyond the verdicts
