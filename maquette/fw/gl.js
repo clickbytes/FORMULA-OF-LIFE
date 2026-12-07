@@ -1,6 +1,8 @@
-// FORMULA-OF-LIFE: small WebGL2 helpers shared by the maquette's 3D pages. No dependencies; window.GLU.
+// FORMULA-OF-LIFE maquette framework: WebGL2 helpers (FW.gl). Three programs: shaded balls, glows, flat lines and
+// triangles; one interleaved buffer layout (position, colour, and a point size for balls and glows).
 (function (root) {
   "use strict";
+  const FW = (root.FW = root.FW || {});
   function shader(gl, type, src) {
     const s = gl.createShader(type);
     gl.shaderSource(s, src);
@@ -34,7 +36,6 @@
   const FS_FLAT = `#version 300 es
     precision mediump float; in vec4 vcol; out vec4 o; void main() { o = vcol; }`;
 
-  // Three programs (balls, glows, flat lines and triangles) and a buffer for each kind of geometry.
   function setup(gl) {
     const progs = { pts: program(gl, VS_PTS, FS_BALL), glow: program(gl, VS_PTS, FS_GLOW), flat: program(gl, VS_FLAT, FS_FLAT) };
     const buffer = (prog, pts) => {
@@ -57,6 +58,8 @@
   function upload(gl, buf, data) { gl.bindBuffer(gl.ARRAY_BUFFER, buf.b); gl.bufferData(gl.ARRAY_BUFFER, data, gl.DYNAMIC_DRAW); buf.count = data.length / buf.stride; }
 
   const sub = (a, b) => [a[0] - b[0], a[1] - b[1], a[2] - b[2]];
+  const add = (a, b) => [a[0] + b[0], a[1] + b[1], a[2] + b[2]];
+  const scale = (a, s) => [a[0] * s, a[1] * s, a[2] * s];
   const dot = (a, b) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2];
   const cross = (a, b) => [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]];
   const norm = (a) => { const l = Math.hypot(...a) || 1; return [a[0] / l, a[1] / l, a[2] / l]; };
@@ -77,6 +80,5 @@
     const X = m[0] * v[0] + m[4] * v[1] + m[8] * v[2] + m[12], Y = m[1] * v[0] + m[5] * v[1] + m[9] * v[2] + m[13], W = m[3] * v[0] + m[7] * v[1] + m[11] * v[2] + m[15];
     return W <= 0 ? null : [(X / W * 0.5 + 0.5) * w, (1 - (Y / W * 0.5 + 0.5)) * h];
   }
-  function hash(n) { let x = Math.imul(n | 0, 0x9E3779B1) ^ 0x85EBCA6B; x = Math.imul(x ^ (x >>> 13), 0xC2B2AE35); return ((x ^ (x >>> 16)) >>> 0) / 4294967296; }
-  root.GLU = { setup, upload, persp, lookAt, mul, project, hash, sub, dot, cross, norm };
+  FW.gl = { setup, upload, persp, lookAt, mul, project, sub, add, scale, dot, cross, norm };
 })(this);

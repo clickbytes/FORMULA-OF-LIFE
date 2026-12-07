@@ -1,7 +1,0 @@
-.facts { border-top: 1px solid var(--line); margin-top: 10px; padding-top: 8px; font-size: .76rem; color: var(--muted); }
-.facts h4 { margin: 0 0 4px; font-size: .84rem; color: var(--ink); }
-.facts li { margin: 2px 0; }
-.facts ul { padding-left: 16px; margin: 4px 0; }
-#tags .tag { transform: translate(8px, -50%); color: #c9ced8; }
-#tags .tag.moon { color: #ffe9a8; }
-#params .ctl { display: grid; gap: 2px; margin: 6px 0; font-size: .82rem; }

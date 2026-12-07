@@ -2,87 +2,10 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>FORMULA-OF-LIFE · 3D scene</title>
-  <meta name="description" content="Where is the spark? Conditions change in time, R crosses one, lineages ignite, spread and go out, and a drive cut with closure shows what keeps itself.">
-  <link rel="stylesheet" href="style.css">
-  <link rel="stylesheet" href="scene.css">
+  <title>FORMULA-OF-LIFE · moved</title>
+  <script>location.replace("index.html#view=scene" + (location.hash.length > 1 ? "&" + location.hash.slice(1) : ""));</script>
 </head>
-<body class="scene-page">
-  <header class="scene-head">
-    <p class="kicker">FORMULA-OF-LIFE · 3D scene · <a href="index.html">back to the maquette</a> · <a href="enceladus.html">Enceladus</a></p>
-    <h1>Where is the spark?</h1>
-    <p class="warn">A model, not an observation. Every site runs the test model of iterations I-0001 and I-0002 as discrete units; the scenarios are illustrations with synthetic values. Nothing here is a detection of life or of its origin.</p>
-  </header>
-
-  <div class="scene-layout">
-    <aside class="panel" aria-label="Controls">
-      <label class="scenario" for="scenario">scenario or environment
-        <select id="scenario"></select>
-      </label>
-      <p class="scenario-note" id="scenario-note"></p>
-      <div class="envbox" id="envbox" hidden></div>
-      <label class="scenario" for="material">material
-        <select id="material"></select>
-      </label>
-      <div class="matcard" id="matcard"></div>
-
-      <div class="lamps" id="lamps" aria-label="Status lamps" aria-live="polite"></div>
-
-      <div class="timebox">
-        <label for="t">time <output id="t-out"></output></label>
-        <input id="t" type="range" min="0" max="300" step="1" value="0">
-        <div class="buttons">
-          <button id="play" type="button">Play</button>
-          <button id="reset" type="button" title="Back to the start, with the scenario's drive cut and closure">Reset</button>
-          <button id="cut" type="button" title="Cut the drive at the current time: supply and assembly stop">Cut the drive here</button>
-          <button id="close" type="button" title="Close every site at the current time: no influx from outside, no exchange between neighbours">Close the sites here</button>
-        </div>
-        <div class="moments" id="moments" aria-label="Key moments; each jumps to its time"></div>
-      </div>
-
-      <div class="colours" id="colours" role="group" aria-label="Colour units by"></div>
-
-      <details class="params-box">
-        <summary>parameters</summary>
-        <form id="params" aria-label="Parameters"></form>
-      </details>
-      <dl class="readout" id="readout" aria-live="polite"></dl>
-    </aside>
-
-    <div class="mainview">
-      <div class="viewport" id="viewport">
-        <canvas id="gl" aria-label="3D view of the microsites"></canvas>
-        <div class="stage" id="stage" aria-live="polite"></div>
-        <div class="tag" id="tag-pool">pool</div>
-        <div class="tag" id="tag-units">heritable units: height = generation</div>
-        <div class="tag hot" id="tag-spark">spark level</div>
-        <div class="tag" id="tag-copies">error copies</div>
-        <div class="legend" id="legend" aria-hidden="true"></div>
-        <div class="siteinfo" id="siteinfo" hidden></div>
-        <p class="nogl" id="nogl" hidden>This page needs WebGL2, which this browser does not provide.</p>
-      </div>
-      <figure class="timeline">
-        <canvas id="timeline" aria-label="Timeline: sites with R above one, sites holding an established lineage, ignitions, drive cut and closure; click or drag to move in time"></canvas>
-        <figcaption>
-          <span class="k-above">▮ sites with R &gt; 1 now</span>
-          <span class="k-pred">┄ the formula's share, Φ(mean log R / spread)</span>
-          <span class="k-lit">━ sites holding an established lineage</span>
-          <span class="k-holds">━ sites holding any unit</span>
-          <span class="k-exp">┅ expected by the formula (the site as one chain, without exchange)</span>
-          <span class="k-own">│ spark (own founder)</span>
-          <span class="k-caught">│ caught from a neighbour</span>
-          <span class="k-seeded">│ seeded by influx</span>
-          <span class="k-lasting">◆ founding of a lineage that lasts (known only at the end)</span>
-          <span class="k-chance">• where R ≤ 1 (by chance)</span>
-          <span class="k-out">× went out</span>
-          · click or drag to move in time
-        </figcaption>
-      </figure>
-    </div>
-  </div>
-  <script src="data.js"></script>
-  <script src="spark-model.js"></script>
-  <script src="scene.js"></script>
+<body>
+  <p>This page is now part of the maquette: <a href="index.html#view=scene">index.html</a>.</p>
 </body>
 </html>

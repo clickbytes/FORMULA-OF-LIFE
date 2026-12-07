@@ -1,5 +1,5 @@
 .scene-page header.scene-head { padding-bottom: 6px; }
-.scene-layout { display: grid; grid-template-columns: minmax(290px, 350px) minmax(0, 1fr); gap: 14px; max-width: 1500px; margin: 0 auto; padding: 0 20px 30px; }
+.scene-layout { display: grid; grid-template-columns: minmax(290px, 350px) minmax(0, 1fr); gap: 14px; }
 @media (max-width: 900px) { .scene-layout { grid-template-columns: 1fr; } }
 .panel { background: var(--surface); border: 1px solid var(--line); border-radius: 8px; padding: 12px 14px; align-self: start; }
 .scenario { display: grid; gap: 4px; font-weight: 600; min-width: 0; }
@@ -41,8 +41,10 @@
 .stage small { display: block; font-weight: 400; font-size: .82rem; color: #c9ced8; margin-top: 3px; }
 .stage .phase { display: inline-block; font-size: .72rem; font-weight: 600; padding: 1px 6px; border-radius: 9px; margin-left: 6px; vertical-align: 2px; }
 .stage .phase.dry { background: #6b4a12; color: #ffd890; } .stage .phase.wet { background: #173a5c; color: #a9d4ff; }
-.tag { position: absolute; color: #8f98a8; font-size: .72rem; white-space: nowrap; pointer-events: none; transform: translate(-100%, -50%); padding-right: 6px; }
-.tag.hot { color: #ffd98a; }
+.tags { position: absolute; inset: 0; pointer-events: none; }
+.tag { position: absolute; color: #c9ced8; font-size: .72rem; white-space: nowrap; pointer-events: none; transform: translate(8px, -50%); }
+.tag.left { color: #8f98a8; transform: translate(-100%, -50%); padding-right: 6px; }
+.tag.hot { color: #ffd98a; } .tag.moon { color: #ffe9a8; }
 .legend { position: absolute; left: 10px; bottom: 10px; color: #d9dde5; font-size: .74rem; background: rgba(13, 16, 22, .78); padding: 7px 10px; border-radius: 6px; line-height: 1.45; max-width: 70ch; pointer-events: none; }
 .legend .sw { display: inline-block; width: 9px; height: 9px; border-radius: 50%; margin: 0 3px 0 6px; vertical-align: -1px; }
 .legend .hint { color: #8a93a3; margin-top: 2px; }
@@ -72,3 +74,7 @@
 .matcard .src, .envbox .src { font-size: .72rem; word-break: break-all; }
 .k-holds { color: #a0dcff; } .k-exp { color: #ffffff; }
 .k-lasting { color: #ffcc40; }
+.wide { width: min(1500px, calc(100vw - 32px)); margin-left: calc(50% - min(750px, 50vw - 16px)); }
+.scene-lede { max-width: 100ch; margin: 4px 0 12px; }
+.sysbtn { position: absolute; right: 10px; bottom: 10px; font: inherit; font-size: .8rem; padding: 5px 9px; border-radius: 6px; border: 1px solid #39414e; background: rgba(13, 16, 22, .85); color: #e8eaee; cursor: pointer; }
+.k-export { color: #ffcc40; }

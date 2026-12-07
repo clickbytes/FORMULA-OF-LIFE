@@ -16,15 +16,23 @@ class Maquette(unittest.TestCase):
         subprocess.run([sys.executable, "-I", str(ROOT / "analysis" / "maquette_data.py")], check=True, capture_output=True)
         self.assertEqual(saved, DATA.read_text(encoding="utf-8"), "run python analysis/maquette_data.py and commit maquette/data.js")
 
-    def test_scene_loads_data_then_model_then_its_script(self):
-        html = (ROOT / "maquette" / "scene.html").read_text(encoding="utf-8")
-        self.assertLess(html.index('src="data.js"'), html.index('src="spark-model.js"'))
-        self.assertLess(html.index('src="spark-model.js"'), html.index('src="scene.js"'))
-
-    def test_enceladus_page_loads_data_model_and_helpers_before_its_script(self):
-        html = (ROOT / "maquette" / "enceladus.html").read_text(encoding="utf-8")
-        order = [html.index('src="%s"' % s) for s in ("data.js", "spark-model.js", "gl-util.js", "enceladus.js")]
+    def test_one_page_loads_data_model_framework_then_apps(self):
+        html = (ROOT / "maquette" / "index.html").read_text(encoding="utf-8")
+        names = ["data.js", "spark-model.js", "fw/core.js", "fw/gl.js", "fw/controls.js", "fw/lamps.js", "fw/timeline.js",
+                 "fw/layouts.js", "fw/scene3d.js", "app.js", "scene-app.js"]
+        order = [html.index('src="%s"' % n) for n in names]
         self.assertEqual(order, sorted(order))
+
+    def test_the_old_pages_lead_into_the_one_page(self):
+        for name, target in (("scene.html", "index.html#view=scene"), ("enceladus.html", "index.html#view=scene&env=enceladus")):
+            html = (ROOT / "maquette" / name).read_text(encoding="utf-8")
+            self.assertIn('location.replace("%s"' % target, html, name)
+
+    def test_the_framework_uses_no_modules(self):
+        # the page must open from file://, where ES modules do not load
+        for path in (ROOT / "maquette").rglob("*.js"):
+            text = path.read_text(encoding="utf-8")
+            self.assertNotRegex(text, r"(?m)^\s*(import|export)\s", path.name)
 
     def test_scene_defaults_come_from_data(self):
         data = DATA.read_text(encoding="utf-8")
@@ -149,9 +157,6 @@ class SparkModel(unittest.TestCase):
             self.assertGreater(r["litAtEnd"], 0, name)
             self.assertEqual(r["litFarBelow"], 0, name)
 
-    def test_page_loads_data_before_app(self):
-        html = (ROOT / "maquette" / "index.html").read_text(encoding="utf-8")
-        self.assertLess(html.index('src="data.js"'), html.index('src="app.js"'))
 
 
 if __name__ == "__main__":

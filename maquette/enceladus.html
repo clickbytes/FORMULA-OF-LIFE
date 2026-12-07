@@ -2,60 +2,10 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>FORMULA-OF-LIFE · Enceladus</title>
-  <meta name="description" content="Enceladus as a setting for the origin term: vents on the rocky core as sites, the plume as export, the E ring delivering to other moons. Schematic, with every value flagged.">
-  <link rel="stylesheet" href="style.css">
-  <link rel="stylesheet" href="scene.css">
-  <link rel="stylesheet" href="enceladus.css">
+  <title>FORMULA-OF-LIFE · moved</title>
+  <script>location.replace("index.html#view=scene&env=enceladus" + (location.hash.length > 1 ? "&" + location.hash.slice(1) : ""));</script>
 </head>
-<body class="scene-page">
-  <header class="scene-head">
-    <p class="kicker">FORMULA-OF-LIFE · Enceladus · <a href="scene.html">the 3D scene</a> · <a href="index.html">the maquette</a></p>
-    <h1>Enceladus: vents, plume and the E ring</h1>
-    <p class="warn">A schematic model, not an observation and not to scale. The vents run the model of the 3D scene with the Enceladus preset; what Cassini measured sets the environment and the export, and nothing measured at Enceladus constrains r, q or the establishment of a founder. Nothing here is a detection of life.</p>
-  </header>
-  <div class="scene-layout">
-    <aside class="panel" aria-label="Controls">
-      <div class="envbox" id="branchbox"></div>
-      <label class="scenario" for="material">material
-        <select id="material"></select>
-      </label>
-      <div class="matcard" id="matcard"></div>
-      <form id="params" aria-label="Parameters"></form>
-      <div class="timebox">
-        <label for="t">time <output id="t-out"></output></label>
-        <input id="t" type="range" min="0" max="300" step="1" value="0">
-        <div class="buttons">
-          <button id="play" type="button">Play</button>
-          <button id="view" type="button">Show the Saturn system</button>
-        </div>
-      </div>
-      <dl class="readout" id="readout" aria-live="polite"></dl>
-      <div class="facts" id="facts"></div>
-    </aside>
-    <div class="mainview">
-      <div class="viewport" id="viewport">
-        <canvas id="gl" aria-label="3D schematic of Enceladus"></canvas>
-        <div class="stage" id="stage"></div>
-        <div id="tags"></div>
-        <div class="legend" aria-hidden="true">
-          <div>brown: rocky core with vents (64 sites, most near the south pole) · blue: the ocean · white: the ice shell</div>
-          <div>vent ring: R of the site now, blue below one, amber above · dots above a vent: heritable units, higher = more generations</div>
-          <div>south: the plume, export from the vents · Saturn system: the E ring and the moons it coats (orbits to scale, sizes not)</div>
-          <div class="hint">drag to rotate · wheel to zoom</div>
-        </div>
-        <p class="nogl" id="nogl" hidden>This page needs WebGL2, which this browser does not provide.</p>
-      </div>
-      <figure class="timeline">
-        <canvas id="timeline" aria-label="Vents holding units over time, and units exported by the plume"></canvas>
-        <figcaption><span class="k-holds">━ vents holding a unit</span> <span class="k-exp">┅ units exported by the plume, cumulative (scaled)</span></figcaption>
-      </figure>
-    </div>
-  </div>
-  <script src="data.js"></script>
-  <script src="spark-model.js"></script>
-  <script src="gl-util.js"></script>
-  <script src="enceladus.js"></script>
+<body>
+  <p>This page is now part of the maquette: <a href="index.html#view=scene&env=enceladus">index.html</a>.</p>
 </body>
 </html>
