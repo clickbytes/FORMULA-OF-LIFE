@@ -4,7 +4,7 @@
 
 Paweł Potępa
 
-**Version 0.8.0** · a research programme, not peer reviewed
+**Version 0.9.0** · a research programme, not peer reviewed
 
 ## Abstract
 

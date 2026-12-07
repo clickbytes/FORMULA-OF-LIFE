@@ -11,7 +11,7 @@ The full formulation, with what is assumed and what would refute it, is in [`HYP
 
 ## State
 
-**Version 0.8.0**, released 2026-12-07.
+**Version 0.9.0**, in progress, draft: this is not a release. The last released version is 0.8.0, on 2026-12-07.
 
 ## What is happening now
 
@@ -19,9 +19,10 @@ The full formulation, with what is assumed and what would refute it, is in [`HYP
   - Question: [Q-0011](questions/Q-0011.md) Why do more readings at low noise lower the share on the correct side: the optimiser's iteration cap, or the model?
   - Decision: By the rule fixed before the run, C-0022 is withdrawn as an artefact of the method.
   - Direction of its changes: for
-- Recommended next: [Q-0013](questions/Q-0013.md) Does the spark function, founders times the probability of establishment, predict where and when lineages that keep themselves are founded?
+- Under way: [I-0009](iterations/I-0009.md) Does the spark function, founders times the probability of establishment, predict where and when lineages that keep themselves are founded? · running · on the branch `version/0.9`
+- Recommended next: [Q-0012](questions/Q-0012.md) With a converged optimiser, do the earlier fit studies stand: can the five designed measurements separate R 0.9 from 1.1 at 10 percent noise after all?
   - Needs: data
-  - To be worked on the branch `version/0.9`
+  - To be worked on the branch `version/0.10`
 
 ## What has been overturned
 
