@@ -88,9 +88,9 @@ const M = require(process.argv[1]);
 const F = JSON.parse(require("fs").readFileSync(0, "utf8"));
 const out = [];
 for (const R of [1.2, 2]) {
-  const p = Object.assign(M.defaults(F), { scenario: "fixed", mig: 0, I: 0, cut: 200, close: 200, K: 4000, u: 0.002 });
+  const p = Object.assign(M.defaults(F), { scenario: "fixed", mig: 0, I: 0, cut: 200, close: 200, K: 2000, u: 0.002 });
   const lin = M.sparkTheory(p, Math.log10(R)), site = M.sparkSiteChain(p, Math.log10(R));
-  const big = M.sparkTheorySat(Object.assign({}, p, { K: 4000 }), Math.log10(R));
+  const big = M.sparkTheorySat(Object.assign({}, p, { K: 2000 }), Math.log10(R));
   out.push({ R, linear: 1 - Math.exp(-lin.LambdaT[lin.n]), site: site.kept[site.n], piLinear: lin.piT[0], piSat: big.piT[0] });
 }
 console.log(JSON.stringify(out));
