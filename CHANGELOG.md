@@ -6,6 +6,10 @@ Version numbers: `0.Y.Z`, where `Y` is the iteration and `Z` an erratum to it. W
 
 ## Unreleased
 
+## 0.11.0 (2026-12-07)
+
+- [for] The formulation gains an origin term (D-0011): the probability that a setting holds self-maintaining material by T is that of a birth–death–immigration process with saturation, and the spark function Λ = ∫ F π is its limit for rare founders. Tested on fresh seeds and on two capacities never simulated before, it predicts the share of sites that keep a unit within 0.013 and every bin within 0.048 (C-0032). One part failed, as the prediction warned: the founding time of the lasting lineage (C-0033, Q-0016). The test is internal to the model; the laboratory counterpart is Q-0015. The 3D scene shows the term per site: a glow that grows with the predicted probability and the expected number of sites against the observed.
+
 ## 0.10.0 (2026-12-07)
 
 - [against] The earlier fit studies do not stand with a converged fit: at 10 percent noise the drive-cut measurements place R 0.9 and 1.1 on the correct side in only 65 to 66 percent of replicates, not 79 and 74 (C-0029); at 3 lifetimes the saturating fit is still biased (C-0030); at 10 readings only 2 percent noise reaches 80 percent (C-0031). The unconverged optimiser had flattered high-noise results by staying near true-valued starts. C-0012, C-0013 and C-0021 are withdrawn; D-0010 supersedes D-0008 and narrows the falsifier at the threshold from 5 to 2 percent noise. Three parts of the prediction failed, two held. Found after the result: 5 percent with 20 or more readings reaches 82 to 87 percent; not adopted.

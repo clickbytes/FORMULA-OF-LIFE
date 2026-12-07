@@ -2,19 +2,19 @@
 
 # Brief
 
-**Version 0.10.0** · a research programme, not peer reviewed
+**Version 0.11.0** · a research programme, not peer reviewed
 
 The state of the project in computed numbers, for a reviewer or an agent that starts cold. Nothing here is typed by hand.
 
 | | |
 | --- | --- |
-| Claims | 31: 3 assumed, 1 reported, 22 computed, 5 withdrawn |
-| Questions | 5 open or proposed, of 15 |
-| Decisions | 9 in force, 1 superseded |
-| Iterations | 10: 10 closed |
+| Claims | 33: 3 assumed, 1 reported, 24 computed, 5 withdrawn |
+| Questions | 6 open or proposed, of 17 |
+| Decisions | 10 in force, 1 superseded |
+| Iterations | 11: 11 closed |
 | Sources | 7: 7 extract |
 | Open tasks | 0, of which 0 wait for a decision or for someone outside |
-| Changes, by the way each cut | 8 against, 4 for, 7 neutral |
+| Changes, by the way each cut | 8 against, 5 for, 7 neutral |
 
 ## What has been overturned
 
@@ -53,6 +53,8 @@ The state of the project in computed numbers, for a reviewer or an agent that st
 - [C-0029](../claims/C-0029.md) · computation, computed · At 10 percent measurement noise, with 10 readings, all five designs, the saturating fitted model, 1,000 replicates and a converged fit (1,000 Nelder–Mead iterations, five starts), the share of replicates on the correct side of one (R = 0.9 / R = 1.1) against…
 - [C-0030](../claims/C-0030.md) · computation, computed · With a window of 3 lifetimes after the drive cut, 10 percent noise and a converged fit of the saturating model, the median fitted R is 0.838 for a true 0.9 and 1.028 for a true 1.1 (16th–84th percentiles 0.68–1.18 and 0.80–1.64), and the share on the correct…
 - [C-0031](../claims/C-0031.md) · computation, computed · With all five designs, a window of 12 lifetimes, the saturating fitted model, 1,000 replicates and a converged fit, the share on the correct side of one (R = 0.9 / R = 1.1), old budget → converged: | Readings | noise 0.10 | noise 0.05 | noise 0.02 (I-0008) |…
+- [C-0032](../claims/C-0032.md) · computation, computed · On 12,800 independent sites per scenario and capacity (the model of the 3D scene, no exchange, no influx, drive cut and closure at 20 lifetimes, end at 30; fresh seeds), the share of sites that hold a heritable unit at the end, predicted by the site as one ch…
+- [C-0033](../claims/C-0033.md) · computation, computed · On the same sites, the median founding time of the first lineage that lasts to the end, predicted by a lineage alone on a saturating site against observed: | Scenario | K = 20 | K = 40 | K = 80 | | --- | --- | --- | --- | | drying | 127.4 / 139.1 | 125.1 / 13…
 
 ## Open questions
 
@@ -61,8 +63,9 @@ The state of the project in computed numbers, for a reviewer or an agent that st
 | [Q-0003](../questions/Q-0003.md) | Which natural setting can carry the five measurements on one and the same unit? | open | data, field | For each candidate, a written measurement plan saying which of the five measurements is possible on one unit and at what cost, or why it is not. |
 | [Q-0004](../questions/Q-0004.md) | In a graded series from sterile brine to biofilm, does an additive production term or the multiplicative rate model of recurrent-abiogenesis fit better? | open | data | A graded series searched with one detector, the appearance rate of new units plotted against biological density with closure and fresh supply subtracted: a rate that rises from zero where p0 is zero favours the additive… |
 | [Q-0010](../questions/Q-0010.md) | Does a single-vesicle record of the FR2 transfers show which vesicles carry the donor's state and which do not? | open | data, laboratory | Imaging or sorting of single vesicles before and after a transfer, with the donor state labelled, and the share of recipient vesicles that keep it compared with (1 − 2^−m)^k at the measured copy number. It needs laborat… |
-| [Q-0014](../questions/Q-0014.md) | Does the spark function with the quasi-extinction of a saturated population predict which sites keep a lineage? | open | data | A corrected `sparkTheory()` with the quasi-extinction rate of the saturated population, its prediction written before rerunning `node analysis/q0013/spark_test.js run` on the same seeds, with the criteria of I-0009 (sha… |
 | [Q-0015](../questions/Q-0015.md) | Does the share of single-founder compartments in which a replicator takes off equal 1 - 1/R, with R measured independently from growth and decay? | open | laboratory | A paired measurement on one replicator system, for example a cross-catalytic RNA ligase pair (Lincoln and Joyce 2009) or a Qβ replicase template: R from growth and decay curves, π̂ from limiting dilution, at two or more… |
+| [Q-0016](../questions/Q-0016.md) | When was the lineage that lasts founded: does a form with competition between lineages on one site place its founding time? | open | data | A two-type chain on one site (the lineage being followed and all the others) or a direct simulation of the first lasting lineage's founding time against a form that includes the others' occupancy, with its prediction fi… |
+| [Q-0017](../questions/Q-0017.md) | Does the origin term hold with exchange between neighbouring sites and with influx, when founders come from outside the site? | open | data | The site chain extended with immigration from neighbours (coupled sites, or a mean-field flux) and from influx, its prediction fixed before rerunning the ensembles of I-0011 with exchange and influx switched on. |
 
 ## Iterations under way
 
@@ -74,8 +77,6 @@ Nothing.
 
 ## Latest released changes
 
-**0.10.0 (2026-12-07)**
+**0.11.0 (2026-12-07)**
 
-- [against] The earlier fit studies do not stand with a converged fit: at 10 percent noise the drive-cut measurements place R 0.9 and 1.1 on the correct side in only 65 to 66 percent of replicates, not 79 and 74 (C-0029); at 3 lifetimes the saturating fit is still biased (C-0030); at 10 readings only 2 percent noise reaches 80 percent (C-0031). The unconverged optimiser had flattered high-noise results by staying near true-valued starts. C-0012, C-0013 and C-0021 are withdrawn; D-0010 supersedes D-0008 and narrows the falsifier at the threshold from 5 to 2 percent noise. Three parts of the prediction failed, two held. Found after the result: 5 percent with 20 or more readings reaches 82 to 87 percent; not adopted.
-- [against] The ribozyme budget was wrong in its inputs: it used the complementary-strand fidelity of QT45 and a half-life from another record. With r, q and τ from the one paper, QT45 copying itself has R ≈ 1.8 × 10⁻⁴ (C-0028), and production, not fidelity, keeps it below one. C-0017 is withdrawn and its spectral-radius part restated as C-0027.
-- [neutral] The research of 2026-12-07 (`docs/research/2026-12-07-sources/`) enters as data: 28 material classes with r, q and τ flagged as measured, inferred or missing (none has all three from one experiment), nine environments in physical units (Enceladus with two pH branches), and the RNA cleavage law of Li & Breaker. The 3D scene lets the reader pick a material and an editable environment. The spark function's mathematics is a transfer of evolutionary-rescue and seasonal-emergence theory; what may be new is its use for the origin of life with π tied to the same r, q and τ.
+- [for] The formulation gains an origin term (D-0011): the probability that a setting holds self-maintaining material by T is that of a birth–death–immigration process with saturation, and the spark function Λ = ∫ F π is its limit for rare founders. Tested on fresh seeds and on two capacities never simulated before, it predicts the share of sites that keep a unit within 0.013 and every bin within 0.048 (C-0032). One part failed, as the prediction warned: the founding time of the lasting lineage (C-0033, Q-0016). The test is internal to the model; the laboratory counterpart is Q-0015. The 3D scene shows the term per site: a glow that grows with the predicted probability and the expected number of sites against the observed.
