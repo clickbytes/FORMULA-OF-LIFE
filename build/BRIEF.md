@@ -2,7 +2,7 @@
 
 # Brief
 
-**Version 0.13.0** · a research programme, not peer reviewed
+**Version 0.14.0** · a research programme, not peer reviewed
 
 The state of the project in computed numbers, for a reviewer or an agent that starts cold. Nothing here is typed by hand.
 
@@ -10,8 +10,8 @@ The state of the project in computed numbers, for a reviewer or an agent that st
 | --- | --- |
 | Claims | 37: 3 assumed, 1 reported, 27 computed, 6 withdrawn |
 | Questions | 8 open or proposed, of 21 |
-| Decisions | 11 in force, 2 superseded |
-| Iterations | 13: 13 closed |
+| Decisions | 12 in force, 2 superseded |
+| Iterations | 14: 1 running, 13 closed |
 | Sources | 8: 1 fulltext, 7 extract |
 | Open tasks | 0, of which 0 wait for a decision or for someone outside |
 | Changes, by the way each cut | 10 against, 5 for, 13 neutral |
@@ -76,7 +76,7 @@ The state of the project in computed numbers, for a reviewer or an agent that st
 
 ## Iterations under way
 
-None.
+- [I-0014](../iterations/I-0014.md) · running · Does the origin term hold when the setting's capacity grows, as it does for a compartment fed with material that adds volume but not the copied kind? · on Q-0021
 
 ## What waits for a decision or for someone outside
 

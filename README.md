@@ -64,7 +64,7 @@ Every symbol of the formula: what it is, its unit, its role, and which of the fi
 
 ## State
 
-**Version 0.13.0**, released 2026-12-07.
+**Version 0.14.0**, in progress, draft: this is not a release. The last released version is 0.13.0, on 2026-12-07.
 
 ## What is happening now
 
@@ -72,9 +72,10 @@ Every symbol of the formula: what it is, its unit, its role, and which of the fi
   - Question: [Q-0017](questions/Q-0017.md) Does the origin term hold with exchange between neighbouring sites and with influx, when founders come from outside the site?
   - Decision: By the rule fixed before the run, D-0013: the origin term of D-0012 is **not** extended to settings with exchange or with influx, and the mean-field grid of coupled chains is not adopted.
   - Direction of its changes: against
+- Under way: [I-0014](iterations/I-0014.md) Does the origin term hold when the setting's capacity grows, as it does for a compartment fed with material that adds volume but not the copied kind? · running · on the branch `version/0.14`
 - Recommended next: [Q-0016](questions/Q-0016.md) When was the lineage that lasts founded: does a form with competition between lineages on one site place its founding time?
   - Needs: data
-  - To be worked on the branch `version/0.14`
+  - To be worked on the branch `version/0.15`
 
 ## What has been overturned
 

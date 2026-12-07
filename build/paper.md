@@ -4,7 +4,7 @@
 
 Paweł Potępa
 
-**Version 0.13.0** · a research programme, not peer reviewed
+**Version 0.14.0** · a research programme, not peer reviewed
 
 ## Abstract
 
@@ -29,6 +29,7 @@ Paweł Potępa
 | [D-0010](../decisions/D-0010.md) | The falsifier applies at the threshold itself for designs with at most 2 percent noise at 10 readings, by the rule of D-0008 applied to converged fits | 2026-12-07 |
 | [D-0012](../decisions/D-0012.md) | The origin term stands as D-0011 stated it, with its novelty narrowed to what a forward-citation check did not find published | 2026-12-07 |
 | [D-0013](../decisions/D-0013.md) | The origin term is not extended to exchange or influx: the mean-field grid of coupled chains is not adopted | 2026-12-07 |
+| [D-0014](../decisions/D-0014.md) | A bin of predicted probability counts toward the 0.05 criterion only if it holds at least 800 sites, not 200 | 2026-12-07 |
 
 ## 2. Claims and their evidence
 
