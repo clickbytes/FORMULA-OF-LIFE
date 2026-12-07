@@ -26,11 +26,12 @@ The full formulation, with what is assumed and what would refute it, is in [`HYP
 
 ## What has been overturned
 
+- [C-0017](claims/C-0017.md) · withdrawn · A set of kinds that make each other can cross the threshold when no kind does alone: the threshold is the spectral radius of the next-generation matrix
 - [C-0022](claims/C-0022.md) · withdrawn · More readings after the drive cut do not help: at 2 percent noise 64 readings separate R 0.9 from 1.1 worse than 10
 
 ## What stands
 
-25 claims stand: 3 assumed, 1 reported, 21 computed.
+26 claims stand: 3 assumed, 1 reported, 22 computed.
 
 No claim is derived yet.
 
@@ -50,7 +51,6 @@ No claim is derived yet.
 - [C-0014](claims/C-0014.md) · computation, computed · When copies of each of k essential kinds are made up to m before division and each copy goes to either daughter with probability 1/2, the share of daughters holding every kind is (1 − 2^−m)^k: a simulation of 200,000 divisions per cell (k…
 - [C-0015](claims/C-0015.md) · computation, computed · For a lineage in which each viable compartment divides into two (R = 2q), the smallest copy number with q above 1/2 is 2, 2, 3, 4, 5, 7 and 8 for k = 1, 2, 5, 10, 20, 50 and 100 essential kinds, about log2(k / ln 2) + 1; when the copies be…
 - [C-0016](claims/C-0016.md) · computation, computed · For Candidatus Desulforudis audaxviator, if the Siberian and South African populations had been closed for the 20-million-year water age, at the measured doubling time of 1 to 10 years and a typical rate of 0.003 mutations per genome per g…
-- [C-0017](claims/C-0017.md) · computation, computed · With several kinds of unit, the threshold R = 1 becomes the spectral radius of the next-generation matrix K (K[i][j] = new units of kind i made by one unit of kind j over its lifetime): two kinds that only make each other with entries 2.0…
 - [C-0018](claims/C-0018.md) · computation, computed · In the Project LIFE FR2 data (960 donor-to-recipient transfers per arm, generations 1 to 10), the recipient's final absorbance given its donor's is described better by a mixture than by a regression with heavy-tailed noise.
 - [C-0019](claims/C-0019.md) · computation, computed · The donor-independent component of C-0018 does not lie at the background of fresh wells.
 - [C-0020](claims/C-0020.md) · computation, computed · On the 864 FR2 transfers per arm that have a pre-feed reading (generations 1 to 9), the mixture of a donor-tracking and a donor-independent share still beats a heavy-tailed regression with covariate-dependent scale by more than 10 in BIC w…
@@ -59,12 +59,14 @@ No claim is derived yet.
 - [C-0024](claims/C-0024.md) · computation, computed · On the same simulated data (10 readings, 2 percent noise, window of 12 lifetimes, seed 7000, 1,000 replicates), the share of replicates on the correct side of one depends on the optimiser's budget: | Iterations, starts | R = 0.9 | R = 1.1…
 - [C-0025](claims/C-0025.md) · computation, computed · On 12,800 independent sites per scenario (the model of the 3D scene, no exchange, no influx, capacity K = 40, drive cut and closure at 20 lifetimes, end at 30), the spark function evaluated on the same sites predicts and the simulation giv…
 - [C-0026](claims/C-0026.md) · computation, computed · Run after the result, not predicted: on the same sites with a capacity ten times larger (K = 400), the shortfall of C-0025 nearly vanishes: | Scenario | predicted share | observed | worst bin (≥ 200 sites) | predicted median founding time…
+- [C-0027](claims/C-0027.md) · computation, computed · With several kinds of unit, the threshold R = 1 becomes the spectral radius of the next-generation matrix K (K[i][j] = new units of kind i made by one unit of kind j over its lifetime): two kinds that only make each other with entries 2.0…
+- [C-0028](claims/C-0028.md) · computation, computed · From Gianni et al.
 
 ## What is open, and who has to move it
 
 | Needs | Open |
 | --- | --- |
-| data (the project can do these unaided) | Q-0003 Which natural setting can carry the five measurements on one and the same unit?<br>Q-0004 In a graded series from sterile brine to biofilm, does an additive production term or the multiplicative rate model of recurrent-abiogenesis fit better?<br>Q-0010 Does a single-vesicle record of the FR2 transfers show which vesicles carry the donor's state and which do not?<br>Q-0012 With a converged optimiser, do the earlier fit studies stand: can the five designed measurements separate R 0.9 from 1.1 at 10 percent noise after all?<br>Q-0014 Does the spark function with the quasi-extinction of a saturated population predict which sites keep a lineage?<br>T-0003 Correct the ribozyme budget: 94.1 percent per nucleotide is the complementary-strand fidelity, not self-copying (Gianni et al. 2026) |
+| data (the project can do these unaided) | Q-0003 Which natural setting can carry the five measurements on one and the same unit?<br>Q-0004 In a graded series from sterile brine to biofilm, does an additive production term or the multiplicative rate model of recurrent-abiogenesis fit better?<br>Q-0010 Does a single-vesicle record of the FR2 transfers show which vesicles carry the donor's state and which do not?<br>Q-0012 With a converged optimiser, do the earlier fit studies stand: can the five designed measurements separate R 0.9 from 1.1 at 10 percent noise after all?<br>Q-0014 Does the spark function with the quasi-extinction of a saturated population predict which sites keep a lineage? |
 | laboratory | Q-0010 Does a single-vesicle record of the FR2 transfers show which vesicles carry the donor's state and which do not?<br>Q-0015 Does the share of single-founder compartments in which a replicator takes off equal 1 - 1/R, with R measured independently from growth and decay? |
 | field | Q-0003 Which natural setting can carry the five measurements on one and the same unit? |
 

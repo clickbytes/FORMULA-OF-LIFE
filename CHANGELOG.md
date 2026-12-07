@@ -6,6 +6,9 @@ Version numbers: `0.Y.Z`, where `Y` is the iteration and `Z` an erratum to it. W
 
 ## Unreleased
 
+- [against] The ribozyme budget was wrong in its inputs: it used the complementary-strand fidelity of QT45 and a half-life from another record. With r, q and τ from the one paper, QT45 copying itself has R ≈ 1.8 × 10⁻⁴ (C-0028), and production, not fidelity, keeps it below one. C-0017 is withdrawn and its spectral-radius part restated as C-0027.
+- [neutral] The research of 2026-12-07 (`docs/research/2026-12-07-sources/`) enters as data: 28 material classes with r, q and τ flagged as measured, inferred or missing (none has all three from one experiment), nine environments in physical units (Enceladus with two pH branches), and the RNA cleavage law of Li & Breaker. The 3D scene lets the reader pick a material and an editable environment. The spark function's mathematics is a transfer of evolutionary-rescue and seasonal-emergence theory; what may be new is its use for the origin of life with π tied to the same r, q and τ.
+
 ## 0.9.0 (2026-12-07)
 
 - [against] The spark function in its linear form fails its first test: on 64,000 independent sites of the scene's model it overpredicts which sites keep a lineage by 0.09 to 0.13, by up to 0.54 in bins, and puts the founding of lasting lineages too early (C-0025). All three parts of the prediction failed; it does not enter the formulation. After the result, a capacity ten times larger brings it within 0.02 (C-0026): what it leaves out is the extinction of a saturated population on sites just above one, the repair is Q-0014. Q-0015 asks for the laboratory counterpart, a limiting-dilution measurement of establishment against an independently measured R. T-0003 records that the ribozyme budget used a fidelity from the wrong reaction.
