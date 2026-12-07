@@ -64,7 +64,7 @@ Every symbol of the formula: what it is, its unit, its role, and which of the fi
 
 ## State
 
-**Version 0.14.0**, in progress, draft: this is not a release. The last released version is 0.13.0, on 2026-12-07.
+**Version 0.14.0**, released 2026-12-07.
 
 ## What is happening now
 
@@ -142,13 +142,13 @@ No claim is derived yet.
 
 | Version | Released | Iteration | Question | Decision | Formulation changed | Cut | Tag | Release |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| 0.14.0 | 2026-12-07 | [I-0014](iterations/I-0014.md) | Q-0021 Does the origin term hold when the setting's capacity grows, as it does for a compartment fed with material that adds volume but not the copied kind? | By the rule fixed before the run, D-0015: the site chain with K(t) is adopted for the share of sites that keep a unit under a growing capacity, and not for which sites keep a unit. | yes | against | [v0.14.0](https://github.com/clickbytes/FORMULA-OF-LIFE/tree/v0.14.0) | [notes](https://github.com/clickbytes/FORMULA-OF-LIFE/releases/tag/v0.14.0) |
 | 0.13.0 | 2026-12-07 | [I-0013](iterations/I-0013.md) | Q-0017 Does the origin term hold with exchange between neighbouring sites and with influx, when founders come from outside the site? | By the rule fixed before the run, D-0013: the origin term of D-0012 is **not** extended to settings with exchange or with influx, and the mean-field grid of coupled chains is not adopted. | no | against | [v0.13.0](https://github.com/clickbytes/FORMULA-OF-LIFE/tree/v0.13.0) | [notes](https://github.com/clickbytes/FORMULA-OF-LIFE/releases/tag/v0.13.0) |
 | 0.12.0 | 2026-12-07 | [I-0012](iterations/I-0012.md) | Q-0018 Do the fit studies' shares hold when every replicate has an independent random stream? | By the rules fixed before the run: C-0031 is withdrawn and restated with independent streams as C-0034; the five-seed mean at 5 percent noise does not reach 0.80 at both values, so D-0010 stands; 2 percent noise still qualifies. | no | neutral | [v0.12.0](https://github.com/clickbytes/FORMULA-OF-LIFE/tree/v0.12.0) | [notes](https://github.com/clickbytes/FORMULA-OF-LIFE/releases/tag/v0.12.0) |
 | 0.11.0 | 2026-12-07 | [I-0011](iterations/I-0011.md) | Q-0014 Does the spark function with the quasi-extinction of a saturated population predict which sites keep a lineage? | By the rule fixed before the run, D-0011 adds the origin term to the formulation (`formulation: changed`): the probability that a setting holds self-maintaining material by T is that of the birth–death–immigration process with saturation,… | yes | for | [v0.11.0](https://github.com/clickbytes/FORMULA-OF-LIFE/tree/v0.11.0) | [notes](https://github.com/clickbytes/FORMULA-OF-LIFE/releases/tag/v0.11.0) |
 | 0.10.0 | 2026-12-07 | [I-0010](iterations/I-0010.md) | Q-0012 With a converged optimiser, do the earlier fit studies stand: can the five designed measurements separate R 0.9 from 1.1 at 10 percent noise after all? | By the rules fixed before the run: C-0012, C-0013 and C-0021 are withdrawn and replaced by C-0030, C-0029 and C-0031 with converged numbers; D-0010 supersedes D-0008 and restates the noise limit as the cheapest that reaches 0.80 at 10 read… | yes | against | [v0.10.0](https://github.com/clickbytes/FORMULA-OF-LIFE/tree/v0.10.0) | [notes](https://github.com/clickbytes/FORMULA-OF-LIFE/releases/tag/v0.10.0) |
-| 0.9.0 | 2026-12-07 | [I-0009](iterations/I-0009.md) | Q-0013 Does the spark function, founders times the probability of establishment, predict where and when lineages that keep themselves are founded? | By the rule fixed before the run, part 3 failed, so the spark function does not enter the formulation; the formulation is unchanged. | no | against | [v0.9.0](https://github.com/clickbytes/FORMULA-OF-LIFE/tree/v0.9.0) | [notes](https://github.com/clickbytes/FORMULA-OF-LIFE/releases/tag/v0.9.0) |
 
-The 5 newest of 13. All of them: [VERSIONS.md](VERSIONS.md).
+The 5 newest of 14. All of them: [VERSIONS.md](VERSIONS.md).
 
 ## The formula, step by step
 
