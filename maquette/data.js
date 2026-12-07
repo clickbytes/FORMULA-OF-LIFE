@@ -391,11 +391,11 @@ window.FOL = {
   },
   {
    "kind": "below",
-   "log10_R": -5.693732362,
-   "name": "self-copying ribozyme",
-   "note": "45 nt, 94.1 percent per nucleotide; fidelity can recover at most 1.2 dex",
+   "log10_R": -3.75,
+   "name": "self-copying ribozyme QT45",
+   "note": "45 nt; 43.4 percent of its own copies perfect, half-life 117 days at -7 C (r, q and tau from one paper; R inferred). An earlier budget gave -5.7 using the complementary-strand fidelity (T-0003)",
    "rung": "copied",
-   "source": "fate-of-carbon C-0034; C-0017"
+   "source": "Gianni et al. 2026, Science 391:1022; C-0028"
   },
   {
    "kind": "above, in the laboratory",
@@ -15748,6 +15748,760 @@ window.FOL = {
    "upper_rungs": 104
   }
  },
+ "materials": [
+  {
+   "conditions": "0.1 µM each enzyme, 5.0 µM each substrate, 25 mM MgCl2, 50 mM EPPS pH 8.5, 42 °C",
+   "form": "exponential",
+   "group": "RNA ligase",
+   "id": "ligase-EE",
+   "length_nt": null,
+   "logR": null,
+   "name": "Cross-replicating ligase ribozymes E/E′",
+   "note": "r is a net growth rate of the population, not production per unit with a known lifetime; q and τ were never measured",
+   "q": {
+    "flag": "-",
+    "text": "not measured"
+   },
+   "r": {
+    "flag": "M",
+    "per_day": 16.6,
+    "text": "doubling about 1 h, continued indefinitely; about 20 min in kinetic dissection"
+   },
+   "sources": [
+    "https://doi.org/10.1126/science.1167856",
+    "https://doi.org/10.1021/bi301646n"
+   ],
+   "tau": {
+    "flag": "-",
+    "text": "not measured"
+   }
+  },
+  {
+   "conditions": "directed-evolution product, cross-replicating with a partner",
+   "form": "exponential",
+   "group": "RNA ligase",
+   "id": "ligase-evolved",
+   "length_nt": null,
+   "logR": null,
+   "name": "Evolved self-replicating ligase",
+   "note": "",
+   "q": {
+    "flag": "-",
+    "text": "not measured"
+   },
+   "r": {
+    "flag": "M",
+    "per_day": 201.6,
+    "text": "0.14 per minute (doubling 5 min); ceiling 0.21 per minute set by product release"
+   },
+   "sources": [
+    "https://doi.org/10.1016/j.chembiol.2013.12.004"
+   ],
+   "tau": {
+    "flag": "-",
+    "text": "not measured"
+   }
+  },
+  {
+   "conditions": "four trimeric precursors, four templates",
+   "form": "unknown",
+   "group": "DNA",
+   "id": "hexadeoxy",
+   "length_nt": null,
+   "logR": null,
+   "name": "Cross-catalytic hexadeoxynucleotides (chemical ligation)",
+   "note": "",
+   "q": {
+    "flag": "-",
+    "text": "sequence-selective stimulation shown; no error rate"
+   },
+   "r": {
+    "flag": "M (qualitative)",
+    "text": "cross-catalysis about as efficient as autocatalysis; no absolute rate"
+   },
+   "sources": [
+    "https://doi.org/10.1038/369221a0"
+   ],
+   "tau": {
+    "flag": "-",
+    "text": "not measured"
+   }
+  },
+  {
+   "conditions": "self-assembling recombinase fragments; droplet microfluidics",
+   "form": "cooperative",
+   "group": "RNA network",
+   "id": "azoarcus",
+   "length_nt": null,
+   "logR": null,
+   "name": "Cooperative RNA fragment networks (Azoarcus)",
+   "note": "second-order production: a density threshold, not a per-unit one",
+   "q": {
+    "flag": "-",
+    "text": "not measured"
+   },
+   "r": {
+    "flag": "M (qualitative)",
+    "text": "a three-member cooperative network outgrows selfish cycles; growth rises with connectivity"
+   },
+   "sources": [
+    "https://doi.org/10.1038/nature11549",
+    "https://www.nature.com/articles/s41467-021-21000-1"
+   ],
+   "tau": {
+    "flag": "-",
+    "text": "not measured"
+   }
+  },
+  {
+   "conditions": "NTP substrates",
+   "form": "exponential (in principle)",
+   "group": "RNA polymerase",
+   "id": "R18",
+   "length_nt": null,
+   "logR": null,
+   "name": "R18 class I polymerase ribozyme",
+   "note": "",
+   "q": {
+    "flag": "M",
+    "per_site": 0.989,
+    "text": "98.9 % per nucleotide (1088 of 1100)"
+   },
+   "r": {
+    "flag": "M",
+    "text": "extends a primer by up to 14 nt"
+   },
+   "sources": [
+    "https://doi.org/10.1126/science.1060786",
+    "https://doi.org/10.1126/science.adt2760"
+   ],
+   "tau": {
+    "Mg_mM": 50,
+    "T_C": -7,
+    "flag": "M",
+    "half_life_days": 16,
+    "pH": 9,
+    "text": "half-life about 16 d at −7 °C, pH 9, 50 mM Mg2+ (2026 conditions, not R18's own)"
+   }
+  },
+  {
+   "conditions": "water ice down to −19 °C",
+   "form": "exponential (in principle)",
+   "group": "RNA polymerase",
+   "id": "tC19Z",
+   "length_nt": null,
+   "logR": null,
+   "name": "tC19Z and tC9Y in-ice polymerases",
+   "note": "",
+   "q": {
+    "flag": "-",
+    "text": "'accurate', no number"
+   },
+   "r": {
+    "flag": "M",
+    "text": "up to 95 nt; with a 5′ extension up to 206 nt, longer than itself"
+   },
+   "sources": [
+    "https://doi.org/10.1126/science.1200752",
+    "https://doi.org/10.1038/nchem.1781"
+   ],
+   "tau": {
+    "flag": "-",
+    "text": "not measured"
+   }
+  },
+  {
+   "conditions": "trinucleotide substrates, CHES-KOH pH 9",
+   "form": "exponential (in principle)",
+   "group": "RNA polymerase",
+   "id": "5TU-t1",
+   "length_nt": null,
+   "logR": null,
+   "name": "5TU + t1 triplet polymerase (heterodimer)",
+   "note": "",
+   "q": {
+    "flag": "M",
+    "per_site": 0.895,
+    "text": "89.5 % per nucleotide"
+   },
+   "r": {
+    "flag": "M",
+    "text": "synthesises its own catalytic subunit, (+) and (−), in segments"
+   },
+   "sources": [
+    "https://doi.org/10.7554/eLife.35255",
+    "https://doi.org/10.1126/science.adt2760"
+   ],
+   "tau": {
+    "flag": "-",
+    "text": "not measured"
+   }
+  },
+  {
+   "conditions": "",
+   "form": "exponential (in principle)",
+   "group": "RNA polymerase",
+   "id": "t5+1",
+   "length_nt": null,
+   "logR": null,
+   "name": "t5+1 triplet polymerase",
+   "note": "",
+   "q": {
+    "flag": "M",
+    "per_site": 0.974,
+    "text": "97.4 % per nucleotide"
+   },
+   "r": {
+    "flag": "-",
+    "text": "not measured"
+   },
+   "sources": [
+    "https://doi.org/10.1126/science.adt2760"
+   ],
+   "tau": {
+    "flag": "-",
+    "text": "not measured"
+   }
+  },
+  {
+   "conditions": "NTPs, RNA template",
+   "form": "exponential (in principle)",
+   "group": "RNA polymerase",
+   "id": "24-3",
+   "length_nt": null,
+   "logR": null,
+   "name": "24-3 polymerase",
+   "note": "",
+   "q": {
+    "flag": "-",
+    "text": "not measured"
+   },
+   "r": {
+    "flag": "M",
+    "text": "over 10,000-fold amplification of short RNA templates"
+   },
+   "sources": [
+    "https://doi.org/10.1073/pnas.1610103113"
+   ],
+   "tau": {
+    "flag": "-",
+    "text": "not measured"
+   }
+  },
+  {
+   "conditions": "25 °C, 50 mM Tris pH 8.3, 4 mM each NTP",
+   "form": "exponential (in principle)",
+   "group": "RNA polymerase",
+   "id": "52-2",
+   "length_nt": null,
+   "logR": null,
+   "name": "52-2 polymerase",
+   "note": "",
+   "q": {
+    "flag": "M",
+    "per_site": 0.856,
+    "text": "85.6 % single pass at 200 mM Mg2+; lineage lost hammerhead activity by round 8"
+   },
+   "r": {
+    "flag": "M (yield)",
+    "text": "ligase synthesis 2 % in 24 h; hammerhead 18 % (+) and 23 % (−) per 24-h round"
+   },
+   "sources": [
+    "https://doi.org/10.1073/pnas.1914282117",
+    "https://doi.org/10.1073/pnas.2321592121"
+   ],
+   "tau": {
+    "flag": "-",
+    "text": "not measured"
+   }
+  },
+  {
+   "conditions": "25 °C, 50 mM Tris pH 8.3, 50 mM Mg2+, 8 % PEG8000",
+   "form": "exponential (in principle)",
+   "group": "RNA polymerase",
+   "id": "71-89",
+   "length_nt": 182,
+   "logR": null,
+   "name": "71-89 polymerase",
+   "note": "",
+   "q": {
+    "flag": "M",
+    "per_site": 0.909,
+    "text": "90.9 % single pass; a perfect copy of its own 182 nt has probability about 3e-8"
+   },
+   "r": {
+    "flag": "M (yield)",
+    "text": "hammerhead 11 % (+) and 7 % (−) per 24-h round; 8 rounds without loss of function"
+   },
+   "sources": [
+    "https://doi.org/10.1073/pnas.2321592121"
+   ],
+   "tau": {
+    "flag": "-",
+    "text": "not measured"
+   }
+  },
+  {
+   "conditions": "−7 °C, 1 mM CHES-KOH pH 9, 8 nM primer, 80 nM ribozyme, 50 nM substrates, supplied hexamer",
+   "form": "exponential (in principle)",
+   "group": "RNA polymerase",
+   "id": "QT45-plus",
+   "length_nt": 45,
+   "logR": {
+    "flag": "I",
+    "text": "r q τ with τ the mean lifetime (half-life / ln 2); assumptions: yield per ribozyme, Mg2+ mismatch, the two strand steps run separately",
+    "value": -3.75
+   },
+   "name": "QT45 (45 nt) copying itself, (+) strand",
+   "note": "",
+   "q": {
+    "flag": "M",
+    "per_copy": 0.434,
+    "text": "43.4 % of full-length products perfect"
+   },
+   "r": {
+    "flag": "I (from a measured yield)",
+    "per_day": 2.4e-06,
+    "text": "0.17 % in 72 d: 2.4e-6 per day per ribozyme"
+   },
+   "sources": [
+    "https://doi.org/10.1126/science.adt2760"
+   ],
+   "tau": {
+    "Mg_mM": 50,
+    "T_C": -7,
+    "flag": "M (Mg differs)",
+    "half_life_days": 117.0,
+    "pH": 9,
+    "text": "half-life about 117 d at −7 °C, pH 9, 50 mM Mg2+; the self-synthesis ran at 0.4 mM"
+   }
+  },
+  {
+   "conditions": "",
+   "form": "exponential (in principle)",
+   "group": "RNA polymerase",
+   "id": "QT45-minus",
+   "length_nt": 45,
+   "logR": null,
+   "name": "QT45, (−) strand with all 64 NNN triplets",
+   "note": "",
+   "q": {
+    "flag": "M",
+    "per_copy": 0.109,
+    "per_site": 0.941,
+    "text": "94.1 % per nucleotide; 10.9 % of full-length products perfect. This is the complementary-strand figure, not self-copying"
+   },
+   "r": {
+    "flag": "M (yield)",
+    "text": "0.24 % in 72 d"
+   },
+   "sources": [
+    "https://doi.org/10.1126/science.adt2760"
+   ],
+   "tau": {
+    "Mg_mM": 50,
+    "T_C": -7,
+    "flag": "M",
+    "half_life_days": 117.0,
+    "pH": 9,
+    "text": "as the (+) strand"
+   }
+  },
+  {
+   "conditions": "2.5 µM QT45, 50 mM MgCl2, 50 mM CHES pH 9, −7 °C",
+   "form": "exponential (in principle)",
+   "group": "RNA polymerase",
+   "id": "QT45-HH",
+   "length_nt": null,
+   "logR": null,
+   "name": "QT45 copying a hammerhead (seq0-HH)",
+   "note": "",
+   "q": {
+    "flag": "M",
+    "per_copy": 0.422,
+    "per_site": 0.926,
+    "text": "92.6 % per nucleotide; 42.2 % perfect (defined), 8.5 % (random pool); product active at 18.9 % of wild type"
+   },
+   "r": {
+    "flag": "M (yield)",
+    "text": "1.88 % in 65 d (defined triplets); 0.39 % (NNN pool)"
+   },
+   "sources": [
+    "https://doi.org/10.1126/science.adt2760"
+   ],
+   "tau": {
+    "flag": "-",
+    "text": "not measured"
+   }
+  },
+  {
+   "conditions": "−7 °C, pH 9, 50 mM Mg2+, 10 µM pppCGU",
+   "form": "exponential (in principle)",
+   "group": "RNA polymerase",
+   "id": "QT51",
+   "length_nt": 51,
+   "logR": null,
+   "name": "QT51 (51 nt)",
+   "note": "",
+   "q": {
+    "flag": "-",
+    "text": "not measured"
+   },
+   "r": {
+    "flag": "M",
+    "text": "k_obs about 0.06 per minute per triplet addition; 3 % of a 60-nt product in 14 d"
+   },
+   "sources": [
+    "https://doi.org/10.1126/science.adt2760"
+   ],
+   "tau": {
+    "flag": "-",
+    "text": "not measured"
+   }
+  },
+  {
+   "conditions": "100 mM MgCl2, 200 mM Tris pH 8.0",
+   "form": "template copying (no full cycle)",
+   "group": "nonenzymatic",
+   "id": "nonenz-2AI",
+   "length_nt": null,
+   "logR": null,
+   "name": "Nonenzymatic template copying (2-aminoimidazole-bridged dinucleotides)",
+   "note": "",
+   "q": {
+    "flag": "M",
+    "per_site": 0.89,
+    "text": "89 % (20 mM 2AIrN), 92.7 % (isocyanide), 94.2 % (purified bridges), 56 % (OAt)"
+   },
+   "r": {
+    "flag": "M",
+    "text": "per site 0.35 per hour (U*U) to 84 per hour (C*G) at 5 mM; only 13.5 % of primers gain one nucleotide in 24 h at 20 mM"
+   },
+   "sources": [
+    "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC8754633/",
+    "https://doi.org/10.1093/nar/gkab173"
+   ],
+   "tau": {
+    "flag": "-",
+    "text": "product lifetime not measured; activated substrates last 120–245 min"
+   }
+  },
+  {
+   "conditions": "",
+   "form": "template copying (no full cycle)",
+   "group": "nonenzymatic",
+   "id": "nonenz-GC",
+   "length_nt": null,
+   "logR": null,
+   "name": "Nonenzymatic copying, two-letter G/C alphabet",
+   "note": "",
+   "q": {
+    "flag": "M",
+    "per_site": 0.999,
+    "text": "99.9 % (rG), 99.7 % (rC)"
+   },
+   "r": {
+    "flag": "-",
+    "text": "not measured"
+   },
+   "sources": [
+    "https://doi.org/10.1093/nar/gkab173"
+   ],
+   "tau": {
+    "flag": "-",
+    "text": "not measured"
+   }
+  },
+  {
+   "conditions": "neutral, dilute aqueous",
+   "form": "parabolic",
+   "group": "peptide",
+   "id": "peptide",
+   "length_nt": null,
+   "logR": null,
+   "name": "Self-replicating peptides (coiled coil)",
+   "note": "parabolic growth cannot sustain exponential amplification; R = r q τ is the wrong form",
+   "q": {
+    "flag": "-",
+    "text": "not measured"
+   },
+   "r": {
+    "flag": "M (order only)",
+    "text": "initial rate proportional to template^0.5; no absolute constant"
+   },
+   "sources": [
+    "https://doi.org/10.1038/382525a0",
+    "https://doi.org/10.1021/ja026024i"
+   ],
+   "tau": {
+    "flag": "-",
+    "text": "not measured"
+   }
+  },
+  {
+   "conditions": "3.8 mM building block, 50 mM borate pH 8.1–8.2, 1,200 rpm",
+   "form": "exponential only with agitation",
+   "group": "synthetic",
+   "id": "otto",
+   "length_nt": null,
+   "logR": null,
+   "name": "Otto macrocycle fibres",
+   "note": "",
+   "q": {
+    "flag": "-",
+    "text": "categorical selectivity for hexamer rings, not a measured fidelity"
+   },
+   "r": {
+    "flag": "M (order)",
+    "text": "growth order 0.996 ± 0.166 when agitated; about 0.5 without fibre breakage"
+   },
+   "sources": [
+    "https://doi.org/10.1038/ncomms8427",
+    "https://doi.org/10.1126/science.1182767"
+   ],
+   "tau": {
+    "flag": "-",
+    "text": "not measured"
+   }
+  },
+  {
+   "conditions": "",
+   "form": "mass-autocatalytic",
+   "group": "peptide",
+   "id": "amyloid",
+   "length_nt": null,
+   "logR": null,
+   "name": "Amyloid Aβ42 (secondary nucleation)",
+   "note": "r is per unit of fibril mass, not per unit",
+   "q": {
+    "flag": "-",
+    "text": "not measured"
+   },
+   "r": {
+    "flag": "M (mechanism)",
+    "text": "mechanism measured; constants tabulated elsewhere with a factor-of-3 uncertainty, not retrieved"
+   },
+   "sources": [
+    "https://doi.org/10.1073/pnas.1218402110",
+    "https://pmc.ncbi.nlm.nih.gov/articles/PMC4084462"
+   ],
+   "tau": {
+    "flag": "-",
+    "text": "not measured"
+   }
+  },
+  {
+   "conditions": "enzyme-free, no covalent bonds",
+   "form": "exponential",
+   "group": "DNA",
+   "id": "dna-tiles",
+   "length_nt": null,
+   "logR": null,
+   "name": "DNA tile ribbon crystals (growth plus scission)",
+   "note": "",
+   "q": {
+    "flag": "M",
+    "per_site": 0.9998,
+    "text": "99.98 % per bit; 78 % of 4-bit sequences correct after two generations"
+   },
+   "r": {
+    "flag": "M",
+    "text": "about 40 copies per growth front per generation"
+   },
+   "sources": [
+    "https://doi.org/10.1073/pnas.1117813109"
+   ],
+   "tau": {
+    "flag": "-",
+    "text": "not measured"
+   }
+  },
+  {
+   "conditions": "50 °C, 100 mM formaldehyde, about 1 mM glycolaldehyde",
+   "form": "no unit identity",
+   "group": "network",
+   "id": "formose",
+   "length_nt": null,
+   "logR": null,
+   "name": "Formose (catalyst makes catalyst)",
+   "note": "no unit that could be counted: R cannot be built",
+   "q": {
+    "flag": "-",
+    "text": "not applicable"
+   },
+   "r": {
+    "flag": "M (phases)",
+    "text": "lag, exponential and decay phases; no agreed rate constant"
+   },
+   "sources": [
+    "https://doi.org/10.1039/d3sc03185c"
+   ],
+   "tau": {
+    "flag": "-",
+    "text": "not measured"
+   }
+  },
+  {
+   "conditions": "oleate or myristoleate; 5 equivalents of micelles",
+   "form": "compartment",
+   "group": "compartment",
+   "id": "vesicles",
+   "length_nt": null,
+   "logR": null,
+   "name": "Fatty-acid vesicles",
+   "note": "q of a compartment is the fidelity of partitioning its contents: q = (1 − 2^−m)^k (D-0005) belongs here",
+   "q": {
+    "flag": "-",
+    "text": "contents kept on shear division; compositional fidelity not measured"
+   },
+   "r": {
+    "flag": "M (qualitative)",
+    "text": "grow by taking up micelles; divide by extrusion or shear; no numeric rate retrieved"
+   },
+   "sources": [
+    "https://doi.org/10.1126/science.1089904",
+    "https://doi.org/10.1021/ja900919c",
+    "https://doi.org/10.1126/science.1100757"
+   ],
+   "tau": {
+    "flag": "M (qualitative)",
+    "text": "a phase window, not a rate: pure fatty acids fall apart at mM Mg2+/Ca2+; C10–C15 mixtures stable pH 6.5 to >12"
+   }
+  },
+  {
+   "conditions": "Cu-catalysed cycloaddition in membranes",
+   "form": "compartment",
+   "group": "compartment",
+   "id": "lipid-catalyst",
+   "length_nt": null,
+   "logR": null,
+   "name": "Self-reproducing lipid catalyst (triazole)",
+   "note": "",
+   "q": {
+    "flag": "-",
+    "text": "not measured"
+   },
+   "r": {
+    "flag": "M (qualitative)",
+    "text": "sustained, indefinite membrane growth; no constant"
+   },
+   "sources": [
+    "https://doi.org/10.1073/pnas.1506704112"
+   ],
+   "tau": {
+    "flag": "-",
+    "text": "not measured"
+   }
+  },
+  {
+   "conditions": "numerical model only",
+   "form": "compartment",
+   "group": "compartment",
+   "id": "GARD",
+   "length_nt": null,
+   "logR": null,
+   "name": "Compositional inheritance (GARD)",
+   "note": "",
+   "q": {
+    "flag": "-",
+    "text": "none measured; a model concludes replication is too inaccurate for selection"
+   },
+   "r": {
+    "flag": "-",
+    "text": "not measured"
+   },
+   "sources": [
+    "https://doi.org/10.1073/pnas.0912628107"
+   ],
+   "tau": {
+    "flag": "-",
+    "text": "not measured"
+   }
+  },
+  {
+   "conditions": "in planta",
+   "form": "exponential",
+   "group": "reference from life",
+   "id": "viroid",
+   "length_nt": 399,
+   "logR": null,
+   "name": "Viroid CChMVd (reference from life)",
+   "note": "sits near the error threshold for its own length",
+   "q": {
+    "flag": "M",
+    "per_site": 0.9975,
+    "text": "1 error per 400 sites; RNA viruses 1e-6 to 1e-4 per nucleotide per cell infection"
+   },
+   "r": {
+    "flag": "-",
+    "text": "not measured"
+   },
+   "sources": [
+    "https://doi.org/10.1126/science.1169202",
+    "https://doi.org/10.1128/JVI.00694-10"
+   ],
+   "tau": {
+    "flag": "-",
+    "text": "not measured"
+   }
+  },
+  {
+   "conditions": "",
+   "form": "exponential",
+   "group": "reference from life",
+   "id": "Qbeta",
+   "length_nt": null,
+   "logR": null,
+   "name": "Qβ replicase with MDV-1 (enzyme from life)",
+   "note": "",
+   "q": {
+    "flag": "S",
+    "per_site": 0.9999,
+    "text": "about 1e-4 per nucleotide per round; estimates span two orders of magnitude"
+   },
+   "r": {
+    "flag": "M (rate I)",
+    "per_day": 1326,
+    "text": "one copy amplified to 1e12 in under 30 min"
+   },
+   "sources": [
+    "https://www.jbc.org/article/S0021-9258(20)87426-2/fulltext",
+    "https://pubmed.ncbi.nlm.nih.gov/8865174/",
+    "https://pmc.ncbi.nlm.nih.gov/articles/PMC3405988"
+   ],
+   "tau": {
+    "flag": "-",
+    "text": "not measured"
+   }
+  },
+  {
+   "conditions": "",
+   "form": "no unit identity",
+   "group": "mineral",
+   "id": "clay-HCN",
+   "length_nt": null,
+   "logR": null,
+   "name": "Clay and mineral templating; HCN polymers",
+   "note": "",
+   "q": {
+    "flag": "-",
+    "text": "not measured"
+   },
+   "r": {
+    "flag": "M (qualitative)",
+    "text": "montmorillonite catalyses RNA polymerisation (chains up to 55 nt); HCN polymerisation autocatalytic at 75–90 °C only"
+   },
+   "sources": [
+    "https://doi.org/10.1126/science.1089904",
+    "https://arxiv.org/abs/1710.00434",
+    "https://doi.org/10.1039/C8CP01662C"
+   ],
+   "tau": {
+    "flag": "-",
+    "text": "not measured"
+   }
+  }
+ ],
  "model": {
   "R_values": [
    0.5,
@@ -15814,6 +16568,329 @@ window.FOL = {
    "tauP": 2.0,
    "u": 0.5
   }
+ },
+ "presets": [
+  {
+   "Mg10": false,
+   "T_C": 65,
+   "T_range": [
+    50,
+    80
+   ],
+   "cycle": {
+    "concentration": 100,
+    "dry_fraction": 0.5,
+    "period_days": 365
+   },
+   "flags": {
+    "T": "model",
+    "concentration": "free: 1e3-1e6 is needed to reach laboratory concentrations from delivered material",
+    "cycle": "model; wet ponds stay 60-100 % full, intermediate ones dry about half a year",
+    "pH": "free; 6.5-9 if carbonate-buffered"
+   },
+   "id": "pond-hot",
+   "limits": "τ (hydrolysis) and the lifetime of a pulse",
+   "name": "Hadean warm pond, hot",
+   "pH": 7.5,
+   "pH_range": [
+    6.5,
+    9
+   ],
+   "sources": [
+    "https://arxiv.org/abs/1710.00434",
+    "https://doi.org/10.1073/pnas.1916109117"
+   ],
+   "supply": "HCN rain-out (continuous, small) plus meteorite pulses (Poisson); adenine up to about 2 ppm after a pulse, lost within 1 to a few cycles",
+   "window": "pond: years; nucleotides days to a few years above 80 °C"
+  },
+  {
+   "Mg10": false,
+   "T_C": 20,
+   "T_range": [
+    5,
+    35
+   ],
+   "cycle": {
+    "concentration": 100,
+    "dry_fraction": 0.5,
+    "period_days": 365
+   },
+   "flags": {
+    "T": "model",
+    "concentration": "free",
+    "cycle": "model",
+    "pH": "free"
+   },
+   "id": "pond-temperate",
+   "limits": "r (slow chemistry) against long τ",
+   "name": "Hadean pond, temperate",
+   "pH": 7.5,
+   "pH_range": [
+    6.5,
+    9
+   ],
+   "sources": [
+    "https://arxiv.org/abs/1710.00434"
+   ],
+   "supply": "as the hot pond",
+   "window": "nucleotides: thousands to millions of years"
+  },
+  {
+   "Mg10": false,
+   "T_C": 20,
+   "T_range": [
+    0,
+    35
+   ],
+   "cycle": {
+    "concentration": 10,
+    "dry_fraction": 0.3,
+    "period_days": 365
+   },
+   "flags": {
+    "T": "ambient, assumed",
+    "concentration": "free",
+    "cycle": "seasonal evaporation and recharge",
+    "pH": "6.5-9 on early Earth (model)"
+   },
+   "id": "carbonate-lake",
+   "limits": "not phosphate: the concentration factor of organics",
+   "name": "Carbonate (soda) lake",
+   "pH": 8.5,
+   "pH_range": [
+    6.5,
+    9
+   ],
+   "sources": [
+    "https://doi.org/10.1073/pnas.1916109117"
+   ],
+   "supply": "phosphate 5-17 mM (Searles Lake), over 50 mM total P seasonally (Goodenough, Last Chance; measured); atmospheric HCN",
+   "window": "free"
+  },
+  {
+   "Mg10": false,
+   "T_C": 70,
+   "T_range": [
+    40,
+    91
+   ],
+   "cycle": null,
+   "flags": {
+    "T": "measured 40-91 °C venting",
+    "cycle": "none: no wet-dry cycles at vents",
+    "pH": "measured 9-11"
+   },
+   "id": "lost-city",
+   "limits": "τ of RNA: minutes to hours at pH 9-11 and 70-90 °C (extrapolated)",
+   "name": "Lost City-type alkaline vent",
+   "pH": 10,
+   "pH_range": [
+    9,
+    11
+   ],
+   "sources": [
+    "https://doi.org/10.1126/science.1102556",
+    "https://pmc.ncbi.nlm.nih.gov/articles/PMC5768773"
+   ],
+   "supply": "continuous serpentinisation: H2 below 1 to 15 mmol/kg, CH4 1-2 mmol/kg, formate 36-158 µM",
+   "window": "at least 30,000 years of venting"
+  },
+  {
+   "Mg10": false,
+   "T_C": 0,
+   "T_range": [
+    -2,
+    2
+   ],
+   "branches": {
+    "A": {
+     "label": "pH about 8.5 (7.95-9.05; Fifer 2022, Glein & Waite 2020)",
+     "pH": 8.5
+    },
+    "B": {
+     "label": "pH about 10.6 (10.1-11.6; Glein & Truong 2025)",
+     "pH": 10.6
+    }
+   },
+   "cycle": null,
+   "export_per_day": 0,
+   "flags": {
+    "T": "ocean near 0 °C assumed; vents above 90 °C (Hsu 2015, measured plus model)",
+    "export": "free: plume export removes a surface organic film selectively; bulk turnover 1.0-1.6 Gyr",
+    "f_hot": "free: the fraction of time a unit spends at vents is not measured",
+    "pH": "model-only and disputed: two branches"
+   },
+   "id": "enceladus",
+   "limits": "chemical power at most about 0.4-5 MW against about 54 GW of heat; τ_eff set by time spent hot",
+   "name": "Enceladus: vents and cold ocean",
+   "pH": 10.6,
+   "pH_range": [
+    10.1,
+    11.6
+   ],
+   "sources": [
+    "https://www.doi.org/10.1038/NATURE14262",
+    "https://doi.org/10.3847/PSJ/ac7a9f",
+    "https://arxiv.org/abs/2506.20937",
+    "https://doi.org/10.1126/science.aai8703",
+    "https://arxiv.org/abs/2301.05259",
+    "https://www.nature.com/articles/s41586-023-05987-9",
+    "https://arxiv.org/abs/1801.01567"
+   ],
+   "supply": "H2 1-5e9 mol/yr; HCN 0.11 % of plume gas; NH3 0.4-1.8 %; phosphate 0.8-21 mM; no amino acid or nucleobase detected",
+   "vent": {
+    "T_hot_C": 90,
+    "f_hot": 0.01
+   },
+   "window": "ocean about 0.1 or about 1 Gyr (disputed)"
+  },
+  {
+   "Mg10": false,
+   "T_C": 0,
+   "T_range": [
+    -97,
+    0
+   ],
+   "cooling": {
+    "T_end_C": -97
+   },
+   "cycle": null,
+   "flags": {
+    "T": "model: 273 K cooling to 176 K (NH3-H2O eutectic)",
+    "cycle": "a single freeze-down",
+    "pH": "alkaline (NH3), value assumed"
+   },
+   "id": "titan-melt",
+   "limits": "r against the lifetime of the melt",
+   "name": "Titan impact-melt pond (Selk-like)",
+   "pH": 11,
+   "pH_range": [
+    10,
+    12
+   ],
+   "sources": [
+    "https://core.ac.uk/download/215388509.pdf",
+    "https://ntrs.nasa.gov/api/citations/20240003295/downloads/Pearce_et_al_2024.pdf"
+   ],
+   "supply": "hydrolysis of tholins; continuous haze organics",
+   "window": "1e2-1e4 years, up to tens of thousands"
+  },
+  {
+   "Mg10": false,
+   "T_C": -179.5,
+   "T_range": [
+    -179.5,
+    -179.5
+   ],
+   "cycle": null,
+   "flags": {
+    "T": "measured 93.65 ± 0.25 K",
+    "pH": "not aqueous"
+   },
+   "id": "titan-sea",
+   "limits": "R about 0 for water-based chemistry: the model does not apply",
+   "name": "Titan hydrocarbon sea",
+   "nonaqueous": true,
+   "pH": null,
+   "pH_range": null,
+   "sources": [
+    "https://doi.org/10.1038/nature04314",
+    "https://www.nature.com/articles/s41550-019-0714-2.pdf"
+   ],
+   "supply": "haze sedimentation",
+   "window": "Gyr"
+  },
+  {
+   "Mg10": false,
+   "T_C": 0,
+   "T_range": [
+    -2,
+    2
+   ],
+   "cycle": null,
+   "flags": {
+    "T": "free, near 0 °C assumed",
+    "cycle": "none in bulk",
+    "pH": "free: not measured"
+   },
+   "id": "europa",
+   "limits": "unknown",
+   "name": "Europa ocean",
+   "pH": 8,
+   "pH_range": [
+    6,
+    11
+   ],
+   "sources": [
+    "https://pmc.ncbi.nlm.nih.gov/articles/PMC6561749",
+    "https://ui.adsabs.harvard.edu/abs/2023Sci...381.1305V"
+   ],
+   "supply": "free; NaCl and CO2 seen at the surface only",
+   "window": "Gyr"
+  },
+  {
+   "Mg10": false,
+   "T_C": 25,
+   "T_range": [
+    -97,
+    55
+   ],
+   "cycle": {
+    "concentration": 10,
+    "dry_fraction": 0.5,
+    "period_days": 3650
+   },
+   "flags": {
+    "T": "176 K up to about 55 °C",
+    "concentration": "free",
+    "cycle": "an evaporation sequence, drawn as slow cycles (assumed)",
+    "pH": "alkaline, value assumed"
+   },
+   "id": "bennu-brine",
+   "limits": "unknown",
+   "name": "Bennu-like parent-body brine",
+   "pH": 10,
+   "pH_range": [
+    9,
+    11
+   ],
+   "sources": [
+    "https://doi.org/10.1038/s41550-024-02472-9",
+    "https://doi.org/10.1038/s41586-024-08495-6"
+   ],
+   "supply": "in-situ Strecker/HCN chemistry; NH3 13.6 µmol/g rock; glycine 44 nmol/g; all five nucleobases; racemic amino acids",
+   "window": "aqueous alteration below 100 °C, duration free"
+  }
+ ],
+ "rnaLaw": {
+  "K_default_M": 0.14,
+  "K_ref": 3.16,
+  "K_slope": -0.24,
+  "Mg": {
+   "a": 69.3,
+   "b": 0.8,
+   "c": 3.57,
+   "calibrated_mM": [
+    5,
+    10
+   ],
+   "d": -0.419
+  },
+  "T_ref_C": 23.0,
+  "T_slope": 0.07,
+  "about": "Per-linkage cleavage of unpaired RNA (Li & Breaker 1999, as reproduced by Wayment-Steele et al.): k = 1.30e-9 per minute x 10^(0.983 (pH - 6)) x 10^(-0.24 (3.16 - [K+])) x 10^(0.07 (T - 23 °C)); with Mg2+ a factor 69.3 [Mg2+]^0.80 x 3.57 [K+]^-0.419 (molar), parametrised over 5-10 mM Mg2+. The temperature term is exponential, not Arrhenius: hot-end values may be about ten times too short. The model uses only ratios of the law between two conditions, with cations held fixed unless Mg2+ is switched on, and flags every value outside 20-30 °C or pH 6-10 as extrapolated.",
+  "check": {
+   "K_M": 0.14,
+   "T_C": 25,
+   "half_life_years": 410,
+   "pH": 7
+  },
+  "k0_per_min": 1.3e-09,
+  "pH_slope": 0.983,
+  "sources": [
+   "https://doi.org/10.1021/ja990592p",
+   "https://pmc.ncbi.nlm.nih.gov/articles/PMC7457604/"
+  ]
  },
  "rungs": [
   "atom",

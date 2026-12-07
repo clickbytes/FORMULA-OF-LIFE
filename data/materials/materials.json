@@ -1,0 +1,757 @@
+{
+ "about": "Material classes for the model of FORMULA-OF-LIFE, from the research of 2026-12-07 (docs/research/2026-12-07-sources/report.md, table 'The picklist'). Flags: M measured under the stated conditions; I inferred (arithmetic on measured values); X extrapolated; S secondary source; - not measured. 'form' is the kinetic form: R = r q τ applies only to the exponential ones.",
+ "materials": [
+  {
+   "id": "ligase-EE",
+   "name": "Cross-replicating ligase ribozymes E/E′",
+   "group": "RNA ligase",
+   "form": "exponential",
+   "length_nt": null,
+   "r": {
+    "text": "doubling about 1 h, continued indefinitely; about 20 min in kinetic dissection",
+    "per_day": 16.6,
+    "flag": "M"
+   },
+   "q": {
+    "text": "not measured",
+    "flag": "-"
+   },
+   "tau": {
+    "text": "not measured",
+    "flag": "-"
+   },
+   "logR": null,
+   "conditions": "0.1 µM each enzyme, 5.0 µM each substrate, 25 mM MgCl2, 50 mM EPPS pH 8.5, 42 °C",
+   "sources": [
+    "https://doi.org/10.1126/science.1167856",
+    "https://doi.org/10.1021/bi301646n"
+   ],
+   "note": "r is a net growth rate of the population, not production per unit with a known lifetime; q and τ were never measured"
+  },
+  {
+   "id": "ligase-evolved",
+   "name": "Evolved self-replicating ligase",
+   "group": "RNA ligase",
+   "form": "exponential",
+   "length_nt": null,
+   "r": {
+    "text": "0.14 per minute (doubling 5 min); ceiling 0.21 per minute set by product release",
+    "per_day": 201.6,
+    "flag": "M"
+   },
+   "q": {
+    "text": "not measured",
+    "flag": "-"
+   },
+   "tau": {
+    "text": "not measured",
+    "flag": "-"
+   },
+   "logR": null,
+   "conditions": "directed-evolution product, cross-replicating with a partner",
+   "sources": [
+    "https://doi.org/10.1016/j.chembiol.2013.12.004"
+   ],
+   "note": ""
+  },
+  {
+   "id": "hexadeoxy",
+   "name": "Cross-catalytic hexadeoxynucleotides (chemical ligation)",
+   "group": "DNA",
+   "form": "unknown",
+   "length_nt": null,
+   "r": {
+    "text": "cross-catalysis about as efficient as autocatalysis; no absolute rate",
+    "flag": "M (qualitative)"
+   },
+   "q": {
+    "text": "sequence-selective stimulation shown; no error rate",
+    "flag": "-"
+   },
+   "tau": {
+    "text": "not measured",
+    "flag": "-"
+   },
+   "logR": null,
+   "conditions": "four trimeric precursors, four templates",
+   "sources": [
+    "https://doi.org/10.1038/369221a0"
+   ],
+   "note": ""
+  },
+  {
+   "id": "azoarcus",
+   "name": "Cooperative RNA fragment networks (Azoarcus)",
+   "group": "RNA network",
+   "form": "cooperative",
+   "length_nt": null,
+   "r": {
+    "text": "a three-member cooperative network outgrows selfish cycles; growth rises with connectivity",
+    "flag": "M (qualitative)"
+   },
+   "q": {
+    "text": "not measured",
+    "flag": "-"
+   },
+   "tau": {
+    "text": "not measured",
+    "flag": "-"
+   },
+   "logR": null,
+   "conditions": "self-assembling recombinase fragments; droplet microfluidics",
+   "sources": [
+    "https://doi.org/10.1038/nature11549",
+    "https://www.nature.com/articles/s41467-021-21000-1"
+   ],
+   "note": "second-order production: a density threshold, not a per-unit one"
+  },
+  {
+   "id": "R18",
+   "name": "R18 class I polymerase ribozyme",
+   "group": "RNA polymerase",
+   "form": "exponential (in principle)",
+   "length_nt": null,
+   "r": {
+    "text": "extends a primer by up to 14 nt",
+    "flag": "M"
+   },
+   "q": {
+    "per_site": 0.989,
+    "text": "98.9 % per nucleotide (1088 of 1100)",
+    "flag": "M"
+   },
+   "tau": {
+    "half_life_days": 16,
+    "text": "half-life about 16 d at −7 °C, pH 9, 50 mM Mg2+ (2026 conditions, not R18's own)",
+    "flag": "M",
+    "T_C": -7,
+    "pH": 9,
+    "Mg_mM": 50
+   },
+   "logR": null,
+   "conditions": "NTP substrates",
+   "sources": [
+    "https://doi.org/10.1126/science.1060786",
+    "https://doi.org/10.1126/science.adt2760"
+   ],
+   "note": ""
+  },
+  {
+   "id": "tC19Z",
+   "name": "tC19Z and tC9Y in-ice polymerases",
+   "group": "RNA polymerase",
+   "form": "exponential (in principle)",
+   "length_nt": null,
+   "r": {
+    "text": "up to 95 nt; with a 5′ extension up to 206 nt, longer than itself",
+    "flag": "M"
+   },
+   "q": {
+    "text": "'accurate', no number",
+    "flag": "-"
+   },
+   "tau": {
+    "text": "not measured",
+    "flag": "-"
+   },
+   "logR": null,
+   "conditions": "water ice down to −19 °C",
+   "sources": [
+    "https://doi.org/10.1126/science.1200752",
+    "https://doi.org/10.1038/nchem.1781"
+   ],
+   "note": ""
+  },
+  {
+   "id": "5TU-t1",
+   "name": "5TU + t1 triplet polymerase (heterodimer)",
+   "group": "RNA polymerase",
+   "form": "exponential (in principle)",
+   "length_nt": null,
+   "r": {
+    "text": "synthesises its own catalytic subunit, (+) and (−), in segments",
+    "flag": "M"
+   },
+   "q": {
+    "per_site": 0.895,
+    "text": "89.5 % per nucleotide",
+    "flag": "M"
+   },
+   "tau": {
+    "text": "not measured",
+    "flag": "-"
+   },
+   "logR": null,
+   "conditions": "trinucleotide substrates, CHES-KOH pH 9",
+   "sources": [
+    "https://doi.org/10.7554/eLife.35255",
+    "https://doi.org/10.1126/science.adt2760"
+   ],
+   "note": ""
+  },
+  {
+   "id": "t5+1",
+   "name": "t5+1 triplet polymerase",
+   "group": "RNA polymerase",
+   "form": "exponential (in principle)",
+   "length_nt": null,
+   "r": {
+    "text": "not measured",
+    "flag": "-"
+   },
+   "q": {
+    "per_site": 0.974,
+    "text": "97.4 % per nucleotide",
+    "flag": "M"
+   },
+   "tau": {
+    "text": "not measured",
+    "flag": "-"
+   },
+   "logR": null,
+   "conditions": "",
+   "sources": [
+    "https://doi.org/10.1126/science.adt2760"
+   ],
+   "note": ""
+  },
+  {
+   "id": "24-3",
+   "name": "24-3 polymerase",
+   "group": "RNA polymerase",
+   "form": "exponential (in principle)",
+   "length_nt": null,
+   "r": {
+    "text": "over 10,000-fold amplification of short RNA templates",
+    "flag": "M"
+   },
+   "q": {
+    "text": "not measured",
+    "flag": "-"
+   },
+   "tau": {
+    "text": "not measured",
+    "flag": "-"
+   },
+   "logR": null,
+   "conditions": "NTPs, RNA template",
+   "sources": [
+    "https://doi.org/10.1073/pnas.1610103113"
+   ],
+   "note": ""
+  },
+  {
+   "id": "52-2",
+   "name": "52-2 polymerase",
+   "group": "RNA polymerase",
+   "form": "exponential (in principle)",
+   "length_nt": null,
+   "r": {
+    "text": "ligase synthesis 2 % in 24 h; hammerhead 18 % (+) and 23 % (−) per 24-h round",
+    "flag": "M (yield)"
+   },
+   "q": {
+    "per_site": 0.856,
+    "text": "85.6 % single pass at 200 mM Mg2+; lineage lost hammerhead activity by round 8",
+    "flag": "M"
+   },
+   "tau": {
+    "text": "not measured",
+    "flag": "-"
+   },
+   "logR": null,
+   "conditions": "25 °C, 50 mM Tris pH 8.3, 4 mM each NTP",
+   "sources": [
+    "https://doi.org/10.1073/pnas.1914282117",
+    "https://doi.org/10.1073/pnas.2321592121"
+   ],
+   "note": ""
+  },
+  {
+   "id": "71-89",
+   "name": "71-89 polymerase",
+   "group": "RNA polymerase",
+   "form": "exponential (in principle)",
+   "length_nt": 182,
+   "r": {
+    "text": "hammerhead 11 % (+) and 7 % (−) per 24-h round; 8 rounds without loss of function",
+    "flag": "M (yield)"
+   },
+   "q": {
+    "per_site": 0.909,
+    "text": "90.9 % single pass; a perfect copy of its own 182 nt has probability about 3e-8",
+    "flag": "M"
+   },
+   "tau": {
+    "text": "not measured",
+    "flag": "-"
+   },
+   "logR": null,
+   "conditions": "25 °C, 50 mM Tris pH 8.3, 50 mM Mg2+, 8 % PEG8000",
+   "sources": [
+    "https://doi.org/10.1073/pnas.2321592121"
+   ],
+   "note": ""
+  },
+  {
+   "id": "QT45-plus",
+   "name": "QT45 (45 nt) copying itself, (+) strand",
+   "group": "RNA polymerase",
+   "form": "exponential (in principle)",
+   "length_nt": 45,
+   "r": {
+    "text": "0.17 % in 72 d: 2.4e-6 per day per ribozyme",
+    "per_day": 2.4e-06,
+    "flag": "I (from a measured yield)"
+   },
+   "q": {
+    "per_copy": 0.434,
+    "text": "43.4 % of full-length products perfect",
+    "flag": "M"
+   },
+   "tau": {
+    "half_life_days": 117.0,
+    "text": "half-life about 117 d at −7 °C, pH 9, 50 mM Mg2+; the self-synthesis ran at 0.4 mM",
+    "flag": "M (Mg differs)",
+    "T_C": -7,
+    "pH": 9,
+    "Mg_mM": 50
+   },
+   "logR": {
+    "value": -3.75,
+    "flag": "I",
+    "text": "r q τ with τ the mean lifetime (half-life / ln 2); assumptions: yield per ribozyme, Mg2+ mismatch, the two strand steps run separately"
+   },
+   "conditions": "−7 °C, 1 mM CHES-KOH pH 9, 8 nM primer, 80 nM ribozyme, 50 nM substrates, supplied hexamer",
+   "sources": [
+    "https://doi.org/10.1126/science.adt2760"
+   ],
+   "note": ""
+  },
+  {
+   "id": "QT45-minus",
+   "name": "QT45, (−) strand with all 64 NNN triplets",
+   "group": "RNA polymerase",
+   "form": "exponential (in principle)",
+   "length_nt": 45,
+   "r": {
+    "text": "0.24 % in 72 d",
+    "flag": "M (yield)"
+   },
+   "q": {
+    "per_site": 0.941,
+    "per_copy": 0.109,
+    "text": "94.1 % per nucleotide; 10.9 % of full-length products perfect. This is the complementary-strand figure, not self-copying",
+    "flag": "M"
+   },
+   "tau": {
+    "half_life_days": 117.0,
+    "text": "as the (+) strand",
+    "flag": "M",
+    "T_C": -7,
+    "pH": 9,
+    "Mg_mM": 50
+   },
+   "logR": null,
+   "conditions": "",
+   "sources": [
+    "https://doi.org/10.1126/science.adt2760"
+   ],
+   "note": ""
+  },
+  {
+   "id": "QT45-HH",
+   "name": "QT45 copying a hammerhead (seq0-HH)",
+   "group": "RNA polymerase",
+   "form": "exponential (in principle)",
+   "length_nt": null,
+   "r": {
+    "text": "1.88 % in 65 d (defined triplets); 0.39 % (NNN pool)",
+    "flag": "M (yield)"
+   },
+   "q": {
+    "per_site": 0.926,
+    "per_copy": 0.422,
+    "text": "92.6 % per nucleotide; 42.2 % perfect (defined), 8.5 % (random pool); product active at 18.9 % of wild type",
+    "flag": "M"
+   },
+   "tau": {
+    "text": "not measured",
+    "flag": "-"
+   },
+   "logR": null,
+   "conditions": "2.5 µM QT45, 50 mM MgCl2, 50 mM CHES pH 9, −7 °C",
+   "sources": [
+    "https://doi.org/10.1126/science.adt2760"
+   ],
+   "note": ""
+  },
+  {
+   "id": "QT51",
+   "name": "QT51 (51 nt)",
+   "group": "RNA polymerase",
+   "form": "exponential (in principle)",
+   "length_nt": 51,
+   "r": {
+    "text": "k_obs about 0.06 per minute per triplet addition; 3 % of a 60-nt product in 14 d",
+    "flag": "M"
+   },
+   "q": {
+    "text": "not measured",
+    "flag": "-"
+   },
+   "tau": {
+    "text": "not measured",
+    "flag": "-"
+   },
+   "logR": null,
+   "conditions": "−7 °C, pH 9, 50 mM Mg2+, 10 µM pppCGU",
+   "sources": [
+    "https://doi.org/10.1126/science.adt2760"
+   ],
+   "note": ""
+  },
+  {
+   "id": "nonenz-2AI",
+   "name": "Nonenzymatic template copying (2-aminoimidazole-bridged dinucleotides)",
+   "group": "nonenzymatic",
+   "form": "template copying (no full cycle)",
+   "length_nt": null,
+   "r": {
+    "text": "per site 0.35 per hour (U*U) to 84 per hour (C*G) at 5 mM; only 13.5 % of primers gain one nucleotide in 24 h at 20 mM",
+    "flag": "M"
+   },
+   "q": {
+    "per_site": 0.89,
+    "text": "89 % (20 mM 2AIrN), 92.7 % (isocyanide), 94.2 % (purified bridges), 56 % (OAt)",
+    "flag": "M"
+   },
+   "tau": {
+    "text": "product lifetime not measured; activated substrates last 120–245 min",
+    "flag": "-"
+   },
+   "logR": null,
+   "conditions": "100 mM MgCl2, 200 mM Tris pH 8.0",
+   "sources": [
+    "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC8754633/",
+    "https://doi.org/10.1093/nar/gkab173"
+   ],
+   "note": ""
+  },
+  {
+   "id": "nonenz-GC",
+   "name": "Nonenzymatic copying, two-letter G/C alphabet",
+   "group": "nonenzymatic",
+   "form": "template copying (no full cycle)",
+   "length_nt": null,
+   "r": {
+    "text": "not measured",
+    "flag": "-"
+   },
+   "q": {
+    "per_site": 0.999,
+    "text": "99.9 % (rG), 99.7 % (rC)",
+    "flag": "M"
+   },
+   "tau": {
+    "text": "not measured",
+    "flag": "-"
+   },
+   "logR": null,
+   "conditions": "",
+   "sources": [
+    "https://doi.org/10.1093/nar/gkab173"
+   ],
+   "note": ""
+  },
+  {
+   "id": "peptide",
+   "name": "Self-replicating peptides (coiled coil)",
+   "group": "peptide",
+   "form": "parabolic",
+   "length_nt": null,
+   "r": {
+    "text": "initial rate proportional to template^0.5; no absolute constant",
+    "flag": "M (order only)"
+   },
+   "q": {
+    "text": "not measured",
+    "flag": "-"
+   },
+   "tau": {
+    "text": "not measured",
+    "flag": "-"
+   },
+   "logR": null,
+   "conditions": "neutral, dilute aqueous",
+   "sources": [
+    "https://doi.org/10.1038/382525a0",
+    "https://doi.org/10.1021/ja026024i"
+   ],
+   "note": "parabolic growth cannot sustain exponential amplification; R = r q τ is the wrong form"
+  },
+  {
+   "id": "otto",
+   "name": "Otto macrocycle fibres",
+   "group": "synthetic",
+   "form": "exponential only with agitation",
+   "length_nt": null,
+   "r": {
+    "text": "growth order 0.996 ± 0.166 when agitated; about 0.5 without fibre breakage",
+    "flag": "M (order)"
+   },
+   "q": {
+    "text": "categorical selectivity for hexamer rings, not a measured fidelity",
+    "flag": "-"
+   },
+   "tau": {
+    "text": "not measured",
+    "flag": "-"
+   },
+   "logR": null,
+   "conditions": "3.8 mM building block, 50 mM borate pH 8.1–8.2, 1,200 rpm",
+   "sources": [
+    "https://doi.org/10.1038/ncomms8427",
+    "https://doi.org/10.1126/science.1182767"
+   ],
+   "note": ""
+  },
+  {
+   "id": "amyloid",
+   "name": "Amyloid Aβ42 (secondary nucleation)",
+   "group": "peptide",
+   "form": "mass-autocatalytic",
+   "length_nt": null,
+   "r": {
+    "text": "mechanism measured; constants tabulated elsewhere with a factor-of-3 uncertainty, not retrieved",
+    "flag": "M (mechanism)"
+   },
+   "q": {
+    "text": "not measured",
+    "flag": "-"
+   },
+   "tau": {
+    "text": "not measured",
+    "flag": "-"
+   },
+   "logR": null,
+   "conditions": "",
+   "sources": [
+    "https://doi.org/10.1073/pnas.1218402110",
+    "https://pmc.ncbi.nlm.nih.gov/articles/PMC4084462"
+   ],
+   "note": "r is per unit of fibril mass, not per unit"
+  },
+  {
+   "id": "dna-tiles",
+   "name": "DNA tile ribbon crystals (growth plus scission)",
+   "group": "DNA",
+   "form": "exponential",
+   "length_nt": null,
+   "r": {
+    "text": "about 40 copies per growth front per generation",
+    "flag": "M"
+   },
+   "q": {
+    "per_site": 0.9998,
+    "text": "99.98 % per bit; 78 % of 4-bit sequences correct after two generations",
+    "flag": "M"
+   },
+   "tau": {
+    "text": "not measured",
+    "flag": "-"
+   },
+   "logR": null,
+   "conditions": "enzyme-free, no covalent bonds",
+   "sources": [
+    "https://doi.org/10.1073/pnas.1117813109"
+   ],
+   "note": ""
+  },
+  {
+   "id": "formose",
+   "name": "Formose (catalyst makes catalyst)",
+   "group": "network",
+   "form": "no unit identity",
+   "length_nt": null,
+   "r": {
+    "text": "lag, exponential and decay phases; no agreed rate constant",
+    "flag": "M (phases)"
+   },
+   "q": {
+    "text": "not applicable",
+    "flag": "-"
+   },
+   "tau": {
+    "text": "not measured",
+    "flag": "-"
+   },
+   "logR": null,
+   "conditions": "50 °C, 100 mM formaldehyde, about 1 mM glycolaldehyde",
+   "sources": [
+    "https://doi.org/10.1039/d3sc03185c"
+   ],
+   "note": "no unit that could be counted: R cannot be built"
+  },
+  {
+   "id": "vesicles",
+   "name": "Fatty-acid vesicles",
+   "group": "compartment",
+   "form": "compartment",
+   "length_nt": null,
+   "r": {
+    "text": "grow by taking up micelles; divide by extrusion or shear; no numeric rate retrieved",
+    "flag": "M (qualitative)"
+   },
+   "q": {
+    "text": "contents kept on shear division; compositional fidelity not measured",
+    "flag": "-"
+   },
+   "tau": {
+    "text": "a phase window, not a rate: pure fatty acids fall apart at mM Mg2+/Ca2+; C10–C15 mixtures stable pH 6.5 to >12",
+    "flag": "M (qualitative)"
+   },
+   "logR": null,
+   "conditions": "oleate or myristoleate; 5 equivalents of micelles",
+   "sources": [
+    "https://doi.org/10.1126/science.1089904",
+    "https://doi.org/10.1021/ja900919c",
+    "https://doi.org/10.1126/science.1100757"
+   ],
+   "note": "q of a compartment is the fidelity of partitioning its contents: q = (1 − 2^−m)^k (D-0005) belongs here"
+  },
+  {
+   "id": "lipid-catalyst",
+   "name": "Self-reproducing lipid catalyst (triazole)",
+   "group": "compartment",
+   "form": "compartment",
+   "length_nt": null,
+   "r": {
+    "text": "sustained, indefinite membrane growth; no constant",
+    "flag": "M (qualitative)"
+   },
+   "q": {
+    "text": "not measured",
+    "flag": "-"
+   },
+   "tau": {
+    "text": "not measured",
+    "flag": "-"
+   },
+   "logR": null,
+   "conditions": "Cu-catalysed cycloaddition in membranes",
+   "sources": [
+    "https://doi.org/10.1073/pnas.1506704112"
+   ],
+   "note": ""
+  },
+  {
+   "id": "GARD",
+   "name": "Compositional inheritance (GARD)",
+   "group": "compartment",
+   "form": "compartment",
+   "length_nt": null,
+   "r": {
+    "text": "not measured",
+    "flag": "-"
+   },
+   "q": {
+    "text": "none measured; a model concludes replication is too inaccurate for selection",
+    "flag": "-"
+   },
+   "tau": {
+    "text": "not measured",
+    "flag": "-"
+   },
+   "logR": null,
+   "conditions": "numerical model only",
+   "sources": [
+    "https://doi.org/10.1073/pnas.0912628107"
+   ],
+   "note": ""
+  },
+  {
+   "id": "viroid",
+   "name": "Viroid CChMVd (reference from life)",
+   "group": "reference from life",
+   "form": "exponential",
+   "length_nt": 399,
+   "r": {
+    "text": "not measured",
+    "flag": "-"
+   },
+   "q": {
+    "per_site": 0.9975,
+    "text": "1 error per 400 sites; RNA viruses 1e-6 to 1e-4 per nucleotide per cell infection",
+    "flag": "M"
+   },
+   "tau": {
+    "text": "not measured",
+    "flag": "-"
+   },
+   "logR": null,
+   "conditions": "in planta",
+   "sources": [
+    "https://doi.org/10.1126/science.1169202",
+    "https://doi.org/10.1128/JVI.00694-10"
+   ],
+   "note": "sits near the error threshold for its own length"
+  },
+  {
+   "id": "Qbeta",
+   "name": "Qβ replicase with MDV-1 (enzyme from life)",
+   "group": "reference from life",
+   "form": "exponential",
+   "length_nt": null,
+   "r": {
+    "text": "one copy amplified to 1e12 in under 30 min",
+    "per_day": 1326,
+    "flag": "M (rate I)"
+   },
+   "q": {
+    "per_site": 0.9999,
+    "text": "about 1e-4 per nucleotide per round; estimates span two orders of magnitude",
+    "flag": "S"
+   },
+   "tau": {
+    "text": "not measured",
+    "flag": "-"
+   },
+   "logR": null,
+   "conditions": "",
+   "sources": [
+    "https://www.jbc.org/article/S0021-9258(20)87426-2/fulltext",
+    "https://pubmed.ncbi.nlm.nih.gov/8865174/",
+    "https://pmc.ncbi.nlm.nih.gov/articles/PMC3405988"
+   ],
+   "note": ""
+  },
+  {
+   "id": "clay-HCN",
+   "name": "Clay and mineral templating; HCN polymers",
+   "group": "mineral",
+   "form": "no unit identity",
+   "length_nt": null,
+   "r": {
+    "text": "montmorillonite catalyses RNA polymerisation (chains up to 55 nt); HCN polymerisation autocatalytic at 75–90 °C only",
+    "flag": "M (qualitative)"
+   },
+   "q": {
+    "text": "not measured",
+    "flag": "-"
+   },
+   "tau": {
+    "text": "not measured",
+    "flag": "-"
+   },
+   "logR": null,
+   "conditions": "",
+   "sources": [
+    "https://doi.org/10.1126/science.1089904",
+    "https://arxiv.org/abs/1710.00434",
+    "https://doi.org/10.1039/C8CP01662C"
+   ],
+   "note": ""
+  }
+ ]
+}
