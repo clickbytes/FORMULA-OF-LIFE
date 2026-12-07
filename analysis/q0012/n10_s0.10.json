@@ -1,0 +1,9 @@
+{
+ "backend": "cpu-threads", "reps": 1000, "fit_sat": 1, "t_win": 120, "seed0": 7000, "n_times": 10, "noise": 0.1, "iters": 1000, "starts": 5,
+ "conditions": [
+  {"R": 0.9, "designs": "all five", "median_R_hat": 0.892238, "p16": 0.680148, "p84": 1.08846, "correct_side": 0.676, "rel_spread_r": 0.246109, "seconds": 70.747},
+  {"R": 0.9, "designs": "D2+D3+D4", "median_R_hat": 0.864466, "p16": 0.634314, "p84": 1.1589, "correct_side": 0.6, "rel_spread_r": 0.316805, "seconds": 69.414},
+  {"R": 1.1, "designs": "all five", "median_R_hat": 1.07394, "p16": 0.85983, "p84": 1.24226, "correct_side": 0.652, "rel_spread_r": 0.187915, "seconds": 71.845},
+  {"R": 1.1, "designs": "D2+D3+D4", "median_R_hat": 0.939565, "p16": 0.667055, "p84": 1.29845, "correct_side": 0.416, "rel_spread_r": 0.362588, "seconds": 71.447}
+ ]
+}
