@@ -2,19 +2,19 @@
 
 # Brief
 
-**Version 0.13.0** · a research programme, not peer reviewed
+**Version 0.14.0** · a research programme, not peer reviewed
 
 The state of the project in computed numbers, for a reviewer or an agent that starts cold. Nothing here is typed by hand.
 
 | | |
 | --- | --- |
-| Claims | 37: 3 assumed, 1 reported, 27 computed, 6 withdrawn |
-| Questions | 8 open or proposed, of 21 |
-| Decisions | 11 in force, 2 superseded |
-| Iterations | 13: 13 closed |
+| Claims | 42: 3 assumed, 1 reported, 32 computed, 6 withdrawn |
+| Questions | 7 open or proposed, of 21 |
+| Decisions | 14 in force, 2 superseded |
+| Iterations | 14: 14 closed |
 | Sources | 8: 1 fulltext, 7 extract |
 | Open tasks | 0, of which 0 wait for a decision or for someone outside |
-| Changes, by the way each cut | 10 against, 5 for, 13 neutral |
+| Changes, by the way each cut | 11 against, 5 for, 15 neutral |
 
 ## What has been overturned
 
@@ -60,6 +60,11 @@ The state of the project in computed numbers, for a reviewer or an agent that st
 - [C-0035](../claims/C-0035.md) · computation, computed · Five independent runs of 1,000 replicates each, at 5 percent noise, 10 readings and a window of 12 lifetimes, give shares on the correct side of 0.774, 0.780, 0.805, 0.765, 0.737 at R = 0.9 (standard deviation 0.025) and 0.773, 0.814, 0.803, 0.778, 0.804 at R…
 - [C-0036](../claims/C-0036.md) · computation, computed · On 12,800 independent sites per scenario and configuration (the model of the 3D scene, capacity K = 40, drive cut and closure at 20 lifetimes, end at 30, fresh seeds 9400 to 9599), with exchange between neighbouring sites and with influx switched on, the shar…
 - [C-0037](../claims/C-0037.md) · computation, computed · On the same sites and runs as C-0036, grouped into bins of the chain's predicted probability (0 to 0.2, …, 0.8 to 1) and counting only bins holding at least 200 sites, the prediction fails the 0.05 criterion in **every** configuration, including the one with…
+- [C-0038](../claims/C-0038.md) · computation, computed · On 12,800 independent sites per scenario (exchange off, influx off, K = 40, h = 0.25 exact per site, fresh seeds 9800 to 9999, the model of the 3D scene), the site chain's share of sites that keep a unit is within **0.0119** of the observed in all five scenar…
+- [C-0039](../claims/C-0039.md) · computation, computed · On the same sites and seeds as C-0038, with the capacity growing from K = 40 to 160 between 2 and 14 lifetimes (`Kgrow = 4`, in the chain and in the simulation alike), the site chain's share of sites that keep a unit is within **0.0152** in all five scenarios…
+- [C-0040](../claims/C-0040.md) · computation, computed · With exchange and influx both off, on fresh seeds 9700 to 9849, the site chain fails the 0.05 bin criterion at the old floor of 200 sites: 2 of 25 bins are over it and the worst is **0.0648** (drying, bin 0.6 to 0.8, 763 sites). The worst bin error does not r…
+- [C-0041](../claims/C-0041.md) · computation, computed · A strand-copying replicator makes only the other strand, so its next-generation matrix is [[0, b], [a, 0]] and by C-0027 its threshold is the spectral radius, the geometric mean √(ab). With the (+) step of C-0028, R = 1.8 × 10⁻⁴, and its (−) step, about 6 × 1…
+- [C-0042](../claims/C-0042.md) · computation, computed · The cell of S-0008 holds a genome across seven plasmids at 10 nM each in compartments of 1.77 fL (the volume its own Table S8 assumes), which is **10.7 copies** of each. With independent binomial splitting and copies restored before each division the law of C…
 
 ## Open questions
 
@@ -70,7 +75,6 @@ The state of the project in computed numbers, for a reviewer or an agent that st
 | [Q-0010](../questions/Q-0010.md) | Does a single-vesicle record of the FR2 transfers show which vesicles carry the donor's state and which do not? | open | data, laboratory | Imaging or sorting of single vesicles before and after a transfer, with the donor state labelled, and the share of recipient vesicles that keep it compared with (1 − 2^−m)^k at the measured copy number. It needs laborat… |
 | [Q-0015](../questions/Q-0015.md) | Does the share of single-founder compartments in which a replicator takes off equal 1 - 1/R, with R measured independently from growth and decay? | open | laboratory | A paired measurement on one replicator system, for example a cross-catalytic RNA ligase pair (Lincoln and Joyce 2009) or a Qβ replicase template: R from growth and decay curves, π̂ from limiting dilution, at two or more… |
 | [Q-0016](../questions/Q-0016.md) | When was the lineage that lasts founded: does a form with competition between lineages on one site place its founding time? | open | data | A two-type chain on one site (the lineage being followed and all the others) or a direct simulation of the first lasting lineage's founding time against a form that includes the others' occupancy, with its prediction fi… |
-| [Q-0019](../questions/Q-0019.md) | Which supplies must be cut for a setting to count as self-maintaining: rung by rung, or all at once? | open | author | A decision, by the author, that states the closure rung by rung: for a stated rung, which classes of material may keep arriving (supply J of lower rungs), which must be cut (influx I at or above the rung), and how the t… |
 | [Q-0020](../questions/Q-0020.md) | Does the generation limit of a fed synthetic cell follow from the dilution of a kind it does not make? | open | data | The numbers of the full preprint (T-0004): the initial copy number per cell of each kind the cell does not make, in particular ribosomes; the number of divisions per cell; and the generation at which protein synthesis s… |
 | [Q-0021](../questions/Q-0021.md) | Does the origin term hold when the setting's capacity grows, as it does for a compartment fed with material that adds volume but not the copied kind? | open | data | The site chain run with K(t) rising on a schedule instead of a constant K, its prediction fixed before the run, against the scene's model with the same growth. The forms are in `maquette/spark-model.js` and the growth i… |
 
@@ -84,10 +88,8 @@ Nothing.
 
 ## Latest released changes
 
-**0.13.0 (2026-12-07)**
+**0.14.0 (2026-12-07)**
 
-- [against] The origin term does not extend to exchange between sites or to influx, and the mean-field grid of coupled chains is not adopted (D-0013, answering Q-0017). The share of sites that keep a unit is predicted within 0.019 in all twenty cases and one-sidedly high, as Jensen's inequality says a mean field should be (C-0036); but site by site it fails, with 12 of 100 bins off by more than 0.05 and the worst at 0.087, in every configuration including influx with no exchange, which the prediction expected to hold (C-0037). The failed bins sit in the middle of the range, where more than one lineage is likely present, which points at Q-0016. The iteration also shows the 0.05 criterion was already at the edge: independent sites met it at 0.048.
-- [against] Corrected before release, and recorded rather than quietly fixed: I-0013's *What it opens* blames the bin failure on several lineages being present on one site, and that cannot be the mechanism. `sparkGridChain` iterates only while exchange is on (`maquette/spark-model.js:412`), so configuration C, which has exchange off, is the plain site chain with no coupling to fail. Q-0016 keeps its own merits and no mechanism is named in its place. Whether the 0.05 bin criterion can discriminate between forms at all is the question I-0013 leaves to the author, and it is the first thing to settle; the scans that bear on it were run after this version closed and belong to 0.14.
-- [neutral] The synthetic cell of Gaut et al. 2026 is recorded (S-0008, read in full from the author's saved copy; no text of it is kept, the pages forbid reuse). It forces two questions: which supplies a self-maintaining setting may keep, rung by rung, since a fed cell replicates its genome by its own functions yet takes ribosomes from outside (Q-0019, needs the author); and whether its generation limit follows from the compositional-fidelity law (Q-0020). Six sibling repositories were given the source and the question it raises there, each in its own format and each on a branch for the author to merge.
-- [neutral] Two questions sharpened by reading that source in full, and one raised. The copy number Q-0020 needed is in the methods after all, not in the figures: 10 nM of each plasmid in a compartment of 1.77 fL is 10.7 copies, and the law of C-0014 then predicts 97.9 percent of cells keep all seven plasmids over five generations against the 30 percent reported, underpredicting the loss 33-fold (`analysis/q0020/dilution.py`, run after the result and so not a prediction). Four of the five designed measurements of I-0001 turn out to sit in that one paper on one kind of unit, with closure as a control, which turns Q-0003 from a search for a natural setting into a question about the length of a built one. Q-0021 asks whether the origin term holds when the setting's capacity grows, as it does for a compartment fed material that adds volume but not the copied kind.
-- [neutral] The spark model's chain and theory forms are about five times faster with output identical bit for bit, the analysis drivers run on a worker pool, and the test suite went from 68 to 17 seconds.
+- [against] The site chain with a growing capacity holds for the share of sites that keep a unit (within 0.0152) and not for which sites keep a unit: at the larger floor of D-0014 the worst bin is 0.0639 against 0.0467 for the control, and at the old floor four of 25 bins fail where none does without growth (D-0015, C-0038, C-0039). Q-0021's first branch is answered; its second, dilution, is untested because the model has no term for it, and the question stays open for it. The control met the criterion by 0.0033, less than the spread between seed sets, so the larger floor is shown to be meetable and not shown to discriminate.
+- [neutral] The formulation changes (D-0016, answering Q-0019, after the first review of the programme): self-maintaining is relative to a **named raw material**, fixed in the prediction before the result, and the threshold is the spectral radius over the kinds made inside. A kind that is needed and not made inside makes it zero. It makes the term applicable to cells: the cell of S-0008 is below the threshold relative to small compounds, because its ribosomes arrive. D-0014 is the author's choice of an 800-site floor for the bin criterion, after two scans found the form fails it with nothing switched on (C-0040).
+- [neutral] Three computations are recorded as claims. The QT45 ribozyme read as the two-kind system it is has a threshold of 1.0e-4, not the 1.8e-4 that is its (+) step (C-0041). The law of C-0014 predicts that 98 percent of the cells of S-0008 keep all seven plasmids against 30 reported, and a feeding model pins the ratio of replication to growth at about 0.9; this was run after the result, is not a prediction, and waits for one figure to be read (C-0042). Novelty of 22 older claims was entered from a literature search, 6 known, 11 reformulation, 5 not found, with the queries kept; proofs were written for C-0014 and C-0027; the first review of the programme is in `reviews/`.

@@ -15,7 +15,7 @@ The figures are drawn from the model and the saved results by `node analysis/fig
 
 ## What the project proposes
 
-Organised material of every kind the lab's projects study, from one-carbon compounds to lineages, obeys one balance: what is present at each organisation rung and age is what was supplied fresh, what arrived already old, and what existing material made, less what was lost (C-0001). The origin of a self-maintaining organisation is the crossing, on some rung and in a setting closed to influx, of the threshold R = r·q·τ above one, where r is the rate at which existing units make new ones, q the fidelity with which they keep their state, and τ their lifetime (C-0002, D-0002). Below the threshold a pattern lasts only as long as it is supplied; above it, it keeps itself. How probably a setting holds self-maintaining material by a time T is P(n(T) > 0) for the birth–death–immigration process of its organised units: founders arriving at a rate F(t), each unit making a heritable unit at rate r q g(n) with saturation g(n), and units lost at 1/τ (D-0011, restated with its sources and scope by D-0012; C-0032). For rare founders far from saturation this is 1 − e^(−Λ), with Λ = ∫ F π dt and π the time-varying survival of one founder, 1 − 1/R when the rates are constant; this holds for first-order production, and for cooperative production the probability of reaching the organised state takes the place of π (D-0012).
+Organised material of every kind the lab's projects study, from one-carbon compounds to lineages, obeys one balance: what is present at each organisation rung and age is what was supplied fresh, what arrived already old, and what existing material made, less what was lost (C-0001). The origin of a self-maintaining organisation is the crossing, on some rung and in a setting closed to everything but a named raw material (D-0016), of the threshold R = r·q·τ above one, where r is the rate at which existing units make new ones, q the fidelity with which they keep their state, and τ their lifetime (C-0002, D-0002); for several kinds the threshold is the spectral radius of the next-generation matrix over the kinds made inside, and a kind that is needed and not made inside makes it zero (C-0027, D-0016). Below the threshold a pattern lasts only as long as it is supplied; above it, it keeps itself. How probably a setting holds self-maintaining material by a time T is P(n(T) > 0) for the birth–death–immigration process of its organised units: founders arriving at a rate F(t), each unit making a heritable unit at rate r q g(n) with saturation g(n), and units lost at 1/τ (D-0011, restated with its sources and scope by D-0012; C-0032). For rare founders far from saturation this is 1 − e^(−Λ), with Λ = ∫ F π dt and π the time-varying survival of one founder, 1 − 1/R when the rates are constant; this holds for first-order production, and for cooperative production the probability of reaching the organised state takes the place of π (D-0012). It was tested on independent sites and not extended to exchange between settings or to influx (D-0013), and under a growing capacity it holds for how many sites keep a unit and not for which ones (D-0015).
 
 The full formulation, with what is assumed and what would refute it, is in [`HYPOTHESIS.md`](HYPOTHESIS.md). The same formulation written as equations, symbol by symbol, is in [`docs/formula.md`](docs/formula.md).
 
@@ -64,17 +64,17 @@ Every symbol of the formula: what it is, its unit, its role, and which of the fi
 
 ## State
 
-**Version 0.13.0**, released 2026-12-07.
+**Version 0.14.0**, released 2026-12-07.
 
 ## What is happening now
 
-- Last closed iteration: [I-0013](iterations/I-0013.md) Does the origin term hold with exchange between neighbouring sites and with influx, when founders come from outside the site?
-  - Question: [Q-0017](questions/Q-0017.md) Does the origin term hold with exchange between neighbouring sites and with influx, when founders come from outside the site?
-  - Decision: By the rule fixed before the run, D-0013: the origin term of D-0012 is **not** extended to settings with exchange or with influx, and the mean-field grid of coupled chains is not adopted.
+- Last closed iteration: [I-0014](iterations/I-0014.md) Does the origin term hold when the setting's capacity grows, as it does for a compartment fed with material that adds volume but not the copied kind?
+  - Question: [Q-0021](questions/Q-0021.md) Does the origin term hold when the setting's capacity grows, as it does for a compartment fed with material that adds volume but not the copied kind?
+  - Decision: By the rule fixed before the run, D-0015: the site chain with K(t) is adopted for the share of sites that keep a unit under a growing capacity, and not for which sites keep a unit.
   - Direction of its changes: against
 - Recommended next: [Q-0016](questions/Q-0016.md) When was the lineage that lasts founded: does a form with competition between lineages on one site place its founding time?
   - Needs: data
-  - To be worked on the branch `version/0.14`
+  - To be worked on the branch `version/0.15`
 
 ## What has been overturned
 
@@ -89,7 +89,7 @@ Every symbol of the formula: what it is, its unit, its role, and which of the fi
 
 ## What stands
 
-31 claims stand: 3 assumed, 1 reported, 27 computed.
+36 claims stand: 3 assumed, 1 reported, 32 computed.
 
 No claim is derived yet.
 
@@ -124,6 +124,11 @@ No claim is derived yet.
 - [C-0035](claims/C-0035.md) · computation, computed · Five independent runs of 1,000 replicates each, at 5 percent noise, 10 readings and a window of 12 lifetimes, give shares on the correct side of 0.774, 0.780, 0.805, 0.765, 0.737 at R = 0.9 (standard deviation 0.025) and 0.773, 0.814, 0.80…
 - [C-0036](claims/C-0036.md) · computation, computed · On 12,800 independent sites per scenario and configuration (the model of the 3D scene, capacity K = 40, drive cut and closure at 20 lifetimes, end at 30, fresh seeds 9400 to 9599), with exchange between neighbouring sites and with influx s…
 - [C-0037](claims/C-0037.md) · computation, computed · On the same sites and runs as C-0036, grouped into bins of the chain's predicted probability (0 to 0.2, …, 0.8 to 1) and counting only bins holding at least 200 sites, the prediction fails the 0.05 criterion in **every** configuration, inc…
+- [C-0038](claims/C-0038.md) · computation, computed · On 12,800 independent sites per scenario (exchange off, influx off, K = 40, h = 0.25 exact per site, fresh seeds 9800 to 9999, the model of the 3D scene), the site chain's share of sites that keep a unit is within **0.0119** of the observe…
+- [C-0039](claims/C-0039.md) · computation, computed · On the same sites and seeds as C-0038, with the capacity growing from K = 40 to 160 between 2 and 14 lifetimes (`Kgrow = 4`, in the chain and in the simulation alike), the site chain's share of sites that keep a unit is within **0.0152** i…
+- [C-0040](claims/C-0040.md) · computation, computed · With exchange and influx both off, on fresh seeds 9700 to 9849, the site chain fails the 0.05 bin criterion at the old floor of 200 sites: 2 of 25 bins are over it and the worst is **0.0648** (drying, bin 0.6 to 0.8, 763 sites).
+- [C-0041](claims/C-0041.md) · computation, computed · A strand-copying replicator makes only the other strand, so its next-generation matrix is [[0, b], [a, 0]] and by C-0027 its threshold is the spectral radius, the geometric mean √(ab).
+- [C-0042](claims/C-0042.md) · computation, computed · The cell of S-0008 holds a genome across seven plasmids at 10 nM each in compartments of 1.77 fL (the volume its own Table S8 assumes), which is **10.7 copies** of each.
 
 ## What is open, and who has to move it
 
@@ -132,19 +137,18 @@ No claim is derived yet.
 | data (the project can do these unaided) | Q-0003 Which natural setting can carry the five measurements on one and the same unit?<br>Q-0004 In a graded series from sterile brine to biofilm, does an additive production term or the multiplicative rate model of recurrent-abiogenesis fit better?<br>Q-0010 Does a single-vesicle record of the FR2 transfers show which vesicles carry the donor's state and which do not?<br>Q-0016 When was the lineage that lasts founded: does a form with competition between lineages on one site place its founding time?<br>Q-0020 Does the generation limit of a fed synthetic cell follow from the dilution of a kind it does not make?<br>Q-0021 Does the origin term hold when the setting's capacity grows, as it does for a compartment fed with material that adds volume but not the copied kind? |
 | laboratory | Q-0010 Does a single-vesicle record of the FR2 transfers show which vesicles carry the donor's state and which do not?<br>Q-0015 Does the share of single-founder compartments in which a replicator takes off equal 1 - 1/R, with R measured independently from growth and decay? |
 | field | Q-0003 Which natural setting can carry the five measurements on one and the same unit? |
-| author | Q-0019 Which supplies must be cut for a setting to count as self-maintaining: rung by rung, or all at once? |
 
 ## Recent versions
 
 | Version | Released | Iteration | Question | Decision | Formulation changed | Cut | Tag | Release |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| 0.14.0 | 2026-12-07 | [I-0014](iterations/I-0014.md) | Q-0021 Does the origin term hold when the setting's capacity grows, as it does for a compartment fed with material that adds volume but not the copied kind? | By the rule fixed before the run, D-0015: the site chain with K(t) is adopted for the share of sites that keep a unit under a growing capacity, and not for which sites keep a unit. | yes | against | [v0.14.0](https://github.com/clickbytes/FORMULA-OF-LIFE/tree/v0.14.0) | [notes](https://github.com/clickbytes/FORMULA-OF-LIFE/releases/tag/v0.14.0) |
 | 0.13.0 | 2026-12-07 | [I-0013](iterations/I-0013.md) | Q-0017 Does the origin term hold with exchange between neighbouring sites and with influx, when founders come from outside the site? | By the rule fixed before the run, D-0013: the origin term of D-0012 is **not** extended to settings with exchange or with influx, and the mean-field grid of coupled chains is not adopted. | no | against | [v0.13.0](https://github.com/clickbytes/FORMULA-OF-LIFE/tree/v0.13.0) | [notes](https://github.com/clickbytes/FORMULA-OF-LIFE/releases/tag/v0.13.0) |
 | 0.12.0 | 2026-12-07 | [I-0012](iterations/I-0012.md) | Q-0018 Do the fit studies' shares hold when every replicate has an independent random stream? | By the rules fixed before the run: C-0031 is withdrawn and restated with independent streams as C-0034; the five-seed mean at 5 percent noise does not reach 0.80 at both values, so D-0010 stands; 2 percent noise still qualifies. | no | neutral | [v0.12.0](https://github.com/clickbytes/FORMULA-OF-LIFE/tree/v0.12.0) | [notes](https://github.com/clickbytes/FORMULA-OF-LIFE/releases/tag/v0.12.0) |
 | 0.11.0 | 2026-12-07 | [I-0011](iterations/I-0011.md) | Q-0014 Does the spark function with the quasi-extinction of a saturated population predict which sites keep a lineage? | By the rule fixed before the run, D-0011 adds the origin term to the formulation (`formulation: changed`): the probability that a setting holds self-maintaining material by T is that of the birth–death–immigration process with saturation,… | yes | for | [v0.11.0](https://github.com/clickbytes/FORMULA-OF-LIFE/tree/v0.11.0) | [notes](https://github.com/clickbytes/FORMULA-OF-LIFE/releases/tag/v0.11.0) |
 | 0.10.0 | 2026-12-07 | [I-0010](iterations/I-0010.md) | Q-0012 With a converged optimiser, do the earlier fit studies stand: can the five designed measurements separate R 0.9 from 1.1 at 10 percent noise after all? | By the rules fixed before the run: C-0012, C-0013 and C-0021 are withdrawn and replaced by C-0030, C-0029 and C-0031 with converged numbers; D-0010 supersedes D-0008 and restates the noise limit as the cheapest that reaches 0.80 at 10 read… | yes | against | [v0.10.0](https://github.com/clickbytes/FORMULA-OF-LIFE/tree/v0.10.0) | [notes](https://github.com/clickbytes/FORMULA-OF-LIFE/releases/tag/v0.10.0) |
-| 0.9.0 | 2026-12-07 | [I-0009](iterations/I-0009.md) | Q-0013 Does the spark function, founders times the probability of establishment, predict where and when lineages that keep themselves are founded? | By the rule fixed before the run, part 3 failed, so the spark function does not enter the formulation; the formulation is unchanged. | no | against | [v0.9.0](https://github.com/clickbytes/FORMULA-OF-LIFE/tree/v0.9.0) | [notes](https://github.com/clickbytes/FORMULA-OF-LIFE/releases/tag/v0.9.0) |
 
-The 5 newest of 13. All of them: [VERSIONS.md](VERSIONS.md).
+The 5 newest of 14. All of them: [VERSIONS.md](VERSIONS.md).
 
 ## The formula, step by step
 

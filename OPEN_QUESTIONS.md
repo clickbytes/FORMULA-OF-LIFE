@@ -34,12 +34,6 @@ Generated from the question records in `questions/`: where the thinking forks, w
 
 **What would close it.** A two-type chain on one site (the lineage being followed and all the others) or a direct simulation of the first lasting lineage's founding time against a form that includes the others' occupancy, with its prediction fixed before the run, on the seeds and capacities of I-0011.
 
-## Q-0019 · Which supplies must be cut for a setting to count as self-maintaining: rung by rung, or all at once?
-
-**Status:** open · **Needs:** author · [record](questions/Q-0019.md)
-
-**What would close it.** A decision, by the author, that states the closure rung by rung: for a stated rung, which classes of material may keep arriving (supply J of lower rungs), which must be cut (influx I at or above the rung), and how the threshold R = r q tau and the origin term of D-0012 are read when only part of the inventory is closed. It has to keep the falsifier of D-0002 usable: the measurement of R on one unit must stay possible under the closure it names, and the five designs of I-0001 must still be the designs. An answer that cuts the other way is also an answer: that the term stays all-or-nothing and the project says so, naming what it then cannot speak about.
-
 ## Q-0020 · Does the generation limit of a fed synthetic cell follow from the dilution of a kind it does not make?
 
 **Status:** open · **Needs:** data · [record](questions/Q-0020.md)
@@ -67,3 +61,4 @@ Generated from the question records in `questions/`: where the thinking forks, w
 - [Q-0014](questions/Q-0014.md) · Does the spark function with the quasi-extinction of a saturated population predict which sites keep a lineage? · answered by D-0011
 - [Q-0017](questions/Q-0017.md) · Does the origin term hold with exchange between neighbouring sites and with influx, when founders come from outside the site? · answered by D-0013
 - [Q-0018](questions/Q-0018.md) · Do the fit studies' shares hold when every replicate has an independent random stream? · answered by C-0034, C-0035
+- [Q-0019](questions/Q-0019.md) · Which supplies must be cut for a setting to count as self-maintaining: rung by rung, or all at once? · answered by D-0016
