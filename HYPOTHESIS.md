@@ -34,7 +34,7 @@ Written on 2026-12-06, before any measurement of a natural setting (D-0002):
 
 ## What remains
 
-1. Q-0016: when the lasting lineage was founded, with competition between lineages. Recommended next: the failure of the coupled-chain form under exchange is concentrated at sites whose probability is near one half, which is where more than one lineage is likely present (D-0013).
+1. Q-0016: when the lasting lineage was founded, with competition between lineages. It keeps its own merits; the reason I-0013 gave for recommending it does not hold, and no mechanism for the bin failure is named here (see the changelog for 0.13.0).
 2. Q-0019: which supplies must be cut for a setting to count as self-maintaining, rung by rung. A fed cell replicates its genome by its own encoded functions yet takes its ribosomes from outside (S-0008), so the term read strictly excludes every cell. It needs the author, and it bears on what influx a falsifier may allow.
 3. Q-0015: establishment measured in the laboratory by limiting dilution against an independently measured R.
 4. Q-0020: whether the generation limit of a fed cell follows from the compositional-fidelity law of C-0014 and C-0015.
