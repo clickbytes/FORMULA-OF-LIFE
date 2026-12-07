@@ -22,12 +22,6 @@ Generated from the question records in `questions/`: where the thinking forks, w
 
 **What would close it.** Imaging or sorting of single vesicles before and after a transfer, with the donor state labelled, and the share of recipient vesicles that keep it compared with (1 − 2^−m)^k at the measured copy number. It needs laboratory data that the lab's projects do not hold.
 
-## Q-0012 · With a converged optimiser, do the earlier fit studies stand: can the five designed measurements separate R 0.9 from 1.1 at 10 percent noise after all?
-
-**Status:** open · **Needs:** data · [record](questions/Q-0012.md)
-
-**What would close it.** Rerun the grids of C-0012 (window 3 lifetimes, 10 percent noise), C-0013 (windows 3 to 24 lifetimes) and C-0021 (noise 10, 5 and 2 percent at 10 readings) with the converged budget of I-0008 and the same seeds, prediction fixed before the runs. The rule of D-0008 then decides: if 10 readings at 10 percent noise reach 80 percent on the correct side at both values, the noise limit goes; if not, the converged shares replace the old ones and the limit is restated.
-
 ## Q-0014 · Does the spark function with the quasi-extinction of a saturated population predict which sites keep a lineage?
 
 **Status:** open · **Needs:** data · [record](questions/Q-0014.md)
@@ -50,4 +44,5 @@ Generated from the question records in `questions/`: where the thinking forks, w
 - [Q-0008](questions/Q-0008.md) · Do the Project LIFE vesicle data show the copy-number signature of compositional fidelity? · answered by D-0006
 - [Q-0009](questions/Q-0009.md) · What sets the share of FR2 transfers that lose donor dependence: transfer volume, pre-feed reading, plate position or generation? · answered by D-0007
 - [Q-0011](questions/Q-0011.md) · Why do more readings at low noise lower the share on the correct side: the optimiser's iteration cap, or the model? · answered by D-0009
+- [Q-0012](questions/Q-0012.md) · With a converged optimiser, do the earlier fit studies stand: can the five designed measurements separate R 0.9 from 1.1 at 10 percent noise after all? · answered by D-0010
 - [Q-0013](questions/Q-0013.md) · Does the spark function, founders times the probability of establishment, predict where and when lineages that keep themselves are founded? · answered by C-0025, C-0026
