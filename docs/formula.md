@@ -68,6 +68,8 @@ Why: far from saturation one unit gives birth at rate $b = r q$ and dies at rate
 
 Scope, as D-0012 states it: this holds for first-order production. For cooperative production a single arrival can establish even when $R$ is below one, and the probability of reaching the organised state takes the place of $\pi$. What is already published and cited, and what is possibly new, is listed in D-0012.
 
+The boundary, as D-0013 tested it: the term is **not** extended to exchange between sites or to influx. With exchange and influx switched on, the grid of coupled chains predicts the share of sites that keep a unit within 0.019 in all twenty cases and always on the high side (C-0036), but site by site it fails the 0.05 criterion in every configuration (C-0037). So what the term may be said to predict is how many sites hold a unit across an ensemble, not which sites do, and the criterion itself was later found not to discriminate between forms at this sample size: see [`the-bin-criterion.md`](the-bin-criterion.md).
+
 ## 5. Fidelity for compositional inheritance (D-0005)
 
 For a unit that inherits composition rather than sequence, with $k$ essential kinds and $m$ copies of each split at random at division,
@@ -132,4 +134,4 @@ The saturating test model of Q-0002 ([`analysis/q0002/fit_study.py`](../analysis
 
 ## Records
 
-[C-0001](../claims/C-0001.md) · [C-0002](../claims/C-0002.md) · [C-0003](../claims/C-0003.md) · [C-0032](../claims/C-0032.md) · [D-0002](../decisions/D-0002.md) · [D-0005](../decisions/D-0005.md) · [D-0011](../decisions/D-0011.md) · [D-0012](../decisions/D-0012.md)
+[C-0001](../claims/C-0001.md) · [C-0002](../claims/C-0002.md) · [C-0003](../claims/C-0003.md) · [C-0032](../claims/C-0032.md) · [C-0036](../claims/C-0036.md) · [C-0037](../claims/C-0037.md) · [D-0002](../decisions/D-0002.md) · [D-0005](../decisions/D-0005.md) · [D-0011](../decisions/D-0011.md) · [D-0012](../decisions/D-0012.md) · [D-0013](../decisions/D-0013.md)

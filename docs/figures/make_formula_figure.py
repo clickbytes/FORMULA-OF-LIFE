@@ -92,7 +92,8 @@ card(x2, y2, w2, h2, "3  The origin term", "D-0011, D-0012, C-0032")
 eq(x2 + 0.25, y2 + 1.0, r"$P(n(T)>0)\;\approx\;1-e^{-\Lambda},\qquad\Lambda=\int_0^{T}F(t)\,\pi(t)\,dt$", 15)
 eq(x2 + 0.25, y2 + 0.38, r"$\pi=1-\frac{1}{R}$", 14)
 note(x2 + 1.75, y2 + 0.38, "F  founders arriving     π  survival of one founder\n"
-     "rare founders, far from saturation, constant rates", 8.4)
+     "rare founders, far from saturation, constant rates;\n"
+     "first-order production, independent sites (D-0012, D-0013)", 8.0)
 ax2 = small_axes(x2 + w2 - 1.45, y2 + 0.32, 1.25, 0.95)
 Rs = [0.5 + i / 100 for i in range(301)]
 ax2.plot([R for R in Rs if R <= 1], [0.0 for R in Rs if R <= 1], color=BELOW, lw=2)
