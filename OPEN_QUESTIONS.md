@@ -22,11 +22,11 @@ Generated from the question records in `questions/`: where the thinking forks, w
 
 **What would close it.** For each candidate, the compiled fit study with that observable added and a prediction fixed first; the first that reaches 80 percent at both values with a cost that a real measurement could meet closes it for, and none doing so closes it against.
 
-## Q-0009 · What sets the share of FR2 transfers that lose donor dependence: transfer volume, pre-feed reading, plate position or generation?
+## Q-0010 · Does a single-vesicle record of the FR2 transfers show which vesicles carry the donor's state and which do not?
 
-**Status:** open · **Needs:** data · [record](questions/Q-0009.md)
+**Status:** open · **Needs:** data, laboratory · [record](questions/Q-0010.md)
 
-**What would close it.** Fit the mixture's membership probability as a function of each covariate available in the FR2 workbook, with a prediction fixed first. A covariate that removes the BIC advantage closes the question one way. None doing so closes it the other way.
+**What would close it.** Imaging or sorting of single vesicles before and after a transfer, with the donor state labelled, and the share of recipient vesicles that keep it compared with (1 − 2^−m)^k at the measured copy number. It needs laboratory data that the lab's projects do not hold.
 
 ## Settled
 
@@ -35,3 +35,4 @@ Generated from the question records in `questions/`: where the thinking forks, w
 - [Q-0005](questions/Q-0005.md) · What is the observable counterpart of the fidelity q in systems that inherit composition rather than sequence? · answered by D-0005
 - [Q-0006](questions/Q-0006.md) · Does a longer window after the drive cut, or another observable, separate R just below one from just above it? · answered by D-0004
 - [Q-0008](questions/Q-0008.md) · Do the Project LIFE vesicle data show the copy-number signature of compositional fidelity? · answered by D-0006
+- [Q-0009](questions/Q-0009.md) · What sets the share of FR2 transfers that lose donor dependence: transfer volume, pre-feed reading, plate position or generation? · answered by D-0007

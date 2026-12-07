@@ -15,11 +15,10 @@ The full formulation, with what is assumed and what would refute it, is in [`HYP
 
 ## What is happening now
 
-- Last closed iteration: [I-0005](iterations/I-0005.md) Do the Project LIFE vesicle wells show the all-or-none loss that copy-number fidelity predicts?
-  - Question: [Q-0008](questions/Q-0008.md) Do the Project LIFE vesicle data show the copy-number signature of compositional fidelity?
-  - Decision: C-0018 is recorded as computed under the pre-registered rule.
+- Last closed iteration: [I-0006](iterations/I-0006.md) Does a recorded covariate explain the FR2 transfers that lose donor dependence?
+  - Question: [Q-0009](questions/Q-0009.md) What sets the share of FR2 transfers that lose donor dependence: transfer volume, pre-feed reading, plate position or generation?
+  - Decision: C-0020 recorded as computed.
   - Direction of its changes: neutral
-- Under way: [I-0006](iterations/I-0006.md) Does a recorded covariate explain the FR2 transfers that lose donor dependence? · running · on the branch `version/0.6`
 - Recommended next: [Q-0007](questions/Q-0007.md) Which added observable separates R just below one from just above it: more readings per window, lower noise, the age distribution of the stock, or replicate settings?
   - Needs: data
   - To be worked on the branch `version/0.7`
@@ -30,7 +29,7 @@ Nothing has been refuted yet.
 
 ## What stands
 
-19 claims stand: 3 assumed, 1 reported, 15 computed.
+20 claims stand: 3 assumed, 1 reported, 16 computed.
 
 No claim is derived yet.
 
@@ -53,12 +52,14 @@ No claim is derived yet.
 - [C-0017](claims/C-0017.md) · computation, computed · With several kinds of unit, the threshold R = 1 becomes the spectral radius of the next-generation matrix K (K[i][j] = new units of kind i made by one unit of kind j over its lifetime): two kinds that only make each other with entries 2.0…
 - [C-0018](claims/C-0018.md) · computation, computed · In the Project LIFE FR2 data (960 donor-to-recipient transfers per arm, generations 1 to 10), the recipient's final absorbance given its donor's is described better by a mixture than by a regression with heavy-tailed noise.
 - [C-0019](claims/C-0019.md) · computation, computed · The donor-independent component of C-0018 does not lie at the background of fresh wells.
+- [C-0020](claims/C-0020.md) · computation, computed · On the 864 FR2 transfers per arm that have a pre-feed reading (generations 1 to 9), the mixture of a donor-tracking and a donor-independent share still beats a heavy-tailed regression with covariate-dependent scale by more than 10 in BIC w…
 
 ## What is open, and who has to move it
 
 | Needs | Open |
 | --- | --- |
-| data (the project can do these unaided) | Q-0003 Which natural setting can carry the five measurements on one and the same unit?<br>Q-0004 In a graded series from sterile brine to biofilm, does an additive production term or the multiplicative rate model of recurrent-abiogenesis fit better?<br>Q-0007 Which added observable separates R just below one from just above it: more readings per window, lower noise, the age distribution of the stock, or replicate settings?<br>Q-0009 What sets the share of FR2 transfers that lose donor dependence: transfer volume, pre-feed reading, plate position or generation? |
+| data (the project can do these unaided) | Q-0003 Which natural setting can carry the five measurements on one and the same unit?<br>Q-0004 In a graded series from sterile brine to biofilm, does an additive production term or the multiplicative rate model of recurrent-abiogenesis fit better?<br>Q-0007 Which added observable separates R just below one from just above it: more readings per window, lower noise, the age distribution of the stock, or replicate settings?<br>Q-0010 Does a single-vesicle record of the FR2 transfers show which vesicles carry the donor's state and which do not? |
+| laboratory | Q-0010 Does a single-vesicle record of the FR2 transfers show which vesicles carry the donor's state and which do not? |
 | field | Q-0003 Which natural setting can carry the five measurements on one and the same unit? |
 
 ## Recent versions
