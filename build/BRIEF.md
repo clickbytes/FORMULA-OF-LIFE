@@ -12,8 +12,8 @@ The state of the project in computed numbers, for a reviewer or an agent that st
 | Questions | 8 open or proposed, of 20 |
 | Decisions | 10 in force, 2 superseded |
 | Iterations | 13: 1 running, 12 closed |
-| Sources | 8: 1 abstract, 7 extract |
-| Open tasks | 1, of which 1 wait for a decision or for someone outside |
+| Sources | 8: 1 fulltext, 7 extract |
+| Open tasks | 0, of which 0 wait for a decision or for someone outside |
 | Changes, by the way each cut | 8 against, 5 for, 10 neutral |
 
 ## What has been overturned
@@ -78,7 +78,7 @@ The state of the project in computed numbers, for a reviewer or an agent that st
 
 ## What waits for a decision or for someone outside
 
-- [T-0004](../tasks/T-0004.md) · work · needs access · Read the full text of the SpudCell preprint and record its numbers
+Nothing.
 
 ## Latest released changes
 
