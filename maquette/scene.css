@@ -18,3 +18,5 @@
 .legend .young { color: #fde725; } .legend .old { color: #8e5bd6; } .legend .ring { color: #ffd24a; }
 .legend .hint { color: #8a93a3; margin-top: 2px; }
 .nogl { position: absolute; inset: 0; display: grid; place-items: center; color: #fff; }
+.trace { margin: 10px 0 0; } .trace canvas { width: 100%; height: auto; background: #0d1016; border-radius: 6px; display: block; }
+.trace figcaption { font-size: .78rem; color: var(--muted); margin-top: 4px; } .trace .above { color: #e0a43a; } .trace .below { color: #4f8fd6; }

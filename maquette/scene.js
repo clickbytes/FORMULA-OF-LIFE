@@ -163,6 +163,35 @@
     $("events").textContent = ev.length ? ev.join(" · ") : "drive on, open to influx";
   }
 
+  /* ---------------- trace: units over time, above against below threshold ---------------- */
+  let traceData = null;
+  function buildTrace() {
+    traceData = snaps.map((snap) => {
+      let up = 0, down = 0;
+      for (let i = 0; i < snap.n; i++) {
+        if (snap.a[i * REC + 1] !== 1) continue;
+        if (sites[snap.a[i * REC]].R > 1) up++; else down++;
+      }
+      return [snap.t, up, down];
+    });
+  }
+  function drawTrace() {
+    const cv = $("trace"), c = cv.getContext("2d"), W = cv.width, H = cv.height;
+    c.clearRect(0, 0, W, H);
+    const max = Math.max(1, ...traceData.map((d) => Math.max(d[1], d[2])));
+    const x = (t) => 6 + (t / T_END) * (W - 12), y = (v) => H - 8 - (v / max) * (H - 18);
+    const mark = (t, col) => { if (t === null) return; c.strokeStyle = col; c.setLineDash([3, 3]); c.beginPath(); c.moveTo(x(t), 4); c.lineTo(x(t), H - 4); c.stroke(); c.setLineDash([]); };
+    mark(state.cut, "#c8ccd4");
+    mark(state.close, "#8a93a3");
+    for (const [k, col] of [[1, "#e0a43a"], [2, "#4f8fd6"]]) {
+      c.strokeStyle = col; c.lineWidth = 2; c.beginPath();
+      traceData.forEach((d, i) => (i ? c.lineTo(x(d[0]), y(d[k])) : c.moveTo(x(d[0]), y(d[k]))));
+      c.stroke();
+    }
+    c.fillStyle = "#ffffff"; c.fillRect(x(state.t) - 1, 4, 2, H - 8);
+    c.fillStyle = "#8a93a3"; c.font = "10px system-ui"; c.fillText(String(max), 8, 12);
+  }
+
   /* ---------------- WebGL ---------------- */
   const canvas = $("gl");
   const gl = canvas.getContext("webgl2", { antialias: true });
@@ -344,9 +373,10 @@
     $("t-out").textContent = state.t.toFixed(1);
     buildFrame(snap);
     readout(snap);
+    drawTrace();
     draw();
   }
-  function rebuild() { simulate(); staticLines = buildStatic(); showTime(); }
+  function rebuild() { simulate(); buildTrace(); staticLines = buildStatic(); showTime(); }
   let timer = null;
   function schedule() { clearTimeout(timer); timer = setTimeout(rebuild, 120); }
   slider.addEventListener("input", () => { state.t = +slider.value; showTime(); });
