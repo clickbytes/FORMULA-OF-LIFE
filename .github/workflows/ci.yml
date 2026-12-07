@@ -27,6 +27,17 @@ jobs:
         with:
           python-version: ${{ matrix.python }}
 
+      # Node is needed: the tests of the maquette, the materials and the figures are skipped
+      # without it, so until this step existed everything behind C-0025 to C-0037 went unchecked
+      # on every push.
+      # Linux only: test_figures compares generated SVG byte for byte, and whether that survives
+      # Windows line endings has not been checked, so the Windows legs keep skipping the Node tests
+      # rather than gaining a failure nobody has looked at.
+      - uses: actions/setup-node@v4
+        if: runner.os == 'Linux'
+        with:
+          node-version: "22"
+
       - name: Identity for the tests that commit in a scratch repository
         run: |
           git config --global user.name "ci"
@@ -39,6 +50,28 @@ jobs:
 
       - name: Every test suite
         run: python build.py --test
+
+  # The C++ engines. Their tests were never run by anything: they compare the engine with its own
+  # closed form (sparkcore) and with the reference values of the Python study (fitcore). Linux only,
+  # CPU only: the CUDA backend needs a compiler the runner does not have.
+  engines:
+    strategy:
+      fail-fast: false
+      matrix:
+        engine: [sparkcore, fitcore]
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Configure
+        run: cmake -S simulations/${{ matrix.engine }} -B build-${{ matrix.engine }} -DCMAKE_BUILD_TYPE=Release -DFOL_CUDA=OFF
+
+      - name: Build
+        run: cmake --build build-${{ matrix.engine }} -j 2
+
+      - name: Test
+        run: ctest --test-dir build-${{ matrix.engine }} --output-on-failure
 
   # Typesetting is not part of the validated build. This job prints the paper and a hello-world page
   # with Pandoc and the browser of the runner, stamped as a draft with the commit; it fails nothing but itself.
