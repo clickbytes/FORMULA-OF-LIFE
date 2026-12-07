@@ -11,25 +11,25 @@ The full formulation, with what is assumed and what would refute it, is in [`HYP
 
 ## State
 
-**Version 0.7.0**, released 2026-12-07.
+**Version 0.8.0**, released 2026-12-07.
 
 ## What is happening now
 
-- Last closed iteration: [I-0007](iterations/I-0007.md) Do more readings or less measurement noise separate R just below one from just above it?
-  - Question: [Q-0007](questions/Q-0007.md) Which added observable separates R just below one from just above it: more readings per window, lower noise, the age distribution of the stock, or replicate settings?
-  - Decision: C-0021 and C-0022 recorded as computed.
-  - Direction of its changes: neutral
-- Recommended next: [Q-0011](questions/Q-0011.md) Why do more readings at low noise lower the share on the correct side: the optimiser's iteration cap, or the model?
+- Last closed iteration: [I-0008](iterations/I-0008.md) Is the fall of the share with more readings an artefact of the optimiser's budget?
+  - Question: [Q-0011](questions/Q-0011.md) Why do more readings at low noise lower the share on the correct side: the optimiser's iteration cap, or the model?
+  - Decision: By the rule fixed before the run, C-0022 is withdrawn as an artefact of the method.
+  - Direction of its changes: for
+- Recommended next: [Q-0013](questions/Q-0013.md) Does the spark function, founders times the probability of establishment, predict where and when lineages that keep themselves are founded?
   - Needs: data
-  - To be worked on the branch `version/0.8`
+  - To be worked on the branch `version/0.9`
 
 ## What has been overturned
 
-Nothing has been refuted yet.
+- [C-0022](claims/C-0022.md) · withdrawn · More readings after the drive cut do not help: at 2 percent noise 64 readings separate R 0.9 from 1.1 worse than 10
 
 ## What stands
 
-22 claims stand: 3 assumed, 1 reported, 18 computed.
+23 claims stand: 3 assumed, 1 reported, 19 computed.
 
 No claim is derived yet.
 
@@ -54,13 +54,14 @@ No claim is derived yet.
 - [C-0019](claims/C-0019.md) · computation, computed · The donor-independent component of C-0018 does not lie at the background of fresh wells.
 - [C-0020](claims/C-0020.md) · computation, computed · On the 864 FR2 transfers per arm that have a pre-feed reading (generations 1 to 9), the mixture of a donor-tracking and a donor-independent share still beats a heavy-tailed regression with covariate-dependent scale by more than 10 in BIC w…
 - [C-0021](claims/C-0021.md) · computation, computed · With all five designs, a window of 12 lifetimes, the saturating fitted model and 1,000 replicates per condition, the share of replicates on the correct side of one (R = 0.9 / R = 1.1) is: | Readings | noise 0.10 | noise 0.05 | noise 0.02 |…
-- [C-0022](claims/C-0022.md) · computation, computed · In the same grid more readings do not raise the share on the correct side, and at 2 percent noise they lower it: 0.882 with 10 readings, 0.835 with 20, 0.824 with 40 and 0.802 with 64 at R = 1.1.
+- [C-0023](claims/C-0023.md) · computation, computed · With all five designs, a window of 12 lifetimes, the saturating fitted model, 2 percent measurement noise and 1,000 replicates per condition, a fit with 1,000 Nelder–Mead iterations and five starts places R = 0.9 and R = 1.1 on the correct…
+- [C-0024](claims/C-0024.md) · computation, computed · On the same simulated data (10 readings, 2 percent noise, window of 12 lifetimes, seed 7000, 1,000 replicates), the share of replicates on the correct side of one depends on the optimiser's budget: | Iterations, starts | R = 0.9 | R = 1.1…
 
 ## What is open, and who has to move it
 
 | Needs | Open |
 | --- | --- |
-| data (the project can do these unaided) | Q-0003 Which natural setting can carry the five measurements on one and the same unit?<br>Q-0004 In a graded series from sterile brine to biofilm, does an additive production term or the multiplicative rate model of recurrent-abiogenesis fit better?<br>Q-0010 Does a single-vesicle record of the FR2 transfers show which vesicles carry the donor's state and which do not?<br>Q-0011 Why do more readings at low noise lower the share on the correct side: the optimiser's iteration cap, or the model? |
+| data (the project can do these unaided) | Q-0003 Which natural setting can carry the five measurements on one and the same unit?<br>Q-0004 In a graded series from sterile brine to biofilm, does an additive production term or the multiplicative rate model of recurrent-abiogenesis fit better?<br>Q-0010 Does a single-vesicle record of the FR2 transfers show which vesicles carry the donor's state and which do not?<br>Q-0012 With a converged optimiser, do the earlier fit studies stand: can the five designed measurements separate R 0.9 from 1.1 at 10 percent noise after all?<br>Q-0013 Does the spark function, founders times the probability of establishment, predict where and when lineages that keep themselves are founded? |
 | laboratory | Q-0010 Does a single-vesicle record of the FR2 transfers show which vesicles carry the donor's state and which do not? |
 | field | Q-0003 Which natural setting can carry the five measurements on one and the same unit? |
 
@@ -68,13 +69,13 @@ No claim is derived yet.
 
 | Version | Released | Iteration | Question | Decision | Formulation changed | Cut | Tag | Release |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| 0.8.0 | 2026-12-07 | [I-0008](iterations/I-0008.md) | Q-0011 Why do more readings at low noise lower the share on the correct side: the optimiser's iteration cap, or the model? | By the rule fixed before the run, C-0022 is withdrawn as an artefact of the method. | no | for | [v0.8.0](https://github.com/clickbytes/FORMULA-OF-LIFE/tree/v0.8.0) | [notes](https://github.com/clickbytes/FORMULA-OF-LIFE/releases/tag/v0.8.0) |
 | 0.7.0 | 2026-12-07 | [I-0007](iterations/I-0007.md) | Q-0007 Which added observable separates R just below one from just above it: more readings per window, lower noise, the age distribution of the stock, or replicate settings? | C-0021 and C-0022 recorded as computed. | yes | neutral | [v0.7.0](https://github.com/clickbytes/FORMULA-OF-LIFE/tree/v0.7.0) | [notes](https://github.com/clickbytes/FORMULA-OF-LIFE/releases/tag/v0.7.0) |
 | 0.6.0 | 2026-12-07 | [I-0006](iterations/I-0006.md) | Q-0009 What sets the share of FR2 transfers that lose donor dependence: transfer volume, pre-feed reading, plate position or generation? | C-0020 recorded as computed. | no | neutral | [v0.6.0](https://github.com/clickbytes/FORMULA-OF-LIFE/tree/v0.6.0) | [notes](https://github.com/clickbytes/FORMULA-OF-LIFE/releases/tag/v0.6.0) |
 | 0.5.0 | 2026-12-07 | [I-0005](iterations/I-0005.md) | Q-0008 Do the Project LIFE vesicle data show the copy-number signature of compositional fidelity? | C-0018 is recorded as computed under the pre-registered rule. | no | neutral | [v0.5.0](https://github.com/clickbytes/FORMULA-OF-LIFE/tree/v0.5.0) | [notes](https://github.com/clickbytes/FORMULA-OF-LIFE/releases/tag/v0.5.0) |
 | 0.4.0 | 2026-12-07 | [I-0004](iterations/I-0004.md) | Q-0005 What is the observable counterpart of the fidelity q in systems that inherit composition rather than sequence? | C-0014 and C-0015 recorded as computed, C-0016 and C-0017 as exploratory computations. | yes | for | [v0.4.0](https://github.com/clickbytes/FORMULA-OF-LIFE/tree/v0.4.0) | [notes](https://github.com/clickbytes/FORMULA-OF-LIFE/releases/tag/v0.4.0) |
-| 0.3.0 | 2026-12-07 | [I-0003](iterations/I-0003.md) | Q-0006 Does a longer window after the drive cut, or another observable, separate R just below one from just above it? | C-0013 recorded as computed. | no | against | [v0.3.0](https://github.com/clickbytes/FORMULA-OF-LIFE/tree/v0.3.0) | [notes](https://github.com/clickbytes/FORMULA-OF-LIFE/releases/tag/v0.3.0) |
 
-The 5 newest of 7. All of them: [VERSIONS.md](VERSIONS.md).
+The 5 newest of 8. All of them: [VERSIONS.md](VERSIONS.md).
 
 ## What to read
 

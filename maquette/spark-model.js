@@ -1,0 +1,219 @@
+// FORMULA-OF-LIFE: the model behind the 3D scene. No DOM; runs in a browser (window.SPARK) and in node (require).
+//
+// 64 microsites on an 8 x 8 grid. Each runs the test model of I-0001 with the saturation of I-0002, as discrete units:
+//   pool    : supplied at rate J while the drive is on; decays with lifetime tauP; assembles into a heritable unit at
+//             rate u while the drive is on. Such a unit is a founder made on the site ("own").
+//   unit    : decays with lifetime tau(t); makes a new unit at rate r(t) * g, g = max(0, 1 - (units + copies) / K);
+//             the new unit is heritable with probability q(t), otherwise an error copy (not heritable).
+//   R(t)    = r(t) * q(t) * tau(t) per site. Sites differ by a fixed log10 R drawn once; a scenario moves all sites
+//             together by changing one factor in time.
+//   influx  : old units arriving from outside at rate I until closure ("seeded").
+//   exchange: a unit moves to a random neighbouring site at rate mig until closure ("caught").
+// Lineages: a founder (own, caught or seeded) starts a lineage on its site with generation 0; each unit it makes has
+// its parent's generation plus one. A lineage that reaches `gspark` generations made on the site is called
+// established; the moment a site with no established lineage gets one is an ignition, and an ignition by an own
+// founder is a spark. A site whose established lineages all die out goes dark ("out").
+// The criterion is a definition for display: lineages on sites with R <= 1 can reach it by chance, and the drive cut
+// with closure is the test of what keeps itself.
+(function (root) {
+  "use strict";
+  const G = 8, NS = G * G;
+
+  function mulberry32(a) {
+    return function () {
+      a |= 0; a = (a + 0x6D2B79F5) | 0;
+      let t = Math.imul(a ^ (a >>> 15), 1 | a);
+      t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+      return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+    };
+  }
+  function normal(rng) {
+    const u = Math.max(rng(), 1e-12), v = rng();
+    return Math.sqrt(-2 * Math.log(u)) * Math.cos(2 * Math.PI * v);
+  }
+  function poisson(rng, mean) {
+    if (mean <= 0) return 0;
+    const L = Math.exp(-mean);
+    let k = 0, p = 1;
+    do { k++; p *= rng(); } while (p > L);
+    return k - 1;
+  }
+  const smooth = (t, a, b) => { const x = Math.min(1, Math.max(0, (t - a) / (b - a))); return x * x * (3 - 2 * x); };
+  const fidelity = (m, k) => Math.pow(1 - Math.pow(2, -m), k);
+
+  // Each scenario changes one factor of R in time; at its end conditions are the reference ones (for the cycles, the
+  // reference is the dry peak). Times are in lifetimes tau: conditions improve from 2 tau to 14 tau.
+  const T1 = 2, T2 = 14, PERIOD = 3;
+  const SCENARIOS = {
+    drying: {
+      title: "Drying pool",
+      factor: "r",
+      note: "Water evaporates: the volume falls eightfold between 2 and 14 lifetimes, and the concentration, so the rate r, rises with it. The sites differ by a fixed log R; the drying moves all of them up together.",
+      at: (t, p) => { const V = 1 - 0.875 * smooth(t, T1 * p.tau, T2 * p.tau); return { fr: 0.125 / V, ftau: 1, m: null }; },
+    },
+    cycles: {
+      title: "Wet–dry cycles",
+      factor: "r",
+      note: "The rate r rises in each dry phase and falls in each wet one, with a period of three lifetimes. A lineage founded in a dry phase must outlast the next wet phase. What decides whether it keeps itself is R averaged over a cycle, R̄, not R at one moment.",
+      at: (t, p) => ({ fr: Math.pow(10, -0.45 + 0.45 * Math.sin(2 * Math.PI * t / (PERIOD * p.tau) - Math.PI / 2)), ftau: 1, m: null }),
+      period: (p) => PERIOD * p.tau,
+    },
+    mineral: {
+      title: "Mineral protection",
+      factor: "τ",
+      note: "Units bind to a mineral surface and break down more slowly: the lifetime τ grows about sevenfold between 2 and 14 lifetimes. A longer life means more offspring per unit.",
+      at: (t, p) => ({ fr: 1, ftau: Math.pow(10, -0.824 * (1 - smooth(t, T1 * p.tau, T2 * p.tau))), m: null }),
+    },
+    copies: {
+      title: "More copies per compartment",
+      factor: "q",
+      note: "Compartments carry more copies of each essential kind, from one to m between 2 and 14 lifetimes, so a new unit more often gets all k kinds: q = (1 − 2⁻ᵐ)ᵏ (D-0005) rises in steps.",
+      at: (t, p) => ({ fr: 1, ftau: 1, m: 1 + Math.round((p.m - 1) * smooth(t, T1 * p.tau, T2 * p.tau)) }),
+    },
+    fixed: {
+      title: "Fixed conditions",
+      factor: "none",
+      note: "Nothing changes in time: every site has its R from the start. Sparks come only from chance founders on sites already above one.",
+      at: () => ({ fr: 1, ftau: 1, m: null }),
+    },
+  };
+
+  function conditions(p, t) {
+    const c = SCENARIOS[p.scenario].at(t, p);
+    const m = c.m === null ? p.m : c.m;
+    const q = fidelity(m, p.k), qRef = fidelity(p.m, p.k);
+    return { fr: c.fr, ftau: c.ftau, m, q, shift: Math.log10(c.fr * c.ftau * q / qRef) };
+  }
+
+  // The shift of log10 R that decides persistence: for periodic conditions, R averaged over one period (the growth
+  // rate of a lineage is linear in r, so the arithmetic mean of R over a cycle sets it); otherwise R now.
+  function effectiveShift(p, t) {
+    const sc = SCENARIOS[p.scenario];
+    if (!sc.period) return conditions(p, t).shift;
+    const P = sc.period(p), n = 60;
+    let s = 0;
+    for (let i = 0; i < n; i++) s += Math.pow(10, conditions(p, (i + 0.5) * P / n).shift);
+    return Math.log10(s / n);
+  }
+
+  function neighbours(si) {
+    const x = si % G, y = Math.floor(si / G), out = [];
+    if (x > 0) out.push(si - 1);
+    if (x < G - 1) out.push(si + 1);
+    if (y > 0) out.push(si - G);
+    if (y < G - 1) out.push(si + G);
+    return out;
+  }
+
+  // Snapshot record of a unit or copy:
+  // 0 site, 1 type (1 unit, 2 copy), 2 birth, 3 id, 4 parent id (-1 none), 5 origin (0 own, 1 caught, 2 seeded),
+  // 6 generation on its site, 7 in an established lineage (0/1), 8 time of its last move (-1 none), 9 site it came from
+  const REC = 10;
+
+  function simulate(p) {
+    const rng = mulberry32(p.seed);
+    const qRef = fidelity(p.m, p.k);
+    const sites = [];
+    for (let s = 0; s < NS; s++) {
+      const z = normal(rng), base = p.meanLogR + p.spread * z;
+      sites.push({ z, base, rRef: Math.pow(10, base) / (qRef * p.tau), pool: 0, parts: [], est: new Map(), alive: 0, nb: neighbours(s) });
+    }
+    let nextId = 1;
+    const snaps = [], events = [];
+    const steps = Math.round(p.tEnd / p.dt), every = Math.round(p.snap / p.dt);
+    const pk = (rate) => 1 - Math.exp(-rate * p.dt);
+    const pPoolDie = pk(1 / p.tauP), pAsm = pk(p.u), pMig = pk(p.mig);
+
+    function snapshot(t, c) {
+      let n = 0;
+      for (const s of sites) n += s.parts.length;
+      const a = new Float32Array(n * REC), pool = new Uint8Array(NS), lit = new Int8Array(NS).fill(-1);
+      let i = 0;
+      sites.forEach((s, si) => {
+        pool[si] = Math.min(255, s.pool);
+        for (const u of s.parts) {
+          const est = u.type === 1 && s.est.has(u.root) ? 1 : 0;
+          if (est && (lit[si] < 0 || u.origin < lit[si])) lit[si] = u.origin;
+          a.set([si, u.type, u.birth, u.id, u.parent, u.origin, u.gen, est, u.moved, u.from], i);
+          i += REC;
+        }
+      });
+      return { t, a, n, pool, lit, shift: c.shift, eff: effectiveShift(p, t), m: c.m, q: c.q, fr: c.fr, ftau: c.ftau };
+    }
+
+    for (let step = 0; step <= steps; step++) {
+      const t = step * p.dt;
+      const c = conditions(p, t);
+      if (step % every === 0) snaps.push(snapshot(t, c));
+      const drive = p.cut === null || t < p.cut, open = p.close === null || t < p.close;
+      const pDie = pk(1 / (p.tau * c.ftau));
+      const migrants = [];
+      sites.forEach((s, si) => {
+        let full = 0;
+        for (const u of s.parts) full++;
+        const g = Math.max(0, 1 - full / p.K);
+        const pBirth = pk(s.rRef * c.fr * g);
+        // pool
+        let pool = s.pool, made = 0;
+        for (let i = 0; i < s.pool; i++) {
+          if (rng() < pPoolDie) { pool--; continue; }
+          if (drive && rng() < pAsm) { pool--; made++; }
+        }
+        if (drive) pool += poisson(rng, p.J * p.dt);
+        s.pool = pool;
+        // units and copies
+        const keep = [], born = [], newly = new Map();
+        for (const u of s.parts) {
+          if (rng() < pDie) continue;
+          if (u.type === 1) {
+            if (open && pMig > 0 && rng() < pMig) { migrants.push([si, u]); continue; }
+            if (rng() < pBirth) {
+              const heritable = rng() < c.q;
+              const child = { id: nextId++, type: heritable ? 1 : 2, birth: t, parent: u.id, origin: u.origin, root: heritable ? u.root : -1,
+                gen: u.gen + 1, moved: -1, from: -1 };
+              born.push(child);
+              if (heritable && child.gen >= p.gspark && !s.est.has(u.root)) newly.set(u.root, u.origin);
+            }
+          }
+          keep.push(u);
+        }
+        for (; made > 0; made--) { const id = nextId++; born.push({ id, type: 1, birth: t, parent: -1, origin: 0, root: id, gen: 0, moved: -1, from: -1 }); }
+        if (open) for (let n = poisson(rng, p.I * p.dt); n > 0; n--) {
+          const id = nextId++;
+          born.push({ id, type: 1, birth: t - 20 - 60 * rng(), parent: -1, origin: 2, root: id, gen: 0, moved: -1, from: -1 });
+        }
+        s.parts = keep.concat(born);
+        let firstKind = -1;
+        for (const [r, o] of newly) { s.est.set(r, o); if (firstKind < 0 || o < firstKind) firstKind = o; }
+        // lineage bookkeeping: count units of established lineages; ignition and going out are changes of that count
+        let alive = 0;
+        for (const u of s.parts) if (u.type === 1 && s.est.has(u.root)) alive++;
+        if (s.alive === 0 && alive > 0) events.push({ t, site: si, kind: ["own", "caught", "seeded"][firstKind] });
+        if (s.alive > 0 && alive === 0) events.push({ t, site: si, kind: "out" });
+        s.alive = alive;
+        if (s.est.size > 64) for (const r of s.est.keys()) { if (!s.parts.some((u) => u.root === r)) s.est.delete(r); }
+      });
+      for (const [from, u] of migrants) {
+        const nb = sites[from].nb, to = nb[Math.floor(rng() * nb.length)];
+        Object.assign(u, { origin: 1, root: u.id, gen: 0, moved: t, from });
+        sites[to].parts.push(u);
+      }
+    }
+    return { sites, snaps, events, qRef, REC, G, NS };
+  }
+
+  // Defaults: the model's values come from the generated data file (I-0001, capacity K of I-0002); the rest are
+  // display choices, stated as such in the scene.
+  function defaults(F) {
+    const T0 = F.model.true;
+    return {
+      scenario: "drying", seed: 20261207, meanLogR: 0.1, spread: 0.3, k: 5, m: 6, K: F.model.k_true,
+      J: T0.J, u: 0.03, I: 0, mig: 0.01, gspark: 10, tau: T0.tau, tauP: T0.tauP,
+      cut: 20 * T0.tau, close: 20 * T0.tau, tEnd: 30 * T0.tau, dt: 0.1, snap: 1,
+    };
+  }
+
+  const api = { simulate, conditions, effectiveShift, defaults, fidelity, SCENARIOS, REC, G, NS };
+  if (typeof module !== "undefined" && module.exports) module.exports = api;
+  else root.SPARK = api;
+})(this);

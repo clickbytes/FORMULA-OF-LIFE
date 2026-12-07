@@ -1,5 +1,7 @@
 """The maquette reads every number from maquette/data.js, which must be what analysis/maquette_data.py produces."""
+import json
 import pathlib
+import shutil
 import subprocess
 import sys
 import unittest
@@ -13,6 +15,81 @@ class Maquette(unittest.TestCase):
         saved = DATA.read_text(encoding="utf-8")
         subprocess.run([sys.executable, "-I", str(ROOT / "analysis" / "maquette_data.py")], check=True, capture_output=True)
         self.assertEqual(saved, DATA.read_text(encoding="utf-8"), "run python analysis/maquette_data.py and commit maquette/data.js")
+
+    def test_scene_loads_data_then_model_then_its_script(self):
+        html = (ROOT / "maquette" / "scene.html").read_text(encoding="utf-8")
+        self.assertLess(html.index('src="data.js"'), html.index('src="spark-model.js"'))
+        self.assertLess(html.index('src="spark-model.js"'), html.index('src="scene.js"'))
+
+    def test_scene_defaults_come_from_data(self):
+        data = DATA.read_text(encoding="utf-8")
+        self.assertIn('"k_true": 40.0', data)
+        js = (ROOT / "maquette" / "spark-model.js").read_text(encoding="utf-8")
+        for name in ("F.model.k_true", "T0.tau", "T0.tauP", "T0.J"):
+            self.assertIn(name, js)
+
+
+NODE = shutil.which("node")
+RUN = r"""
+const M = require(process.argv[1]);
+const F = JSON.parse(require("fs").readFileSync(0, "utf8"));
+const out = {};
+for (const scenario of Object.keys(M.SCENARIOS)) {
+  const p = Object.assign(M.defaults(F), { scenario });
+  const r = M.simulate(p);
+  const recs = (s) => Array.from({ length: s.n }, (_, i) => Array.from(s.a.slice(i * M.REC, (i + 1) * M.REC)));
+  let ownFoundedAfterCut = 0, movedAfterClose = 0, seeded = 0;
+  for (const s of r.snaps) for (const u of recs(s)) {
+    if (u[1] === 1 && u[5] === 0 && u[6] === 0 && u[4] === -1 && u[2] > p.cut + 1e-6) ownFoundedAfterCut++;
+    if (u[8] > p.close + 1e-6) movedAfterClose++;
+    if (u[5] === 2) seeded++;
+  }
+  const last = r.snaps[r.snaps.length - 1];
+  const eff = M.effectiveShift(p, p.tEnd);
+  const litFarBelow = [...last.lit].filter((k, i) => k >= 0 && r.sites[i].base + eff < Math.log10(0.9)).length;
+  const ign = r.events.filter((e) => e.kind !== "out");
+  out[scenario] = {
+    unitsAtStart: recs(r.snaps[0]).filter((u) => u[1] === 1).length, ownFoundedAfterCut, movedAfterClose, seeded,
+    ignitions: ign.length, litAtEnd: [...last.lit].filter((k) => k >= 0).length, litFarBelow,
+  };
+}
+console.log(JSON.stringify(out));
+"""
+
+
+@unittest.skipUnless(NODE, "node is not installed")
+class SparkModel(unittest.TestCase):
+    """What the 3D scene's model must do in every scenario, with its defaults and fixed seed."""
+
+    @classmethod
+    def setUpClass(cls):
+        text = DATA.read_text(encoding="utf-8")
+        fol = text[text.index("{"):text.rindex("}") + 1]
+        done = subprocess.run([NODE, "-e", RUN, str(ROOT / "maquette" / "spark-model.js")], input=fol, capture_output=True,
+                              text=True, encoding="utf-8", check=True)
+        cls.runs = json.loads(done.stdout)
+
+    def test_every_scenario_ran(self):
+        self.assertEqual(set(self.runs), {"drying", "cycles", "mineral", "copies", "fixed"})
+
+    def test_starts_without_heritable_units(self):
+        for name, r in self.runs.items():
+            self.assertEqual(r["unitsAtStart"], 0, name)
+
+    def test_no_unit_from_outside_without_influx(self):
+        for name, r in self.runs.items():
+            self.assertEqual(r["seeded"], 0, name)
+
+    def test_the_cut_stops_founding_and_the_closure_stops_exchange(self):
+        for name, r in self.runs.items():
+            self.assertEqual(r["ownFoundedAfterCut"], 0, name)
+            self.assertEqual(r["movedAfterClose"], 0, name)
+
+    def test_something_ignites_and_what_remains_is_not_far_below_one(self):
+        for name, r in self.runs.items():
+            self.assertGreater(r["ignitions"], 0, name)
+            self.assertGreater(r["litAtEnd"], 0, name)
+            self.assertEqual(r["litFarBelow"], 0, name)
 
     def test_page_loads_data_before_app(self):
         html = (ROOT / "maquette" / "index.html").read_text(encoding="utf-8")

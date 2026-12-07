@@ -1,6 +1,6 @@
 # FORMULA-OF-LIFE: the hypothesis
 
-**Version:** 0.7.0
+**Version:** 0.8.0
 
 **Status:** a research programme, not a confirmed theory. Unpublished and not peer reviewed.
 
@@ -34,7 +34,8 @@ Written on 2026-12-06, before any measurement of a natural setting (D-0002):
 
 ## What remains
 
-1. Q-0011: whether the fall of the share with more readings is the optimiser. It needs only computation and could change the measurement plan.
-2. Q-0010: single vesicles in a transfer, to read the FR2 split directly. It needs laboratory data.
-3. Q-0003: which natural setting can carry the measurements on one unit, now at a stated precision (at most 5 percent, better 2).
-4. Q-0004: additive or multiplicative production, on a graded series.
+1. Q-0013: the spark function, founders times the probability of establishment, as the term that says when an origin happens. It needs only computation and could add a second part to the formulation.
+2. Q-0012: the studies that narrowed the falsifier, rerun with a converged fit. It needs only computation; its grid is running.
+3. Q-0010: single vesicles in a transfer, to read the FR2 split directly. It needs laboratory data.
+4. Q-0003: which natural setting can carry the measurements on one unit, now at a stated precision (at most 5 percent, better 2).
+5. Q-0004: additive or multiplicative production, on a graded series.
