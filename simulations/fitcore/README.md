@@ -36,5 +36,6 @@ On this machine (16 threads), the four conditions of 100 replicates each take 1.
 ## Limits
 
 - Model and optimiser are copied from the Python study. A mistake in one is a mistake in both, and the reference test catches only a difference between them.
+- `--iters N` and `--starts N` set the optimiser's budget: Nelder–Mead iterations per start (default 220) and starts per replicate (default 3).
 - `--times N` sets the number of readings after the drive cut (1 to 64, default 10) and `--noise S` the relative measurement noise (default 0.10). The defaults reproduce I-0002 and I-0003.
 - The window `--window` is a free argument. Q-0006 asks which length separates R just below one from just above it.

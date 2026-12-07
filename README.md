@@ -11,7 +11,7 @@ The full formulation, with what is assumed and what would refute it, is in [`HYP
 
 ## State
 
-**Version 0.7.0**, released 2026-12-07.
+**Version 0.8.0**, in progress, draft: this is not a release. The last released version is 0.7.0, on 2026-12-07.
 
 ## What is happening now
 
@@ -19,9 +19,10 @@ The full formulation, with what is assumed and what would refute it, is in [`HYP
   - Question: [Q-0007](questions/Q-0007.md) Which added observable separates R just below one from just above it: more readings per window, lower noise, the age distribution of the stock, or replicate settings?
   - Decision: C-0021 and C-0022 recorded as computed.
   - Direction of its changes: neutral
-- Recommended next: [Q-0011](questions/Q-0011.md) Why do more readings at low noise lower the share on the correct side: the optimiser's iteration cap, or the model?
-  - Needs: data
-  - To be worked on the branch `version/0.8`
+- Under way: [I-0008](iterations/I-0008.md) Is the fall of the share with more readings an artefact of the optimiser's budget? · running · on the branch `version/0.8`
+- Recommended next: [Q-0010](questions/Q-0010.md) Does a single-vesicle record of the FR2 transfers show which vesicles carry the donor's state and which do not?
+  - Needs: data, laboratory
+  - To be worked on the branch `version/0.9`
 
 ## What has been overturned
 
