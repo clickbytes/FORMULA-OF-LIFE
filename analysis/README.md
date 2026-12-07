@@ -30,6 +30,7 @@ One table row per calculation, with these columns: the claim, the script, its in
 | C-0020 | `analysis/q0009/covariates.py` | `data/fr2/fr2.csv` | `python analysis/q0009/covariates.py` (about 2 minutes) | writes `analysis/q0009/results.json`; `tests/test_q0009.py` checks it |
 | C-0021, C-0022 | `simulations/fitcore` (compiled) | none: synthetic values | for N in 10 20 40 64, S in 0.10 0.05 0.02: `fitcore --reps 1000 --sat 1 --window 120 --times N --noise S --seed 7000 --out analysis/q0007/nN_sS.json` (about a minute each) | `tests/test_q0007.py` checks the saved files |
 | none (the maquette) | `analysis/maquette_data.py` | `analysis/results/*`, `data/beta_classification.json`, the constants of `analysis/identifiability.py` | `python analysis/maquette_data.py` | regenerates `maquette/data.js`; `tests/test_maquette.py` compares it. Open `maquette/index.html` in a browser; it needs no server and no network |
+| none (the 3D scene) | `maquette/scene.js` (in the browser) | `maquette/data.js` for the model's defaults (I-0001 values, capacity K of I-0002); its own sliders for the rest | open `maquette/scene.html`; a deep link such as `scene.html#t=90&cut=30&close=30` opens a given moment | an agent-based run of the I-0001 test model with saturation on 64 microsites, fixed seed; `tests/test_maquette.py` checks that its defaults come from the data file. It illustrates the model and changes the status of no claim |
 
 
 ## Simulations

@@ -9,9 +9,10 @@
 </head>
 <body>
   <header>
-    <p class="kicker">FORMULA-OF-LIFE · maquette of version 0.1</p>
+    <p class="kicker">FORMULA-OF-LIFE · maquette</p>
     <h1>When does organised matter keep itself?</h1>
     <p class="lede">One balance for every kind of organised material: what is present is what was supplied, what arrived already old, and what existing material made, less what was lost. A pattern that cannot make more of itself lasts only while it is supplied. One that can, keeps itself once <b>R = r · q · τ</b> exceeds one.</p>
+    <p class="lede"><a href="scene.html"><b>Open the 3D scene →</b></a> microsites, units coloured by age, a time slider, a drive cut and closure.</p>
     <p class="warn">A maquette of a research hypothesis, unpublished and not peer reviewed. The simulator uses synthetic values; nothing on this page is an observation of nature, and nothing here is a detection of life or of its origin.</p>
   </header>
 
@@ -19,6 +20,8 @@
     <button role="tab" id="tab-sim" aria-controls="view-sim" aria-selected="true">Simulator</button>
     <button role="tab" id="tab-ident" aria-controls="view-ident" aria-selected="false" tabindex="-1">What can be measured</button>
     <button role="tab" id="tab-params" aria-controls="view-params" aria-selected="false" tabindex="-1">How many parameters</button>
+    <button role="tab" id="tab-line" aria-controls="view-line" aria-selected="false" tabindex="-1">Entities and the threshold</button>
+    <button role="tab" id="tab-gen" aria-controls="view-gen" aria-selected="false" tabindex="-1">FR2 genealogy</button>
     <button role="tab" id="tab-eq" aria-controls="view-eq" aria-selected="false" tabindex="-1">The equation</button>
   </nav>
 
@@ -54,6 +57,21 @@
       <ul id="betalist" class="list"></ul>
       <h3>Organisation rungs</h3>
       <ol id="rungs" class="rungs"></ol>
+    </section>
+
+    <section id="view-line" role="tabpanel" aria-labelledby="tab-line" hidden>
+      <h2>The entities of the lab's records, placed against the threshold</h2>
+      <p class="lede">Along the rungs of the carbon road. Where a value of R exists it is placed on the vertical axis (log scale, the threshold at one); where the records hold only a statement, the entity is shown at its rung with what is known. None of these is a measurement of R in nature for pre-life material.</p>
+      <div class="table-wrap"><svg id="linechart" role="img" aria-label="Entities by rung and log R"></svg></div>
+      <ul id="linelist" class="list"></ul>
+    </section>
+
+    <section id="view-gen" role="tabpanel" aria-labelledby="tab-gen" hidden>
+      <h2>FR2 genealogy: which transfers track their donor</h2>
+      <p class="lede">The Project LIFE FR2 vesicle wells, generation 0 to 10, one dot per well, a line from each donor to its recipient. The colour of a line is the probability, under the mixture of I-0005, that the transfer tracks its donor: <span style="color:#e0a43a">orange</span> tracks, <span style="color:#4f8fd6">blue</span> does not. A dot's size is the well's final absorbance.</p>
+      <div class="chips" id="armchips" role="group" aria-label="Arm"></div>
+      <div class="table-wrap"><canvas id="genchart" width="1100" height="520" aria-label="FR2 genealogy"></canvas></div>
+      <p class="note" id="gennote"></p>
     </section>
 
     <section id="view-eq" role="tabpanel" aria-labelledby="tab-eq" hidden>
