@@ -26,7 +26,7 @@ The full formulation, with what is assumed and what would refute it, is in [`HYP
 
 ## What has been overturned
 
-Nothing has been refuted yet.
+- [C-0022](claims/C-0022.md) · withdrawn · More readings after the drive cut do not help: at 2 percent noise 64 readings separate R 0.9 from 1.1 worse than 10
 
 ## What stands
 
@@ -55,13 +55,13 @@ No claim is derived yet.
 - [C-0019](claims/C-0019.md) · computation, computed · The donor-independent component of C-0018 does not lie at the background of fresh wells.
 - [C-0020](claims/C-0020.md) · computation, computed · On the 864 FR2 transfers per arm that have a pre-feed reading (generations 1 to 9), the mixture of a donor-tracking and a donor-independent share still beats a heavy-tailed regression with covariate-dependent scale by more than 10 in BIC w…
 - [C-0021](claims/C-0021.md) · computation, computed · With all five designs, a window of 12 lifetimes, the saturating fitted model and 1,000 replicates per condition, the share of replicates on the correct side of one (R = 0.9 / R = 1.1) is: | Readings | noise 0.10 | noise 0.05 | noise 0.02 |…
-- [C-0022](claims/C-0022.md) · computation, computed · In the same grid more readings do not raise the share on the correct side, and at 2 percent noise they lower it: 0.882 with 10 readings, 0.835 with 20, 0.824 with 40 and 0.802 with 64 at R = 1.1.
+- [C-0023](claims/C-0023.md) · computation, computed · With all five designs, a window of 12 lifetimes, the saturating fitted model, 2 percent measurement noise and 1,000 replicates per condition, a fit with 1,000 Nelder–Mead iterations and five starts places R = 0.9 and R = 1.1 on the correct…
 
 ## What is open, and who has to move it
 
 | Needs | Open |
 | --- | --- |
-| data (the project can do these unaided) | Q-0003 Which natural setting can carry the five measurements on one and the same unit?<br>Q-0004 In a graded series from sterile brine to biofilm, does an additive production term or the multiplicative rate model of recurrent-abiogenesis fit better?<br>Q-0010 Does a single-vesicle record of the FR2 transfers show which vesicles carry the donor's state and which do not?<br>Q-0011 Why do more readings at low noise lower the share on the correct side: the optimiser's iteration cap, or the model? |
+| data (the project can do these unaided) | Q-0003 Which natural setting can carry the five measurements on one and the same unit?<br>Q-0004 In a graded series from sterile brine to biofilm, does an additive production term or the multiplicative rate model of recurrent-abiogenesis fit better?<br>Q-0010 Does a single-vesicle record of the FR2 transfers show which vesicles carry the donor's state and which do not?<br>Q-0011 Why do more readings at low noise lower the share on the correct side: the optimiser's iteration cap, or the model?<br>Q-0012 With a converged optimiser, do the earlier fit studies stand: can the five designed measurements separate R 0.9 from 1.1 at 10 percent noise after all? |
 | laboratory | Q-0010 Does a single-vesicle record of the FR2 transfers show which vesicles carry the donor's state and which do not? |
 | field | Q-0003 Which natural setting can carry the five measurements on one and the same unit? |
 

@@ -28,6 +28,12 @@ Generated from the question records in `questions/`: where the thinking forks, w
 
 **What would close it.** The same grid with a larger budget (for example 2,000 iterations and ten starts). If the share then rises or stays flat with readings, it was the optimiser; if it still falls, it is the model, and the reason has to be found.
 
+## Q-0012 · With a converged optimiser, do the earlier fit studies stand: can the five designed measurements separate R 0.9 from 1.1 at 10 percent noise after all?
+
+**Status:** proposed · **Needs:** data · [record](questions/Q-0012.md)
+
+**What would close it.** Rerun the grids of C-0012 (window 3 lifetimes, 10 percent noise), C-0013 (windows 3 to 24 lifetimes) and C-0021 (noise 10, 5 and 2 percent at 10 readings) with the converged budget of I-0008 and the same seeds, prediction fixed before the runs. The rule of D-0008 then decides: if 10 readings at 10 percent noise reach 80 percent on the correct side at both values, the noise limit goes; if not, the converged shares replace the old ones and the limit is restated.
+
 ## Settled
 
 - [Q-0001](questions/Q-0001.md) · What is the hypothesis, stated so that an observation could refute it? · answered by D-0002

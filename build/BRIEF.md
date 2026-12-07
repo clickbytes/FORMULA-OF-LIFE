@@ -8,8 +8,8 @@ The state of the project in computed numbers, for a reviewer or an agent that st
 
 | | |
 | --- | --- |
-| Claims | 22: 3 assumed, 1 reported, 18 computed |
-| Questions | 4 open or proposed, of 11 |
+| Claims | 23: 3 assumed, 1 reported, 18 computed, 1 withdrawn |
+| Questions | 5 open or proposed, of 12 |
 | Decisions | 8 in force, 0 superseded |
 | Iterations | 8: 1 running, 7 closed |
 | Sources | 7: 7 extract |
@@ -18,7 +18,7 @@ The state of the project in computed numbers, for a reviewer or an agent that st
 
 ## What has been overturned
 
-Nothing yet.
+- [C-0022](../claims/C-0022.md) · withdrawn · More readings after the drive cut do not help: at 2 percent noise 64 readings separate R 0.9 from 1.1 worse than 10
 
 ## What stands
 
@@ -43,7 +43,7 @@ Nothing yet.
 - [C-0019](../claims/C-0019.md) · computation, computed · The donor-independent component of C-0018 does not lie at the background of fresh wells. Generation-0 wells have a median of 0.097 (D) and 0.091 (S). The donor-independent level is 0.441 and 0.512, and the 5th percentile of all recipient readings is 0.252 and…
 - [C-0020](../claims/C-0020.md) · computation, computed · On the 864 FR2 transfers per arm that have a pre-feed reading (generations 1 to 9), the mixture of a donor-tracking and a donor-independent share still beats a heavy-tailed regression with covariate-dependent scale by more than 10 in BIC with each recorded co…
 - [C-0021](../claims/C-0021.md) · computation, computed · With all five designs, a window of 12 lifetimes, the saturating fitted model and 1,000 replicates per condition, the share of replicates on the correct side of one (R = 0.9 / R = 1.1) is: | Readings | noise 0.10 | noise 0.05 | noise 0.02 | | --- | --- | --- |…
-- [C-0022](../claims/C-0022.md) · computation, computed · In the same grid more readings do not raise the share on the correct side, and at 2 percent noise they lower it: 0.882 with 10 readings, 0.835 with 20, 0.824 with 40 and 0.802 with 64 at R = 1.1.
+- [C-0023](../claims/C-0023.md) · computation, computed · With all five designs, a window of 12 lifetimes, the saturating fitted model, 2 percent measurement noise and 1,000 replicates per condition, a fit with 1,000 Nelder–Mead iterations and five starts places R = 0.9 and R = 1.1 on the correct side of one in 96.8…
 
 ## Open questions
 
@@ -53,6 +53,7 @@ Nothing yet.
 | [Q-0004](../questions/Q-0004.md) | In a graded series from sterile brine to biofilm, does an additive production term or the multiplicative rate model of recurrent-abiogenesis fit better? | open | data | A graded series searched with one detector, the appearance rate of new units plotted against biological density with closure and fresh supply subtracted: a rate that rises from zero where p0 is zero favours the additive… |
 | [Q-0010](../questions/Q-0010.md) | Does a single-vesicle record of the FR2 transfers show which vesicles carry the donor's state and which do not? | open | data, laboratory | Imaging or sorting of single vesicles before and after a transfer, with the donor state labelled, and the share of recipient vesicles that keep it compared with (1 − 2^−m)^k at the measured copy number. It needs laborat… |
 | [Q-0011](../questions/Q-0011.md) | Why do more readings at low noise lower the share on the correct side: the optimiser's iteration cap, or the model? | open | data | The same grid with a larger budget (for example 2,000 iterations and ten starts). If the share then rises or stays flat with readings, it was the optimiser; if it still falls, it is the model, and the reason has to be f… |
+| [Q-0012](../questions/Q-0012.md) | With a converged optimiser, do the earlier fit studies stand: can the five designed measurements separate R 0.9 from 1.1 at 10 percent noise after all? | proposed | data | Rerun the grids of C-0012 (window 3 lifetimes, 10 percent noise), C-0013 (windows 3 to 24 lifetimes) and C-0021 (noise 10, 5 and 2 percent at 10 readings) with the converged budget of I-0008 and the same seeds, predicti… |
 
 ## Iterations under way
 
