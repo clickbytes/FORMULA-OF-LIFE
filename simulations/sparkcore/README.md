@@ -24,3 +24,8 @@ SplitMix64 increment (as in `simulations/fitcore`), gives consecutive seeds the 
 sites become dependent, and the sampling error is larger than the binomial one. Found on 2026-12-07 when this engine,
 seeded linearly, missed closed-form results by up to 12 binomial standard errors; with hashed seeds it agrees with the
 closed form, the founder count and the site chain within one.
+
+**What `test_spark` checks, and what it does not.** It compares the share of sites that keep a unit with the site chain
+within one standard error, for the `fixed` scenario with `k = 0` (so q = 1), `K = 30`, three site values and 40,000
+sites. The agreement with the closed form and with the founder count was checked by hand on 2026-12-07 and is not in the
+test; nor are the other scenarios, influx, or any comparison with the JavaScript chain.
