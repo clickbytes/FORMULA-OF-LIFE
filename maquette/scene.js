@@ -16,9 +16,149 @@
   const fmtT = (t) => (Math.round(t * 10) / 10).toString();
 
   /* ---------------- controls ---------------- */
+  const opt = (value, text) => Object.assign(document.createElement("option"), { value, textContent: text });
   const sel = $("scenario");
-  for (const key in M.SCENARIOS) sel.appendChild(Object.assign(document.createElement("option"), { value: key, textContent: M.SCENARIOS[key].title }));
-  sel.addEventListener("change", () => { p.scenario = sel.value; rebuild(); });
+  const og1 = Object.assign(document.createElement("optgroup"), { label: "abstract scenarios: one factor of R in time" });
+  for (const key in M.SCENARIOS) if (key !== "env") og1.appendChild(opt(key, M.SCENARIOS[key].title));
+  const og2 = Object.assign(document.createElement("optgroup"), { label: "environments: physical units, editable" });
+  for (const pr of F.presets || []) og2.appendChild(opt("env:" + pr.id, pr.name));
+  sel.append(og1, og2);
+  sel.addEventListener("change", () => { chooseScenario(sel.value); rebuild(); });
+  function chooseScenario(v) {
+    if (v.startsWith("env:")) {
+      const pr = (F.presets || []).find((x) => x.id === v.slice(4));
+      if (!pr) return;
+      p.scenario = "env"; p.envId = pr.id; p.env = JSON.parse(JSON.stringify(pr));
+      if (pr.branches) { p.env.branch = "B"; p.env.pH = pr.branches.B.pH; }
+    } else if (M.SCENARIOS[v]) { p.scenario = v; p.env = null; p.envId = null; }
+    envEditor();
+  }
+
+  // materials: each sets what was measured, and leaves the rest to the sliders as assumptions
+  const RNA_GROUPS = new Set(["RNA ligase", "RNA polymerase", "RNA network", "nonenzymatic", "reference from life"]);
+  const msel = $("material");
+  msel.appendChild(opt("", "abstract unit: every factor a slider"));
+  const groups = {};
+  for (const m of F.materials || []) (groups[m.group] = groups[m.group] || []).push(m);
+  for (const g in groups) {
+    const og = Object.assign(document.createElement("optgroup"), { label: g });
+    for (const m of groups[g]) og.appendChild(opt(m.id, m.name));
+    msel.appendChild(og);
+  }
+  msel.addEventListener("change", () => { chooseMaterial(msel.value); rebuild(); });
+  let assumedTauDays = 10;
+  const material = () => (F.materials || []).find((m) => m.id === p.material) || null;
+  function chooseMaterial(id) {
+    const mat = (F.materials || []).find((m) => m.id === id) || null;
+    p.material = mat ? mat.id : null;
+    p.qOverride = null; p.tauLaw = "none"; p.ref = { T_C: 25, pH: 7, Mg10: false }; p.tauRefDays = assumedTauDays;
+    if (mat) {
+      if (mat.q.per_copy != null) p.qOverride = mat.q.per_copy;
+      else if (mat.q.per_site != null && mat.length_nt) p.qOverride = Math.pow(mat.q.per_site, mat.length_nt);
+      if (RNA_GROUPS.has(mat.group)) p.tauLaw = "rna";
+      if (mat.tau.half_life_days) {
+        p.tauRefDays = mat.tau.half_life_days / Math.LN2;
+        p.ref = { T_C: mat.tau.T_C, pH: mat.tau.pH, Mg10: (mat.tau.Mg_mM || 0) >= 5 };
+      }
+      if (mat.logR) setParam("meanLogR", mat.logR.value);
+    }
+    msel.value = p.material || "";
+    matCard();
+    envEditor();
+  }
+  const flagClass = (f) => { const x = String(f || "-").trim(); return x === "-" ? "none" : x[0] === "M" ? "m" : x[0] === "I" ? "i" : x[0] === "X" ? "x" : x[0] === "S" ? "s" : ""; };
+  const badge = (f) => Object.assign(document.createElement("span"), { className: "flag " + flagClass(f), textContent: f === "-" ? "not measured" : f });
+  function links(box, urls) {
+    const d = document.createElement("div");
+    d.className = "src";
+    urls.forEach((u, i) => { if (i) d.append(" · "); d.append(Object.assign(document.createElement("a"), { href: u, textContent: u.replace(/^https?:\/\/(www\.)?/, ""), target: "_blank", rel: "noopener" })); });
+    box.append(d);
+  }
+  function fmtDays(d) {
+    if (!isFinite(d)) return "–";
+    if (d < 1 / 24) return `${(d * 1440).toPrecision(2)} min`;
+    if (d < 1) return `${(d * 24).toPrecision(2)} h`;
+    if (d < 365.25) return `${d.toPrecision(3)} d`;
+    const y = d / 365.25;
+    return y < 1e4 ? `${y.toPrecision(3)} yr` : `${y.toExponential(1)} yr`;
+  }
+  function matCard() {
+    const box = $("matcard"), mat = material();
+    box.replaceChildren();
+    if (!mat) { box.textContent = "An abstract unit: R, its spread, q and the lifetime are all set by the sliders, as assumptions."; return; }
+    box.append(Object.assign(document.createElement("h4"), { textContent: mat.name }));
+    if (!/^exponential/.test(mat.form)) box.append(Object.assign(document.createElement("div"), { className: "warnform",
+      textContent: `Kinetic form: ${mat.form}. R = r·q·τ is not the right form for this class; the scene runs it as if it were exponential.` }));
+    const dl = document.createElement("dl");
+    for (const [k, v] of [["r", mat.r], ["q", mat.q], ["τ", mat.tau]]) {
+      const dd = document.createElement("dd");
+      dd.append(document.createTextNode(v.text), badge(v.flag));
+      dl.append(Object.assign(document.createElement("dt"), { textContent: k }), dd);
+    }
+    box.append(dl);
+    const lines = [];
+    lines.push(mat.logR ? `log10 R at its reference conditions: ${mat.logR.value} (${mat.logR.flag}; ${mat.logR.text}).`
+      : "R was not measured for this class: the slider 'mean log10 R' is an assumption.");
+    lines.push(p.qOverride != null ? `The scene uses q = ${p.qOverride.toPrecision(3)} for a whole copy${mat.q.per_copy != null ? "" : " (per-site fidelity to the power of the length: inferred)"}.`
+      : "q of a whole copy is not known: the scene uses the copy-number rule (sliders k and m).");
+    lines.push(mat.tau.half_life_days ? `Reference lifetime ${fmtDays(p.tauRefDays)} (mean; half-life ${mat.tau.half_life_days} d).` : `Lifetime not measured: the scene assumes ${fmtDays(p.tauRefDays)} at the reference conditions.`);
+    lines.push(p.tauLaw === "rna" ? "In an environment, τ moves with the RNA cleavage law (Li & Breaker 1999): extrapolated outside 20–30 °C and pH 6–10." : "No measured law moves τ for this class: the environment leaves it unchanged.");
+    if (mat.note) lines.push(mat.note + ".");
+    for (const l of lines) box.append(Object.assign(document.createElement("div"), { textContent: l }));
+    links(box, mat.sources);
+  }
+  function envEditor() {
+    const box = $("envbox");
+    if (p.scenario !== "env" || !p.env) { box.hidden = true; return; }
+    const e = p.env;
+    box.hidden = false;
+    box.replaceChildren(Object.assign(document.createElement("h4"), { textContent: e.name }));
+    if (e.branches) {
+      const b = document.createElement("div");
+      b.className = "branches";
+      for (const key in e.branches) {
+        const btn = Object.assign(document.createElement("button"), { type: "button", textContent: `branch ${key}: ${e.branches[key].label}` });
+        btn.setAttribute("aria-pressed", String(e.branch === key));
+        btn.addEventListener("click", () => { e.branch = key; e.pH = e.branches[key].pH; envEditor(); schedule(); });
+        b.append(btn);
+      }
+      box.append(b);
+    }
+    const f = document.createElement("div");
+    f.className = "fields";
+    const field = (label, value, step, set, flag) => {
+      const inp = Object.assign(document.createElement("input"), { type: "number", value, step });
+      inp.addEventListener("change", () => { set(+inp.value); schedule(); });
+      f.append(Object.assign(document.createElement("label"), { textContent: label }), inp);
+      if (flag) f.append(Object.assign(document.createElement("small"), { textContent: flag }));
+    };
+    if (e.nonaqueous) f.append(Object.assign(document.createElement("small"), { textContent: "Not aqueous: no production by water-based chemistry (R = 0)." }));
+    else {
+      field(e.cooling ? "temperature at the start, °C" : "temperature, °C", e.T_C, 1, (v) => { e.T_C = v; }, e.flags.T);
+      if (e.cooling) field("temperature at the end, °C", e.cooling.T_end_C, 1, (v) => { e.cooling.T_end_C = v; }, null);
+      if (e.pH !== null) field("pH", e.pH, 0.1, (v) => { e.pH = v; }, e.flags.pH);
+      const mg = Object.assign(document.createElement("input"), { type: "checkbox", checked: Boolean(e.Mg10) });
+      mg.addEventListener("change", () => { e.Mg10 = mg.checked; schedule(); });
+      f.append(Object.assign(document.createElement("label"), { textContent: "Mg2+ 10 mM (speeds RNA cleavage)" }), mg);
+      if (e.cycle) {
+        field("cycle period, days", e.cycle.period_days, 1, (v) => { e.cycle.period_days = Math.max(1, v); }, e.flags.cycle);
+        field("dry fraction of a cycle", e.cycle.dry_fraction, 0.05, (v) => { e.cycle.dry_fraction = Math.min(0.95, Math.max(0, v)); }, null);
+        field("concentration factor when dry (× r)", e.cycle.concentration, 1, (v) => { e.cycle.concentration = Math.max(1, v); }, e.flags.concentration + " · r proportional to concentration is an assumption");
+      }
+      if (e.vent) {
+        field("fraction of time at vents", e.vent.f_hot, 0.005, (v) => { e.vent.f_hot = Math.min(1, Math.max(0, v)); }, e.flags.f_hot);
+        field("vent temperature, °C", e.vent.T_hot_C, 1, (v) => { e.vent.T_hot_C = v; }, null);
+      }
+      if (e.export_per_day !== undefined) field("export by the plume, per day", e.export_per_day, 0.001, (v) => { e.export_per_day = Math.max(0, v); }, e.flags.export);
+      const mat = material();
+      if (!mat || !mat.tau.half_life_days) field("assumed lifetime at 25 °C, pH 7, days", +p.tauRefDays.toPrecision(3), 1, (v) => { assumedTauDays = Math.max(0.001, v); p.tauRefDays = assumedTauDays; }, "not measured for this material");
+    }
+    box.append(f);
+    for (const [k, v] of [["supply", e.supply], ["what limits R", e.limits], ["window", e.window]])
+      box.append(Object.assign(document.createElement("div"), { textContent: `${k}: ${v}` }));
+    links(box, e.sources);
+  }
+  function setParam(key, v) { p[key] = v; if (inputs[key]) { inputs[key][0].value = v; inputs[key][1].textContent = v; } }
 
   const PARAMS = [
     ["meanLogR", "mean log10 R over sites, at the reference conditions", -1, 0.6, 0.01],
@@ -94,7 +234,7 @@
     return 0.5 * (1 + s * y);
   }
   const share = (shift) => (p.spread > 0 ? phi((p.meanLogR + shift) / p.spread) : (p.meanLogR + shift > 0 ? 1 : 0));
-  const periodic = () => Boolean(M.SCENARIOS[p.scenario].period);
+  const periodic = () => { const sc = M.SCENARIOS[p.scenario]; return Boolean(sc.period && sc.period(p)); };
 
   function analyse() {
     const sites = res.sites;
@@ -201,13 +341,15 @@
 
     // readout
     const sc = M.SCENARIOS[p.scenario];
-    const cond = sc.factor === "r" ? `r × ${snap.fr.toFixed(2)}` : sc.factor === "τ" ? `τ × ${snap.ftau.toFixed(2)} (τ = ${(p.tau * snap.ftau).toFixed(1)})`
+    const cond = sc.factor === "env" ? (p.env.nonaqueous ? "not aqueous" : `${snap.T.toFixed(0)} °C · pH ${snap.pH}${p.env.cycle ? (snap.dry ? " · dry" : " · wet") : ""} · τ ${fmtDays(snap.tauDays)}`)
+      : sc.factor === "r" ? `r × ${snap.fr.toFixed(2)}` : sc.factor === "τ" ? `τ × ${snap.ftau.toFixed(2)} (τ = ${(p.tau * snap.ftau).toFixed(1)})`
       : sc.factor === "q" ? `m = ${snap.m}` : "reference";
     const above = res.sites.filter((x) => x.base + snap.eff > 0);
     const estab = above.length ? above.reduce((a, x) => a + (1 - Math.pow(10, -(x.base + snap.eff))), 0) / above.length : 0;
     const rows = [
       ["conditions now", cond],
-      ["fidelity q now = (1 − 2⁻ᵐ)ᵏ", snap.q.toFixed(3)],
+      [p.qOverride != null ? "fidelity q of a whole copy (material)" : "fidelity q now = (1 − 2⁻ᵐ)ᵏ", snap.q.toPrecision(3)],
+      ["log10 R at the reference, mean over sites", `${p.meanLogR.toFixed(2)}${material() && material().logR ? " (" + material().logR.flag + ")" : " (assumed)"}`],
       ["sites with R > 1 now", `${s.above} of ${NS}`],
       ["the formula's share, Φ", `${(100 * s.pred / NS).toFixed(1)} %`],
     ];
@@ -662,14 +804,14 @@
   const slider = $("t");
   function setTime(t) { state.t = Math.max(0, Math.min(p.tEnd, t)); slider.value = state.t; showTime(); }
   function showTime() {
-    $("t-out").textContent = `${fmtT(state.t)}  (${(state.t / p.tau).toFixed(1)} τ)`;
+    $("t-out").textContent = `${fmtT(state.t)}  (${(state.t / p.tau).toFixed(1)} τ${p.scenario === "env" || p.material ? " ≈ " + fmtDays(state.t * p.tauRefDays / 10) : ""})`;
     panel();
     drawTimeline();
     showSite();
     if (gl) { buildFrame(); draw(); }
   }
   function rebuild() {
-    sel.value = p.scenario;
+    sel.value = p.scenario === "env" ? "env:" + p.envId : p.scenario;
     $("scenario-note").textContent = M.SCENARIOS[p.scenario].note;
     slider.max = p.tEnd; slider.step = p.snap;
     res = M.simulate(p);
@@ -707,7 +849,10 @@
   for (const kv of location.hash.slice(1).split("&")) {
     const [k, v] = kv.split("=");
     if (v === undefined) continue;
-    if (k === "scenario" && M.SCENARIOS[v]) p.scenario = v;
+    if (k === "scenario" && M.SCENARIOS[v] && v !== "env") chooseScenario(v);
+    if (k === "env") chooseScenario("env:" + v);
+    if (k === "branch" && p.env && p.env.branches && p.env.branches[v]) { p.env.branch = v; p.env.pH = p.env.branches[v].pH; }
+    if (k === "material") chooseMaterial(v);
     if (k === "t") state.t = +v;
     if (k === "cut") p.cut = v === "none" ? null : +v;
     if (k === "close") p.close = v === "none" ? null : +v;
@@ -716,6 +861,8 @@
     if (k in inputs && v !== "") { p[k] = +v; inputs[k][0].value = p[k]; inputs[k][1].textContent = p[k]; }
   }
   setColour(state.colour);
+  matCard();
+  envEditor();
   slider.value = state.t;
   rebuild();
   window.SCENE = { result: () => res, analysis: () => A, params: p, state };

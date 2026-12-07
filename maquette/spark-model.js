@@ -54,7 +54,7 @@
     cycles: {
       title: "Wet–dry cycles",
       factor: "r",
-      note: "The rate r rises in each dry phase and falls in each wet one, with a period of three lifetimes. A lineage founded in a dry phase must outlast the next wet phase. What decides whether it keeps itself is R averaged over a cycle, R̄, not R at one moment.",
+      note: "The rate r rises in each dry phase and falls in each wet one, with a period of three lifetimes. A lineage founded in a dry phase must outlast the next wet phase. R averaged over a cycle, R̄, decides only when the cycle is short against a unit's lifetime; here it lasts three lifetimes, so the phase at which a founder appears matters as well (Carmona and Gandon 2020).",
       at: (t, p) => ({ fr: Math.pow(10, -0.45 + 0.45 * Math.sin(2 * Math.PI * t / (PERIOD * p.tau) - Math.PI / 2)), ftau: 1, m: null }),
       period: (p) => PERIOD * p.tau,
     },
@@ -70,6 +70,13 @@
       note: "Compartments carry more copies of each essential kind, from one to m between 2 and 14 lifetimes, so a new unit more often gets all k kinds: q = (1 − 2⁻ᵐ)ᵏ (D-0005) rises in steps.",
       at: (t, p) => ({ fr: 1, ftau: 1, m: 1 + Math.round((p.m - 1) * smooth(t, T1 * p.tau, T2 * p.tau)) }),
     },
+    env: {
+      title: "Environment (physical units)",
+      factor: "env",
+      note: "An environment preset in physical units: temperature, pH and their time structure set the lifetime τ through the measured RNA cleavage law (for RNA materials), and drying multiplies the rate r by a concentration factor (an assumption: r first order in substrate). Every value flagged free or model is a default to edit.",
+      at: (t, p) => envAt(t, p),
+      period: (p) => (p.env && p.env.cycle ? p.env.cycle.period_days * 10 / p.tauRefDays : null),
+    },
     fixed: {
       title: "Fixed conditions",
       factor: "none",
@@ -78,18 +85,49 @@
     },
   };
 
+  // ---- environments in physical units ----
+  // Relative RNA cleavage rate under conditions (T in °C, pH, Mg2+ at 10 mM or not), from the law in data.js; only
+  // ratios between two conditions are used, with the cations otherwise held fixed.
+  function rnaRate(law, T, pH, Mg10) {
+    let x = Math.pow(10, law.pH_slope * pH + law.T_slope * T);
+    if (Mg10) x *= Math.max(1, law.Mg.a * Math.pow(0.010, law.Mg.b) * law.Mg.c * Math.pow(law.K_default_M, law.Mg.d));
+    return x;
+  }
+  // The scene's time unit is a tenth of the unit's mean lifetime at its reference conditions (p.tauRefDays).
+  function envAt(t, p) {
+    const e = p.env, days = t * p.tauRefDays / 10;
+    if (e.nonaqueous) return { fr: 0, ftau: 1, m: null, T: e.T_C, pH: null, dry: false, days, tauDays: p.tauRefDays };
+    let T = e.T_C;
+    if (e.cooling) T = e.T_C + (e.cooling.T_end_C - e.T_C) * Math.min(1, t / p.tEnd);
+    const pH = e.pH;
+    let dry = false;
+    if (e.cycle) dry = ((days % e.cycle.period_days) / e.cycle.period_days) >= 1 - e.cycle.dry_fraction;
+    let ftau = 1;
+    if (p.tauLaw === "rna" && p.law) {
+      const ref = rnaRate(p.law, p.ref.T_C, p.ref.pH, p.ref.Mg10);
+      const cold = rnaRate(p.law, T, pH, e.Mg10) / ref;
+      const rel = e.vent ? (1 - e.vent.f_hot) * cold + e.vent.f_hot * rnaRate(p.law, e.vent.T_hot_C, pH, e.Mg10) / ref : cold;
+      ftau = 1 / rel;
+    }
+    if (e.export_per_day > 0) ftau = 1 / (1 / ftau + e.export_per_day * p.tauRefDays);   // plume export as an added loss
+    const fr = dry && e.cycle ? e.cycle.concentration : 1;
+    return { fr, ftau, m: null, T, pH, dry, days, tauDays: p.tauRefDays * ftau };
+  }
+
   function conditions(p, t) {
     const c = SCENARIOS[p.scenario].at(t, p);
     const m = c.m === null ? p.m : c.m;
-    const q = fidelity(m, p.k), qRef = fidelity(p.m, p.k);
-    return { fr: c.fr, ftau: c.ftau, m, q, shift: Math.log10(c.fr * c.ftau * q / qRef) };
+    const q = p.qOverride != null ? p.qOverride : fidelity(m, p.k), qRef = p.qOverride != null ? p.qOverride : fidelity(p.m, p.k);
+    const out = { fr: c.fr, ftau: c.ftau, m, q, shift: c.fr > 0 ? Math.log10(c.fr * c.ftau * q / qRef) : -Infinity };
+    if (c.days !== undefined) Object.assign(out, { T: c.T, pH: c.pH, dry: c.dry, days: c.days, tauDays: c.tauDays });
+    return out;
   }
 
   // The shift of log10 R that decides persistence: for periodic conditions, R averaged over one period (the growth
   // rate of a lineage is linear in r, so the arithmetic mean of R over a cycle sets it); otherwise R now.
   function effectiveShift(p, t) {
     const sc = SCENARIOS[p.scenario];
-    if (!sc.period) return conditions(p, t).shift;
+    if (!sc.period || !sc.period(p)) return conditions(p, t).shift;
     const P = sc.period(p), n = 60;
     let s = 0;
     for (let i = 0; i < n; i++) s += Math.pow(10, conditions(p, (i + 0.5) * P / n).shift);
@@ -120,7 +158,7 @@
 
   function simulate(p) {
     const rng = mulberry32(p.seed);
-    const qRef = fidelity(p.m, p.k);
+    const qRef = p.qOverride != null ? p.qOverride : fidelity(p.m, p.k);
     const sites = siteBases(p, rng).map(({ z, base }, s) =>
       ({ z, base, rRef: Math.pow(10, base) / (qRef * p.tau), pool: 0, parts: [], est: new Map(), alive: 0, nb: neighbours(s) }));
     let nextId = 1;
@@ -143,7 +181,8 @@
           i += REC;
         }
       });
-      return { t, a, n, pool, lit, shift: c.shift, eff: effectiveShift(p, t), m: c.m, q: c.q, fr: c.fr, ftau: c.ftau };
+      return { t, a, n, pool, lit, shift: c.shift, eff: effectiveShift(p, t), m: c.m, q: c.q, fr: c.fr, ftau: c.ftau,
+        T: c.T, pH: c.pH, dry: c.dry, tauDays: c.tauDays };
     }
 
     for (let step = 0; step <= steps; step++) {
@@ -220,7 +259,7 @@
   // Returns arrays on a grid of step h: survival to the end of the run (piT) and for ever (pi), with their sigma and Lambda.
   function sparkTheory(p, base, h) {
     h = h || 0.05;
-    const n = Math.round(p.tEnd / h), rRef = Math.pow(10, base) / (fidelity(p.m, p.k) * p.tau);
+    const n = Math.round(p.tEnd / h), rRef = Math.pow(10, base) / ((p.qOverride != null ? p.qOverride : fidelity(p.m, p.k)) * p.tau);
     const b = new Float64Array(n + 1), d = new Float64Array(n + 1), F = new Float64Array(n + 1);
     let pool = 0;
     for (let i = 0; i <= n; i++) {
@@ -257,10 +296,13 @@
       scenario: "drying", seed: 20261207, meanLogR: 0.1, spread: 0.3, k: 5, m: 6, K: F.model.k_true,
       J: T0.J, u: 0.03, I: 0, mig: 0.01, gspark: 10, tau: T0.tau, tauP: T0.tauP,
       cut: 20 * T0.tau, close: 20 * T0.tau, tEnd: 30 * T0.tau, dt: 0.1, snap: 1,
+      // a material and an environment, when chosen: q of a whole copy, the lifetime at the reference conditions in days,
+      // which law moves the lifetime, the reference conditions, the environment, and the law's parameters
+      qOverride: null, tauRefDays: 10, tauLaw: "none", ref: { T_C: 25, pH: 7, Mg10: false }, env: null, law: F.rnaLaw || null,
     };
   }
 
-  const api = { simulate, siteBases, sparkTheory, conditions, effectiveShift, defaults, fidelity, SCENARIOS, REC, G, NS };
+  const api = { simulate, siteBases, sparkTheory, rnaRate, conditions, effectiveShift, defaults, fidelity, SCENARIOS, REC, G, NS };
   if (typeof module !== "undefined" && module.exports) module.exports = api;
   else root.SPARK = api;
 })(this);

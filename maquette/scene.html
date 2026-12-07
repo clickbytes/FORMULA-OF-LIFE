@@ -17,10 +17,15 @@
 
   <div class="scene-layout">
     <aside class="panel" aria-label="Controls">
-      <label class="scenario" for="scenario">scenario
+      <label class="scenario" for="scenario">scenario or environment
         <select id="scenario"></select>
       </label>
       <p class="scenario-note" id="scenario-note"></p>
+      <div class="envbox" id="envbox" hidden></div>
+      <label class="scenario" for="material">material
+        <select id="material"></select>
+      </label>
+      <div class="matcard" id="matcard"></div>
 
       <div class="lamps" id="lamps" aria-label="Status lamps" aria-live="polite"></div>
 

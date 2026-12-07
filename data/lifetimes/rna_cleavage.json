@@ -1,0 +1,30 @@
+{
+ "about": "Per-linkage cleavage of unpaired RNA (Li & Breaker 1999, as reproduced by Wayment-Steele et al.): k = 1.30e-9 per minute x 10^(0.983 (pH - 6)) x 10^(-0.24 (3.16 - [K+])) x 10^(0.07 (T - 23 °C)); with Mg2+ a factor 69.3 [Mg2+]^0.80 x 3.57 [K+]^-0.419 (molar), parametrised over 5-10 mM Mg2+. The temperature term is exponential, not Arrhenius: hot-end values may be about ten times too short. The model uses only ratios of the law between two conditions, with cations held fixed unless Mg2+ is switched on, and flags every value outside 20-30 °C or pH 6-10 as extrapolated.",
+ "k0_per_min": 1.3e-09,
+ "pH_slope": 0.983,
+ "K_slope": -0.24,
+ "K_ref": 3.16,
+ "T_slope": 0.07,
+ "T_ref_C": 23.0,
+ "Mg": {
+  "a": 69.3,
+  "b": 0.8,
+  "c": 3.57,
+  "d": -0.419,
+  "calibrated_mM": [
+   5,
+   10
+  ]
+ },
+ "K_default_M": 0.14,
+ "check": {
+  "pH": 7,
+  "T_C": 25,
+  "K_M": 0.14,
+  "half_life_years": 410
+ },
+ "sources": [
+  "https://doi.org/10.1021/ja990592p",
+  "https://pmc.ncbi.nlm.nih.gov/articles/PMC7457604/"
+ ]
+}

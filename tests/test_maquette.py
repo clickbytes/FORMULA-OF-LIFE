@@ -34,7 +34,7 @@ RUN = r"""
 const M = require(process.argv[1]);
 const F = JSON.parse(require("fs").readFileSync(0, "utf8"));
 const out = {};
-for (const scenario of Object.keys(M.SCENARIOS)) {
+for (const scenario of Object.keys(M.SCENARIOS).filter((k) => k !== "env")) {   // the environment presets are tested in test_materials
   const p = Object.assign(M.defaults(F), { scenario });
   const r = M.simulate(p);
   const recs = (s) => Array.from({ length: s.n }, (_, i) => Array.from(s.a.slice(i * M.REC, (i + 1) * M.REC)));

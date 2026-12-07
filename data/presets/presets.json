@@ -1,0 +1,296 @@
+{
+ "about": "Environment presets for the model of FORMULA-OF-LIFE, from the research of 2026-12-07 (docs/research/2026-12-07-sources/report.md, 'Ten editable presets'). Each sets temperature, pH and their time structure; every value marked free or model in 'flags' is a default to edit, not a measurement. The E-ring delivery and meteoritic influx are not presets of their own: they are influx, described in the report.",
+ "presets": [
+  {
+   "id": "pond-hot",
+   "name": "Hadean warm pond, hot",
+   "T_C": 65,
+   "T_range": [
+    50,
+    80
+   ],
+   "pH": 7.5,
+   "pH_range": [
+    6.5,
+    9
+   ],
+   "Mg10": false,
+   "cycle": {
+    "period_days": 365,
+    "dry_fraction": 0.5,
+    "concentration": 100
+   },
+   "flags": {
+    "T": "model",
+    "pH": "free; 6.5-9 if carbonate-buffered",
+    "cycle": "model; wet ponds stay 60-100 % full, intermediate ones dry about half a year",
+    "concentration": "free: 1e3-1e6 is needed to reach laboratory concentrations from delivered material"
+   },
+   "supply": "HCN rain-out (continuous, small) plus meteorite pulses (Poisson); adenine up to about 2 ppm after a pulse, lost within 1 to a few cycles",
+   "limits": "τ (hydrolysis) and the lifetime of a pulse",
+   "window": "pond: years; nucleotides days to a few years above 80 °C",
+   "sources": [
+    "https://arxiv.org/abs/1710.00434",
+    "https://doi.org/10.1073/pnas.1916109117"
+   ]
+  },
+  {
+   "id": "pond-temperate",
+   "name": "Hadean pond, temperate",
+   "T_C": 20,
+   "T_range": [
+    5,
+    35
+   ],
+   "pH": 7.5,
+   "pH_range": [
+    6.5,
+    9
+   ],
+   "Mg10": false,
+   "cycle": {
+    "period_days": 365,
+    "dry_fraction": 0.5,
+    "concentration": 100
+   },
+   "flags": {
+    "T": "model",
+    "pH": "free",
+    "cycle": "model",
+    "concentration": "free"
+   },
+   "supply": "as the hot pond",
+   "limits": "r (slow chemistry) against long τ",
+   "window": "nucleotides: thousands to millions of years",
+   "sources": [
+    "https://arxiv.org/abs/1710.00434"
+   ]
+  },
+  {
+   "id": "carbonate-lake",
+   "name": "Carbonate (soda) lake",
+   "T_C": 20,
+   "T_range": [
+    0,
+    35
+   ],
+   "pH": 8.5,
+   "pH_range": [
+    6.5,
+    9
+   ],
+   "Mg10": false,
+   "cycle": {
+    "period_days": 365,
+    "dry_fraction": 0.3,
+    "concentration": 10
+   },
+   "flags": {
+    "T": "ambient, assumed",
+    "pH": "6.5-9 on early Earth (model)",
+    "cycle": "seasonal evaporation and recharge",
+    "concentration": "free"
+   },
+   "supply": "phosphate 5-17 mM (Searles Lake), over 50 mM total P seasonally (Goodenough, Last Chance; measured); atmospheric HCN",
+   "limits": "not phosphate: the concentration factor of organics",
+   "window": "free",
+   "sources": [
+    "https://doi.org/10.1073/pnas.1916109117"
+   ]
+  },
+  {
+   "id": "lost-city",
+   "name": "Lost City-type alkaline vent",
+   "T_C": 70,
+   "T_range": [
+    40,
+    91
+   ],
+   "pH": 10,
+   "pH_range": [
+    9,
+    11
+   ],
+   "Mg10": false,
+   "cycle": null,
+   "flags": {
+    "T": "measured 40-91 °C venting",
+    "pH": "measured 9-11",
+    "cycle": "none: no wet-dry cycles at vents"
+   },
+   "supply": "continuous serpentinisation: H2 below 1 to 15 mmol/kg, CH4 1-2 mmol/kg, formate 36-158 µM",
+   "limits": "τ of RNA: minutes to hours at pH 9-11 and 70-90 °C (extrapolated)",
+   "window": "at least 30,000 years of venting",
+   "sources": [
+    "https://doi.org/10.1126/science.1102556",
+    "https://pmc.ncbi.nlm.nih.gov/articles/PMC5768773"
+   ]
+  },
+  {
+   "id": "enceladus",
+   "name": "Enceladus: vents and cold ocean",
+   "T_C": 0,
+   "T_range": [
+    -2,
+    2
+   ],
+   "pH": 10.6,
+   "pH_range": [
+    10.1,
+    11.6
+   ],
+   "Mg10": false,
+   "cycle": null,
+   "branches": {
+    "A": {
+     "pH": 8.5,
+     "label": "pH about 8.5 (7.95-9.05; Fifer 2022, Glein & Waite 2020)"
+    },
+    "B": {
+     "pH": 10.6,
+     "label": "pH about 10.6 (10.1-11.6; Glein & Truong 2025)"
+    }
+   },
+   "vent": {
+    "T_hot_C": 90,
+    "f_hot": 0.01
+   },
+   "export_per_day": 0,
+   "flags": {
+    "T": "ocean near 0 °C assumed; vents above 90 °C (Hsu 2015, measured plus model)",
+    "pH": "model-only and disputed: two branches",
+    "f_hot": "free: the fraction of time a unit spends at vents is not measured",
+    "export": "free: plume export removes a surface organic film selectively; bulk turnover 1.0-1.6 Gyr"
+   },
+   "supply": "H2 1-5e9 mol/yr; HCN 0.11 % of plume gas; NH3 0.4-1.8 %; phosphate 0.8-21 mM; no amino acid or nucleobase detected",
+   "limits": "chemical power at most about 0.4-5 MW against about 54 GW of heat; τ_eff set by time spent hot",
+   "window": "ocean about 0.1 or about 1 Gyr (disputed)",
+   "sources": [
+    "https://www.doi.org/10.1038/NATURE14262",
+    "https://doi.org/10.3847/PSJ/ac7a9f",
+    "https://arxiv.org/abs/2506.20937",
+    "https://doi.org/10.1126/science.aai8703",
+    "https://arxiv.org/abs/2301.05259",
+    "https://www.nature.com/articles/s41586-023-05987-9",
+    "https://arxiv.org/abs/1801.01567"
+   ]
+  },
+  {
+   "id": "titan-melt",
+   "name": "Titan impact-melt pond (Selk-like)",
+   "T_C": 0,
+   "T_range": [
+    -97,
+    0
+   ],
+   "pH": 11,
+   "pH_range": [
+    10,
+    12
+   ],
+   "Mg10": false,
+   "cycle": null,
+   "cooling": {
+    "T_end_C": -97
+   },
+   "flags": {
+    "T": "model: 273 K cooling to 176 K (NH3-H2O eutectic)",
+    "pH": "alkaline (NH3), value assumed",
+    "cycle": "a single freeze-down"
+   },
+   "supply": "hydrolysis of tholins; continuous haze organics",
+   "limits": "r against the lifetime of the melt",
+   "window": "1e2-1e4 years, up to tens of thousands",
+   "sources": [
+    "https://core.ac.uk/download/215388509.pdf",
+    "https://ntrs.nasa.gov/api/citations/20240003295/downloads/Pearce_et_al_2024.pdf"
+   ]
+  },
+  {
+   "id": "titan-sea",
+   "name": "Titan hydrocarbon sea",
+   "T_C": -179.5,
+   "T_range": [
+    -179.5,
+    -179.5
+   ],
+   "pH": null,
+   "pH_range": null,
+   "Mg10": false,
+   "cycle": null,
+   "nonaqueous": true,
+   "flags": {
+    "T": "measured 93.65 ± 0.25 K",
+    "pH": "not aqueous"
+   },
+   "supply": "haze sedimentation",
+   "limits": "R about 0 for water-based chemistry: the model does not apply",
+   "window": "Gyr",
+   "sources": [
+    "https://doi.org/10.1038/nature04314",
+    "https://www.nature.com/articles/s41550-019-0714-2.pdf"
+   ]
+  },
+  {
+   "id": "europa",
+   "name": "Europa ocean",
+   "T_C": 0,
+   "T_range": [
+    -2,
+    2
+   ],
+   "pH": 8,
+   "pH_range": [
+    6,
+    11
+   ],
+   "Mg10": false,
+   "cycle": null,
+   "flags": {
+    "T": "free, near 0 °C assumed",
+    "pH": "free: not measured",
+    "cycle": "none in bulk"
+   },
+   "supply": "free; NaCl and CO2 seen at the surface only",
+   "limits": "unknown",
+   "window": "Gyr",
+   "sources": [
+    "https://pmc.ncbi.nlm.nih.gov/articles/PMC6561749",
+    "https://ui.adsabs.harvard.edu/abs/2023Sci...381.1305V"
+   ]
+  },
+  {
+   "id": "bennu-brine",
+   "name": "Bennu-like parent-body brine",
+   "T_C": 25,
+   "T_range": [
+    -97,
+    55
+   ],
+   "pH": 10,
+   "pH_range": [
+    9,
+    11
+   ],
+   "Mg10": false,
+   "cycle": {
+    "period_days": 3650,
+    "dry_fraction": 0.5,
+    "concentration": 10
+   },
+   "flags": {
+    "T": "176 K up to about 55 °C",
+    "pH": "alkaline, value assumed",
+    "cycle": "an evaporation sequence, drawn as slow cycles (assumed)",
+    "concentration": "free"
+   },
+   "supply": "in-situ Strecker/HCN chemistry; NH3 13.6 µmol/g rock; glycine 44 nmol/g; all five nucleobases; racemic amino acids",
+   "limits": "unknown",
+   "window": "aqueous alteration below 100 °C, duration free",
+   "sources": [
+    "https://doi.org/10.1038/s41550-024-02472-9",
+    "https://doi.org/10.1038/s41586-024-08495-6"
+   ]
+  }
+ ]
+}
