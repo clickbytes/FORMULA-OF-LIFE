@@ -1,6 +1,6 @@
 # FORMULA-OF-LIFE: the hypothesis
 
-**Version:** 0.5.0
+**Version:** 0.6.0
 
 **Status:** a research programme, not a confirmed theory. Unpublished and not peer reviewed.
 
@@ -34,7 +34,7 @@ Written on 2026-12-06, before any measurement of a natural setting (D-0002):
 
 ## What remains
 
-1. Q-0009: what sets the share of FR2 transfers that lose donor dependence (C-0018, C-0019)? It is the first structure found in measured data, and the covariates are in the FR2 workbook.
-2. Q-0007: which added observable separates R just below one from just above it.
+1. Q-0007: which added observable separates R just below one from just above it. It needs only computation.
+2. Q-0010: single vesicles in a transfer, to read the FR2 split (C-0018, C-0020) directly. It needs laboratory data.
 3. Q-0003: which natural setting can carry the measurements on one unit.
 4. Q-0004: additive or multiplicative production, on a graded series.

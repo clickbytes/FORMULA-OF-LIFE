@@ -2,19 +2,19 @@
 
 # Brief
 
-**Version 0.5.0** · a research programme, not peer reviewed
+**Version 0.6.0** · a research programme, not peer reviewed
 
 The state of the project in computed numbers, for a reviewer or an agent that starts cold. Nothing here is typed by hand.
 
 | | |
 | --- | --- |
-| Claims | 19: 3 assumed, 1 reported, 15 computed |
-| Questions | 4 open or proposed, of 9 |
-| Decisions | 6 in force, 0 superseded |
-| Iterations | 5: 5 closed |
+| Claims | 20: 3 assumed, 1 reported, 16 computed |
+| Questions | 4 open or proposed, of 10 |
+| Decisions | 7 in force, 0 superseded |
+| Iterations | 6: 6 closed |
 | Sources | 7: 7 extract |
 | Open tasks | 0, of which 0 wait for a decision or for someone outside |
-| Changes, by the way each cut | 4 against, 2 for, 4 neutral |
+| Changes, by the way each cut | 4 against, 2 for, 5 neutral |
 
 ## What has been overturned
 
@@ -41,6 +41,7 @@ Nothing yet.
 - [C-0017](../claims/C-0017.md) · computation, computed · With several kinds of unit, the threshold R = 1 becomes the spectral radius of the next-generation matrix K (K[i][j] = new units of kind i made by one unit of kind j over its lifetime): two kinds that only make each other with entries 2.0 and 0.8 give 1.26 al…
 - [C-0018](../claims/C-0018.md) · computation, computed · In the Project LIFE FR2 data (960 donor-to-recipient transfers per arm, generations 1 to 10), the recipient's final absorbance given its donor's is described better by a mixture than by a regression with heavy-tailed noise. In the mixture, a share of 0.726 (a…
 - [C-0019](../claims/C-0019.md) · computation, computed · The donor-independent component of C-0018 does not lie at the background of fresh wells. Generation-0 wells have a median of 0.097 (D) and 0.091 (S). The donor-independent level is 0.441 and 0.512, and the 5th percentile of all recipient readings is 0.252 and…
+- [C-0020](../claims/C-0020.md) · computation, computed · On the 864 FR2 transfers per arm that have a pre-feed reading (generations 1 to 9), the mixture of a donor-tracking and a donor-independent share still beats a heavy-tailed regression with covariate-dependent scale by more than 10 in BIC with each recorded co…
 
 ## Open questions
 
@@ -49,7 +50,7 @@ Nothing yet.
 | [Q-0003](../questions/Q-0003.md) | Which natural setting can carry the five measurements on one and the same unit? | open | data, field | For each candidate, a written measurement plan saying which of the five measurements is possible on one unit and at what cost, or why it is not. |
 | [Q-0004](../questions/Q-0004.md) | In a graded series from sterile brine to biofilm, does an additive production term or the multiplicative rate model of recurrent-abiogenesis fit better? | open | data | A graded series searched with one detector, the appearance rate of new units plotted against biological density with closure and fresh supply subtracted: a rate that rises from zero where p0 is zero favours the additive… |
 | [Q-0007](../questions/Q-0007.md) | Which added observable separates R just below one from just above it: more readings per window, lower noise, the age distribution of the stock, or replicate settings? | open | data | For each candidate, the compiled fit study with that observable added and a prediction fixed first; the first that reaches 80 percent at both values with a cost that a real measurement could meet closes it for, and none… |
-| [Q-0009](../questions/Q-0009.md) | What sets the share of FR2 transfers that lose donor dependence: transfer volume, pre-feed reading, plate position or generation? | open | data | Fit the mixture's membership probability as a function of each covariate available in the FR2 workbook, with a prediction fixed first. A covariate that removes the BIC advantage closes the question one way. None doing s… |
+| [Q-0010](../questions/Q-0010.md) | Does a single-vesicle record of the FR2 transfers show which vesicles carry the donor's state and which do not? | open | data, laboratory | Imaging or sorting of single vesicles before and after a transfer, with the donor state labelled, and the share of recipient vesicles that keep it compared with (1 − 2^−m)^k at the measured copy number. It needs laborat… |
 
 ## Iterations under way
 
@@ -61,7 +62,6 @@ Nothing.
 
 ## Latest released changes
 
-**0.5.0 (2026-12-07)**
+**0.6.0 (2026-12-07)**
 
-- [neutral] First test on measured data (Project LIFE FR2 vesicle wells). A discrete 27 to 37 percent of transfers carry no donor dependence, and a two-component mixture fits better than a heavy-tailed regression by the margin fixed in advance (C-0018). Those readings do not fall to the background of fresh wells (C-0019): they lose the donor's signal, not the state. That is not the all-or-none loss copy-number fidelity predicts for few copies, and many-vesicle wells were not expected to show it (D-0006). The criterion's weakness, a lost level not tied to background, was found after the result and is recorded.
-- [neutral] The CUDA backend of `simulations/fitcore`, run on an RTX 3070 Ti, reproduces the CPU results of I-0003 at 12 lifetimes to six significant digits; it is slower than 16 CPU threads for this double-precision workload.
+- [neutral] No recorded covariate removes the FR2 split into donor-tracking and donor-independent transfers (C-0020); the pre-feed reading comes within two BIC points and halves the donor-independent share. Read as a discrete event of the transfer (D-0007); one prediction failed narrowly (pre-feed was expected to explain it). Whether single vesicles carry the state is Q-0010.
