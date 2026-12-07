@@ -21,6 +21,8 @@
       t.tabIndex = on ? 0 : -1;
       $(t.getAttribute("aria-controls")).hidden = !on;
     });
+    document.body.classList.toggle("app-mode", id === "tab-scene");   // the scene fills the window
+    if (window.FW) FW.emit("tab", id);
   }
   tabs.forEach((t, i) => {
     t.addEventListener("click", () => show(t.id));
@@ -33,9 +35,9 @@
     });
   });
 
-  // a link such as index.html#gen opens that tab
-  const wanted = location.hash.slice(1);
-  if (wanted && $("tab-" + wanted)) show("tab-" + wanted);
+  // a link such as index.html#view=gen (or the older index.html#gen) opens that tab
+  const wanted = window.FW ? FW.hashParams().view : location.hash.slice(1);
+  show(wanted && $("tab-" + wanted) ? "tab-" + wanted : tabs[0].id);
 
   /* ---------- simulator: the test model of I-0001 ---------- */
   const T = F.model.true;

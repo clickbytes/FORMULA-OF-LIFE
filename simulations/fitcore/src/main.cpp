@@ -28,6 +28,7 @@ int main(int argc, char** argv) {
         else if (!strcmp(argv[i], "--noise")) c.noise = atof(argv[i + 1]);
         else if (!strcmp(argv[i], "--iters")) c.iters = atoi(argv[i + 1]);
         else if (!strcmp(argv[i], "--starts")) c.starts = atoi(argv[i + 1]);
+        else if (!strcmp(argv[i], "--seeding")) c.hashed = strcmp(argv[i + 1], "linear") != 0;
         else { fprintf(stderr, "unknown option %s\n", argv[i]); return 2; }
     }
     if (c.n_times < 1 || c.n_times > 64) { fprintf(stderr, "--times must be 1 to 64\n"); return 2; }
@@ -35,8 +36,8 @@ int main(int argc, char** argv) {
     Condition conds[] = {{0.9, "all five", 0x1F}, {0.9, "D2+D3+D4", 0x0E}, {1.1, "all five", 0x1F}, {1.1, "D2+D3+D4", 0x0E}};
     FILE* f = fopen(out.c_str(), "w");
     if (!f) { perror(out.c_str()); return 1; }
-    fprintf(f, "{\n \"backend\": \"%s\", \"reps\": %d, \"fit_sat\": %d, \"t_win\": %g, \"seed0\": %llu, \"n_times\": %d, \"noise\": %g, \"iters\": %d, \"starts\": %d,\n \"conditions\": [\n",
-            backend_name(), reps, c.fit_sat, c.t_win, (unsigned long long)seed0, c.n_times, c.noise, c.iters, c.starts);
+    fprintf(f, "{\n \"backend\": \"%s\", \"reps\": %d, \"fit_sat\": %d, \"t_win\": %g, \"seed0\": %llu, \"n_times\": %d, \"noise\": %g, \"iters\": %d, \"starts\": %d, \"seeding\": \"%s\",\n \"conditions\": [\n",
+            backend_name(), reps, c.fit_sat, c.t_win, (unsigned long long)seed0, c.n_times, c.noise, c.iters, c.starts, c.hashed ? "hashed" : "linear");
     for (int k = 0; k < 4; ++k) {
         auto t0 = std::chrono::steady_clock::now();
         auto res = run_condition(conds[k], c, reps, seed0 + 1000003ull * (k + 1));

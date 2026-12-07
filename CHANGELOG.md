@@ -6,6 +6,12 @@ Version numbers: `0.Y.Z`, where `Y` is the iteration and `Z` an erratum to it. W
 
 ## Unreleased
 
+## 0.12.0 (2026-12-07)
+
+- [neutral] Every fit study had drawn neighbouring replicates from one random stream shifted by a draw (found with the new exact engine `simulations/sparkcore`). With independent streams the shares hold within sampling error except one, which moved by 0.039 (C-0031 withdrawn, restated as C-0034); at 5 percent noise and 10 readings five independent seeds average 0.77 and 0.79, so D-0010's limit of 2 percent stands; a single run's share is uncertain by about 0.02 (C-0035). One part of the prediction could not be tested as designed: its five seeds shared their replicates, and were rerun far apart.
+- [neutral] D-0012 restates the origin term with its novelty narrowed: a forward-citation check found supply times establishment already written and tested for an organised chemical state (Martínez-Reyes and Turyshev 2026) and the time-varying hazard and founding-time density in evolutionary rescue (Uecker and Hermisson 2011); what the project may claim is the time-varying survival for replicators tied to the persistence threshold, the hazard of a whole setting, and the paired limiting-dilution measurement. Its scope: first-order production.
+- [neutral] The maquette is one page with a small framework (timeline, lamps, controls, layouts, 3D view); the 3D scene fills the window with the spark as its main panel; Enceladus is an environment of the scene, its vents on the rocky core, with the plume, the E ring and the moons it coats; the spark in hindsight marks the founding of every lineage that lasts. `simulations/sparkcore` simulates the scene's model exactly and agrees with the site chain within sampling error.
+
 ## 0.11.0 (2026-12-07)
 
 - [for] The formulation gains an origin term (D-0011): the probability that a setting holds self-maintaining material by T is that of a birth–death–immigration process with saturation, and the spark function Λ = ∫ F π is its limit for rare founders. Tested on fresh seeds and on two capacities never simulated before, it predicts the share of sites that keep a unit within 0.013 and every bin within 0.048 (C-0032). One part failed, as the prediction warned: the founding time of the lasting lineage (C-0033, Q-0016). The test is internal to the model; the laboratory counterpart is Q-0015. The 3D scene shows the term per site: a glow that grows with the predicted probability and the expected number of sites against the observed.

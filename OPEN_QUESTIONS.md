@@ -53,3 +53,4 @@ Generated from the question records in `questions/`: where the thinking forks, w
 - [Q-0012](questions/Q-0012.md) · With a converged optimiser, do the earlier fit studies stand: can the five designed measurements separate R 0.9 from 1.1 at 10 percent noise after all? · answered by D-0010
 - [Q-0013](questions/Q-0013.md) · Does the spark function, founders times the probability of establishment, predict where and when lineages that keep themselves are founded? · answered by C-0025, C-0026
 - [Q-0014](questions/Q-0014.md) · Does the spark function with the quasi-extinction of a saturated population predict which sites keep a lineage? · answered by D-0011
+- [Q-0018](questions/Q-0018.md) · Do the fit studies' shares hold when every replicate has an independent random stream? · answered by C-0034, C-0035

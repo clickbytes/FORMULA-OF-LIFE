@@ -5,23 +5,23 @@ This is a research compendium. What the project knows is held in records, one fi
 
 ## What the project proposes
 
-Organised material of every kind the lab's projects study, from one-carbon compounds to lineages, obeys one balance: what is present at each organisation rung and age is what was supplied fresh, what arrived already old, and what existing material made, less what was lost (C-0001). The origin of a self-maintaining organisation is the crossing, on some rung and in a setting closed to influx, of the threshold R = r·q·τ above one, where r is the rate at which existing units make new ones, q the fidelity with which they keep their state, and τ their lifetime (C-0002, D-0002). Below the threshold a pattern lasts only as long as it is supplied; above it, it keeps itself. How probably a setting holds self-maintaining material by a time T is P(n(T) > 0) for the birth–death–immigration process of its organised units: founders arriving at a rate F(t), each unit making a heritable unit at rate r q g(n) with saturation g(n), and units lost at 1/τ (D-0011, C-0032). For rare founders far from saturation this is 1 − e^(−Λ), with Λ = ∫ F π dt and π the time-varying survival of one founder, 1 − 1/R when the rates are constant.
+Organised material of every kind the lab's projects study, from one-carbon compounds to lineages, obeys one balance: what is present at each organisation rung and age is what was supplied fresh, what arrived already old, and what existing material made, less what was lost (C-0001). The origin of a self-maintaining organisation is the crossing, on some rung and in a setting closed to influx, of the threshold R = r·q·τ above one, where r is the rate at which existing units make new ones, q the fidelity with which they keep their state, and τ their lifetime (C-0002, D-0002). Below the threshold a pattern lasts only as long as it is supplied; above it, it keeps itself. How probably a setting holds self-maintaining material by a time T is P(n(T) > 0) for the birth–death–immigration process of its organised units: founders arriving at a rate F(t), each unit making a heritable unit at rate r q g(n) with saturation g(n), and units lost at 1/τ (D-0011, restated with its sources and scope by D-0012; C-0032). For rare founders far from saturation this is 1 − e^(−Λ), with Λ = ∫ F π dt and π the time-varying survival of one founder, 1 − 1/R when the rates are constant; this holds for first-order production, and for cooperative production the probability of reaching the organised state takes the place of π (D-0012).
 
 The full formulation, with what is assumed and what would refute it, is in [`HYPOTHESIS.md`](HYPOTHESIS.md).
 
 ## State
 
-**Version 0.11.0**, released 2026-12-07.
+**Version 0.12.0**, released 2026-12-07.
 
 ## What is happening now
 
-- Last closed iteration: [I-0011](iterations/I-0011.md) Does the spark function with the quasi-extinction of a saturated population predict which sites keep a lineage?
-  - Question: [Q-0014](questions/Q-0014.md) Does the spark function with the quasi-extinction of a saturated population predict which sites keep a lineage?
-  - Decision: By the rule fixed before the run, D-0011 adds the origin term to the formulation (`formulation: changed`): the probability that a setting holds self-maintaining material by T is that of the birth–death–immigration process with saturation,…
-  - Direction of its changes: for
+- Last closed iteration: [I-0012](iterations/I-0012.md) Do the fit studies' shares hold when every replicate has an independent random stream?
+  - Question: [Q-0018](questions/Q-0018.md) Do the fit studies' shares hold when every replicate has an independent random stream?
+  - Decision: By the rules fixed before the run: C-0031 is withdrawn and restated with independent streams as C-0034; the five-seed mean at 5 percent noise does not reach 0.80 at both values, so D-0010 stands; 2 percent noise still qualifies.
+  - Direction of its changes: neutral
 - Recommended next: [Q-0017](questions/Q-0017.md) Does the origin term hold with exchange between neighbouring sites and with influx, when founders come from outside the site?
   - Needs: data
-  - To be worked on the branch `version/0.12`
+  - To be worked on the branch `version/0.13`
 
 ## What has been overturned
 
@@ -30,11 +30,13 @@ The full formulation, with what is assumed and what would refute it, is in [`HYP
 - [C-0017](claims/C-0017.md) · withdrawn · A set of kinds that make each other can cross the threshold when no kind does alone: the threshold is the spectral radius of the next-generation matrix
 - [C-0021](claims/C-0021.md) · withdrawn · Halving measurement noise lets the drive-cut measurements separate R 0.9 from 1.1: at 5 percent noise 83 and 80 percent of replicates fall on the correct side, at 2 percent 86 and 88
 - [C-0022](claims/C-0022.md) · withdrawn · More readings after the drive cut do not help: at 2 percent noise 64 readings separate R 0.9 from 1.1 worse than 10
+- [C-0031](claims/C-0031.md) · withdrawn · With a converged fit 10 readings separate R 0.9 from 1.1 in at least 80 percent of replicates only at 2 percent noise; at 5 percent it takes 20 readings or more
 - [D-0008](decisions/D-0008.md) · superseded by D-0010 · The falsifier returns to the threshold itself for designs whose measurement noise is at most 5 percent
+- [D-0011](decisions/D-0011.md) · superseded by D-0012 · The formulation gains an origin term: the probability that a setting holds self-maintaining material by a time is that of a birth-death-immigration process with saturation
 
 ## What stands
 
-28 claims stand: 3 assumed, 1 reported, 24 computed.
+29 claims stand: 3 assumed, 1 reported, 25 computed.
 
 No claim is derived yet.
 
@@ -63,9 +65,10 @@ No claim is derived yet.
 - [C-0028](claims/C-0028.md) · computation, computed · From Gianni et al.
 - [C-0029](claims/C-0029.md) · computation, computed · At 10 percent measurement noise, with 10 readings, all five designs, the saturating fitted model, 1,000 replicates and a converged fit (1,000 Nelder–Mead iterations, five starts), the share of replicates on the correct side of one (R = 0.9…
 - [C-0030](claims/C-0030.md) · computation, computed · With a window of 3 lifetimes after the drive cut, 10 percent noise and a converged fit of the saturating model, the median fitted R is 0.838 for a true 0.9 and 1.028 for a true 1.1 (16th–84th percentiles 0.68–1.18 and 0.80–1.64), and the s…
-- [C-0031](claims/C-0031.md) · computation, computed · With all five designs, a window of 12 lifetimes, the saturating fitted model, 1,000 replicates and a converged fit, the share on the correct side of one (R = 0.9 / R = 1.1), old budget → converged: | Readings | noise 0.10 | noise 0.05 | no…
 - [C-0032](claims/C-0032.md) · computation, computed · On 12,800 independent sites per scenario and capacity (the model of the 3D scene, no exchange, no influx, drive cut and closure at 20 lifetimes, end at 30; fresh seeds), the share of sites that hold a heritable unit at the end, predicted b…
 - [C-0033](claims/C-0033.md) · computation, computed · On the same sites, the median founding time of the first lineage that lasts to the end, predicted by a lineage alone on a saturating site against observed: | Scenario | K = 20 | K = 40 | K = 80 | | --- | --- | --- | --- | | drying | 127.4…
+- [C-0034](claims/C-0034.md) · computation, computed · With all five designs, a window of 12 lifetimes, the saturating fitted model, a converged fit (1,000 iterations, five starts) and an independent random stream per replicate (hashed seeds), the share of replicates on the correct side of one…
+- [C-0035](claims/C-0035.md) · computation, computed · Five independent runs of 1,000 replicates each, at 5 percent noise, 10 readings and a window of 12 lifetimes, give shares on the correct side of 0.774, 0.780, 0.805, 0.765, 0.737 at R = 0.9 (standard deviation 0.025) and 0.773, 0.814, 0.80…
 
 ## What is open, and who has to move it
 
@@ -79,13 +82,13 @@ No claim is derived yet.
 
 | Version | Released | Iteration | Question | Decision | Formulation changed | Cut | Tag | Release |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| 0.12.0 | 2026-12-07 | [I-0012](iterations/I-0012.md) | Q-0018 Do the fit studies' shares hold when every replicate has an independent random stream? | By the rules fixed before the run: C-0031 is withdrawn and restated with independent streams as C-0034; the five-seed mean at 5 percent noise does not reach 0.80 at both values, so D-0010 stands; 2 percent noise still qualifies. | no | neutral | [v0.12.0](https://github.com/clickbytes/FORMULA-OF-LIFE/tree/v0.12.0) | [notes](https://github.com/clickbytes/FORMULA-OF-LIFE/releases/tag/v0.12.0) |
 | 0.11.0 | 2026-12-07 | [I-0011](iterations/I-0011.md) | Q-0014 Does the spark function with the quasi-extinction of a saturated population predict which sites keep a lineage? | By the rule fixed before the run, D-0011 adds the origin term to the formulation (`formulation: changed`): the probability that a setting holds self-maintaining material by T is that of the birth–death–immigration process with saturation,… | yes | for | [v0.11.0](https://github.com/clickbytes/FORMULA-OF-LIFE/tree/v0.11.0) | [notes](https://github.com/clickbytes/FORMULA-OF-LIFE/releases/tag/v0.11.0) |
 | 0.10.0 | 2026-12-07 | [I-0010](iterations/I-0010.md) | Q-0012 With a converged optimiser, do the earlier fit studies stand: can the five designed measurements separate R 0.9 from 1.1 at 10 percent noise after all? | By the rules fixed before the run: C-0012, C-0013 and C-0021 are withdrawn and replaced by C-0030, C-0029 and C-0031 with converged numbers; D-0010 supersedes D-0008 and restates the noise limit as the cheapest that reaches 0.80 at 10 read… | yes | against | [v0.10.0](https://github.com/clickbytes/FORMULA-OF-LIFE/tree/v0.10.0) | [notes](https://github.com/clickbytes/FORMULA-OF-LIFE/releases/tag/v0.10.0) |
 | 0.9.0 | 2026-12-07 | [I-0009](iterations/I-0009.md) | Q-0013 Does the spark function, founders times the probability of establishment, predict where and when lineages that keep themselves are founded? | By the rule fixed before the run, part 3 failed, so the spark function does not enter the formulation; the formulation is unchanged. | no | against | [v0.9.0](https://github.com/clickbytes/FORMULA-OF-LIFE/tree/v0.9.0) | [notes](https://github.com/clickbytes/FORMULA-OF-LIFE/releases/tag/v0.9.0) |
 | 0.8.0 | 2026-12-07 | [I-0008](iterations/I-0008.md) | Q-0011 Why do more readings at low noise lower the share on the correct side: the optimiser's iteration cap, or the model? | By the rule fixed before the run, C-0022 is withdrawn as an artefact of the method. | no | for | [v0.8.0](https://github.com/clickbytes/FORMULA-OF-LIFE/tree/v0.8.0) | [notes](https://github.com/clickbytes/FORMULA-OF-LIFE/releases/tag/v0.8.0) |
-| 0.7.0 | 2026-12-07 | [I-0007](iterations/I-0007.md) | Q-0007 Which added observable separates R just below one from just above it: more readings per window, lower noise, the age distribution of the stock, or replicate settings? | C-0021 and C-0022 recorded as computed. | yes | neutral | [v0.7.0](https://github.com/clickbytes/FORMULA-OF-LIFE/tree/v0.7.0) | [notes](https://github.com/clickbytes/FORMULA-OF-LIFE/releases/tag/v0.7.0) |
 
-The 5 newest of 11. All of them: [VERSIONS.md](VERSIONS.md).
+The 5 newest of 12. All of them: [VERSIONS.md](VERSIONS.md).
 
 ## What to read
 

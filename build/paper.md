@@ -4,7 +4,7 @@
 
 Paweł Potępa
 
-**Version 0.11.0** · a research programme, not peer reviewed
+**Version 0.12.0** · a research programme, not peer reviewed
 
 ## Abstract
 
@@ -27,7 +27,7 @@ Paweł Potępa
 | [D-0007](../decisions/D-0007.md) | The FR2 loss of donor dependence is read as a discrete event of the transfer, partly tied to the pre-feed reading | 2026-12-07 |
 | [D-0009](../decisions/D-0009.md) | Fit studies use 1,000 Nelder-Mead iterations and five starts with a convergence check, and shares computed with the old budget are provisional until rerun | 2026-12-07 |
 | [D-0010](../decisions/D-0010.md) | The falsifier applies at the threshold itself for designs with at most 2 percent noise at 10 readings, by the rule of D-0008 applied to converged fits | 2026-12-07 |
-| [D-0011](../decisions/D-0011.md) | The formulation gains an origin term: the probability that a setting holds self-maintaining material by a time is that of a birth-death-immigration process with saturation | 2026-12-07 |
+| [D-0012](../decisions/D-0012.md) | The origin term stands as D-0011 stated it, with its novelty narrowed to what a forward-citation check did not find published | 2026-12-07 |
 
 ## 2. Claims and their evidence
 
@@ -65,9 +65,11 @@ Every claim of this paper is listed here with its type, its status, whether it w
 | [C-0028](../claims/C-0028.md) | With r, q and tau from one paper, the 45-nucleotide polymerase ribozyme QT45 copying itself has R of about 1.8e-4: production, not fidelity, keeps it below one | computation | computed | unknown | not compared |
 | [C-0029](../claims/C-0029.md) | With a converged fit the drive-cut measurements at 10 percent noise place R 0.9 and 1.1 on the correct side of one in only 65 to 66 percent from a window of 12 lifetimes, and a window of 24 adds nothing | computation | computed | unknown | not compared |
 | [C-0030](../claims/C-0030.md) | With a converged fit and a window of 3 lifetimes the saturating model is biased low (median fitted R 0.84 and 1.03 for true 0.9 and 1.1) and places R 1.1 on the correct side in 52 percent of replicates | computation | computed | unknown | not compared |
-| [C-0031](../claims/C-0031.md) | With a converged fit 10 readings separate R 0.9 from 1.1 in at least 80 percent of replicates only at 2 percent noise; at 5 percent it takes 20 readings or more | computation | computed | unknown | not compared |
+| [C-0031](../claims/C-0031.md) | With a converged fit 10 readings separate R 0.9 from 1.1 in at least 80 percent of replicates only at 2 percent noise; at 5 percent it takes 20 readings or more | computation | withdrawn | unknown | not compared |
 | [C-0032](../claims/C-0032.md) | The site as one chain, founders arriving and births limited by saturation, predicts which sites keep self-maintaining units: within 0.013 of the share and 0.048 in every bin at capacities 20, 40 and 80 | computation | computed | unknown | not compared |
 | [C-0033](../claims/C-0033.md) | Treating lineages one by one with saturation places the founding of lasting lineages too early, by 2 to 57 time units, most on small sites | computation | computed | unknown | not compared |
+| [C-0034](../claims/C-0034.md) | With an independent random stream per replicate, 10 readings separate R 0.9 from 1.1 in at least 80 percent of replicates only at 2 percent noise; at 5 percent five seeds average 0.77 and 0.79 | computation | computed | unknown | not compared |
+| [C-0035](../claims/C-0035.md) | Across five independent seeds the share at 5 percent noise and 10 readings varies by 0.025 and 0.018, more than one binomial standard error: a single run's share is uncertain by about 0.02 | computation | computed | unknown | not compared |
 
 ## 3. What is open
 

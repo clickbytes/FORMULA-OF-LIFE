@@ -161,7 +161,7 @@
     const qRef = p.qOverride != null ? p.qOverride : fidelity(p.m, p.k);
     const sites = siteBases(p, rng).map(({ z, base }, s) =>
       ({ z, base, rRef: Math.pow(10, base) / (qRef * p.tau), pool: 0, parts: [], est: new Map(), alive: 0, nb: neighbours(s) }));
-    let nextId = 1;
+    let nextId = 1, exported = 0;
     const snaps = [], events = [];
     const steps = Math.round(p.tEnd / p.dt), every = p.snap > 0 ? Math.round(p.snap / p.dt) : 0;
     const pk = (rate) => 1 - Math.exp(-rate * p.dt);
@@ -182,7 +182,7 @@
         }
       });
       return { t, a, n, pool, lit, shift: c.shift, eff: effectiveShift(p, t), m: c.m, q: c.q, fr: c.fr, ftau: c.ftau,
-        T: c.T, pH: c.pH, dry: c.dry, tauDays: c.tauDays };
+        T: c.T, pH: c.pH, dry: c.dry, tauDays: c.tauDays, exported };
     }
 
     for (let step = 0; step <= steps; step++) {
@@ -191,6 +191,8 @@
       if (p.snap > 0 && step % every === 0) snaps.push(snapshot(t, c));
       const drive = p.cut === null || t < p.cut, open = p.close === null || t < p.close;
       const pDie = pk(1 / (p.tau * c.ftau));
+      // the share of losses that leave by the plume (an environment's export, counted for the Enceladus view)
+      const exportShare = p.env && p.env.export_per_day > 0 ? Math.min(1, p.env.export_per_day * p.tauRefDays / 10 * p.tau * c.ftau) : 0;
       const migrants = [];
       sites.forEach((s, si) => {
         let full = 0;
@@ -208,7 +210,7 @@
         // units and copies
         const keep = [], born = [], newly = new Map();
         for (const u of s.parts) {
-          if (rng() < pDie) continue;
+          if (rng() < pDie) { if (exportShare > 0 && rng() < exportShare) exported++; continue; }
           if (u.type === 1) {
             if (open && pMig > 0 && rng() < pMig) { migrants.push([si, u]); continue; }
             if (rng() < pBirth) {
@@ -243,7 +245,7 @@
         sites[to].parts.push(u);
       }
     }
-    return { sites, snaps, events, qRef, REC, G, NS };
+    return { sites, snaps, events, qRef, REC, G, NS, exported };
   }
 
   // ---- The spark function ----
