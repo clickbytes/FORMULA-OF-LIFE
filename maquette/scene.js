@@ -236,6 +236,28 @@
   const share = (shift) => (p.spread > 0 ? phi((p.meanLogR + shift) / p.spread) : (p.meanLogR + shift > 0 ? 1 : 0));
   const periodic = () => { const sc = M.SCENARIOS[p.scenario]; return Boolean(sc.period && sc.period(p)); };
 
+  // The formula for every site: the site as one chain (founders, births with saturation, losses), on a grid of the
+  // sites' log10 R and interpolated; skipped when the rates are too fast for the chain at this resolution.
+  let TH = null;
+  function siteTheory() {
+    const h = 0.25, bases = res.sites.map((s) => s.base), lo = Math.min(...bases), hi = Math.max(...bases), GN = hi > lo ? 21 : 1;
+    let fastest = 0;
+    for (let t = 0; t <= p.tEnd; t += 5) { const c = M.conditions(p, t); fastest = Math.max(fastest, 1 / (p.tau * c.ftau), Math.pow(10, hi) / p.tau * c.fr * c.ftau); }
+    if (!isFinite(fastest) || fastest * h * Math.floor(p.K) > 600) return null;
+    const grid = [];
+    for (let g = 0; g < GN; g++) grid.push(M.sparkSiteChain(p, GN === 1 ? lo : lo + (hi - lo) * g / (GN - 1), h).kept);
+    const nsnap = res.snaps.length, at = (arr, t) => arr[Math.min(arr.length - 1, Math.round(t / h))];
+    const sites = bases.map((b) => {
+      const x = GN === 1 ? 0 : Math.min(GN - 1.000001, (b - lo) / (hi - lo) * (GN - 1)), i0 = Math.floor(x), w = x - i0;
+      const out = new Float32Array(nsnap);
+      for (let k = 0; k < nsnap; k++) { const t = k * p.snap; out[k] = GN === 1 ? at(grid[0], t) : at(grid[i0], t) * (1 - w) + at(grid[i0 + 1], t) * w; }
+      return out;
+    });
+    const expected = new Float32Array(nsnap);
+    for (const s of sites) for (let k = 0; k < nsnap; k++) expected[k] += s[k];
+    return { sites, expected };
+  }
+
   function analyse() {
     const sites = res.sites;
     const series = res.snaps.map((s) => {
@@ -247,8 +269,10 @@
         if (s.lit[si] >= 0) { lit[s.lit[si]]++; litN++; if (sites[si].base + s.eff <= 0) litBelow++; }
         pool += s.pool[si];
       }
-      for (let i = 0; i < s.n; i++) if (s.a[i * REC + 1] === 1) units++; else copies++;
-      return { t: s.t, above, aboveEff, lit, litN, litBelow, units, copies, pool, pred: share(s.shift) * NS, predEff: share(s.eff) * NS };
+      const holding = new Uint8Array(NS);
+      for (let i = 0; i < s.n; i++) if (s.a[i * REC + 1] === 1) { units++; holding[s.a[i * REC]] = 1; } else copies++;
+      let holds = 0; for (let si = 0; si < NS; si++) holds += holding[si];
+      return { t: s.t, above, aboveEff, lit, litN, litBelow, units, copies, pool, holds, pred: share(s.shift) * NS, predEff: share(s.eff) * NS };
     });
     const effAt = periodic() ? M.effectiveShift(p, 0) : null;
     const ign = [], outs = [], bySite = Array.from({ length: NS }, () => []);
@@ -519,6 +543,10 @@
         lines.push(cx + HALF, 0.05, cz + HALF, ...kc, 0.45, cx + HALF, Y_LAMP, cz + HALF, ...kc, 0.45);
         glow.push(cx + HALF, Y_LAMP, cz + HALF, ...kc, 1, 15 + 14 * flash);
       }
+      else if (TH) {
+        const P = TH.sites[si][Math.min(TH.sites[si].length - 1, Math.round(t / p.snap))];
+        if (P > 0.02) glow.push(cx + HALF, Y_LAMP, cz + HALF, 0.75, 0.85, 1.0, 0.75 * P, 6 + 12 * P);
+      }
       if (flash) {
         lines.push(cx, 0.05, cz, 1, 1, 1, flash, cx, 9.5, cz, 1, 1, 1, 0.15 * flash);
         glow.push(cx, Y_SPARK, cz, 1, 1, 1, flash, 40 * flash + 8);
@@ -689,7 +717,8 @@
       lit >= 0 ? `holds an established lineage (${KIND[lit]})` : "no established lineage now",
       firstIgn ? `first ignition at t = ${fmtT(firstIgn.t)} (${firstIgn.kind}${firstIgn.chance ? ", by chance" : ""})` : "no ignition yet",
       `units ${units} (deepest generation ${deepest < 0 ? "–" : deepest}) · copies ${copies} · pool ${snap.pool[si]}`,
-      Reff > 1 ? `a founder establishes with probability 1 − 1/R = ${(100 * (1 - 1 / Reff)).toFixed(0)} %` : "below one: every lineage dies out in the end",
+      Reff > 1 ? `a founder establishes with probability 1 − 1/R = ${(100 * (1 - 1 / Reff)).toFixed(0)} % (linear; less on a small site)` : "below one: every lineage dies out in the end",
+      TH ? `the site as one chain (formula, no exchange): P(holds a unit now) = ${(100 * TH.sites[si][Math.min(TH.sites[si].length - 1, Math.round(t / p.snap))]).toFixed(0)} %; observed: ${units ? "yes" : "no"}` : "formula not computed for these rates",
     ];
     const body = document.createElement("div");
     for (const l of lines) body.append(Object.assign(document.createElement("div"), { textContent: l }));
@@ -709,9 +738,14 @@
     c.setLineDash([5, 4]); c.strokeStyle = "#8a93a3"; c.lineWidth = 1.5;
     for (const v of [p.cut, p.close]) if (v !== null) { c.beginPath(); c.moveTo(X(v), 4); c.lineTo(X(v), H - 20); c.stroke(); }
     c.setLineDash([]);
+    if (TH) {
+      const P = TH.sites[si], YP = (v) => H - 22 - v * (H - 40);
+      c.strokeStyle = "rgba(255,255,255,0.95)"; c.lineWidth = 2; c.setLineDash([7, 4]); c.beginPath();
+      P.forEach((v, i) => (i ? c.lineTo(X(i * p.snap), YP(v)) : c.moveTo(X(0), YP(v)))); c.stroke(); c.setLineDash([]);
+    }
     c.fillStyle = "#ffffff"; c.fillRect(X(t) - 1.5, 4, 3, H - 24);
     c.fillStyle = "#a4abb8"; c.font = "19px system-ui";
-    c.fillText(`units on this site, max ${max}; amber: ${periodic() ? "R̄" : "R"} > 1`, 6, H - 3);
+    c.fillText(`units, max ${max}; amber: ${periodic() ? "R̄" : "R"} > 1; dashed: P(holds a unit), 0–1`, 6, H - 3);
     box.append(x, h, body, cv);
     box.hidden = false;
   }
@@ -754,6 +788,12 @@
     if (periodic()) path("aboveEff", "rgba(217,164,65,0.95)", 1.5, [6, 4]);
     path("litN", "#59d98e", 2.5, []);
     path("litBelow", "rgba(255,93,93,0.9)", 1.5, []);
+    path("holds", "rgba(160,220,255,0.9)", 1.2, []);
+    if (TH) {
+      c.strokeStyle = "rgba(255,255,255,0.95)"; c.lineWidth = 1.6; c.setLineDash([7, 4]); c.beginPath();
+      TH.expected.forEach((v, i) => (i ? c.lineTo(X(i * p.snap), Y(v)) : c.moveTo(X(0), Y(v))));
+      c.stroke(); c.setLineDash([]);
+    }
     // ignitions and outs
     for (const e of A.ign) {
       c.fillStyle = css(KIND_RGB[e.kind]);
@@ -816,6 +856,7 @@
     slider.max = p.tEnd; slider.step = p.snap;
     res = M.simulate(p);
     A = analyse();
+    TH = siteTheory();
     moments();
     legend();
     showTime();

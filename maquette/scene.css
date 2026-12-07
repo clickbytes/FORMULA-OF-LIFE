@@ -70,3 +70,4 @@
 .flag.m { background: #d9f2e2; color: #1d6b3a; } .flag.i { background: #fff0cc; color: #7a5a00; } .flag.x, .flag.s { background: #ffe1d6; color: #8a3410; } .flag.none { background: #f3d9de; color: #8a1c2b; }
 .warnform { color: #8a3410; font-weight: 600; margin: 4px 0; }
 .matcard .src, .envbox .src { font-size: .72rem; word-break: break-all; }
+.k-holds { color: #a0dcff; } .k-exp { color: #ffffff; }
