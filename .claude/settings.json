@@ -1,0 +1,18 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(python build.py --check)",
+      "Bash(rtk read *)",
+      "Bash(rtk ls *)",
+      "Bash(rtk ls)",
+      "Bash(python tools/release.py --decide)",
+      "Bash(python research.py work)",
+      "Bash(tokei *)",
+      "Bash(tokei)",
+      "Bash(python research.py stat)",
+      "mcp__claude-artifacts__guide",
+      "Bash(rtk tree *)",
+      "Bash(python research.py context *)"
+    ]
+  }
+}

@@ -259,20 +259,30 @@
   //   sigma(t) = F(t) pi(t),  Lambda(t) = integral_0^t sigma,  P(the site keeps a lineage) = 1 - exp(-Lambda),
   // and the founding time of the first lineage that keeps itself has density sigma(s) exp(-Lambda(s)).
   // Returns arrays on a grid of step h: survival to the end of the run (piT) and for ever (pi), with their sigma and Lambda.
-  function sparkTheory(p, base, h) {
-    h = h || 0.05;
-    const n = Math.round(p.tEnd / h), rRef = Math.pow(10, base) / ((p.qOverride != null ? p.qOverride : fidelity(p.m, p.k)) * p.tau);
-    const b = new Float64Array(n + 1), d = new Float64Array(n + 1), F = new Float64Array(n + 1);
+  // The conditions on a grid of step h do not depend on the site (only on p and t): nodeConds computes them once, with
+  // the mean pool and the founders F they give, and the forms below take them as `pre` when many sites share them.
+  function nodeConds(p, h) {
+    const n = Math.round(p.tEnd / h);
+    const fr = new Float64Array(n + 1), q = new Float64Array(n + 1), d = new Float64Array(n + 1), F = new Float64Array(n + 1);
     let pool = 0;
     for (let i = 0; i <= n; i++) {
       const t = i * h, c = conditions(p, t);
       const drive = p.cut === null || t < p.cut, open = p.close === null || t < p.close;
-      b[i] = rRef * c.fr * c.q;
+      fr[i] = c.fr; q[i] = c.q;
       d[i] = 1 / (p.tau * c.ftau) + (open ? p.mig : 0);
       F[i] = (drive ? p.u * pool : 0) + (open ? p.I : 0);
       const k = 1 / p.tauP + (drive ? p.u : 0), target = drive ? p.J / k : 0;   // the mean pool, exactly over one step
       pool = target + (pool - target) * Math.exp(-k * h);
     }
+    return { h, n, fr, q, d, F };
+  }
+
+  function sparkTheory(p, base, h, pre) {
+    h = h || 0.05;
+    if (!pre || pre.h !== h) pre = nodeConds(p, h);
+    const n = pre.n, rRef = Math.pow(10, base) / ((p.qOverride != null ? p.qOverride : fidelity(p.m, p.k)) * p.tau);
+    const b = new Float64Array(n + 1), d = pre.d, F = pre.F;
+    for (let i = 0; i <= n; i++) b[i] = rRef * pre.fr[i] * pre.q[i];
     // backwards: Gt[i] = integral_{s_i}^T b(u) exp(-rho(s_i,u)) du, E[i] = rho(s_i, T)
     const Gt = new Float64Array(n + 1), E = new Float64Array(n + 1);
     for (let i = n - 1; i >= 0; i--) {
@@ -297,38 +307,29 @@
   // that a lineage founded at s by one unit is alive at T solves the backward Kolmogorov equation
   //   -du_n/ds = λ_n (u_{n+1} - u_n) + μ_n (u_{n-1} - u_n),  u_0 = 0,  u_n(T) = 1 (n ≥ 1),
   // integrated from T back to 0. With K large it returns the linear survival of sparkTheory().
-  function sparkTheorySat(p, base, h) {
+  function sparkTheorySat(p, base, h, pre) {
     h = h || 0.05;
-    const n = Math.round(p.tEnd / h), qRef = p.qOverride != null ? p.qOverride : fidelity(p.m, p.k);
+    if (!pre || pre.h !== h) pre = nodeConds(p, h);
+    const n = pre.n, qRef = p.qOverride != null ? p.qOverride : fidelity(p.m, p.k);
     const rRef = Math.pow(10, base) / (qRef * p.tau);
-    const b = new Float64Array(n + 1), d = new Float64Array(n + 1), F = new Float64Array(n + 1), qq = new Float64Array(n + 1);
-    let pool = 0;
-    for (let i = 0; i <= n; i++) {
-      const t = i * h, c = conditions(p, t);
-      const drive = p.cut === null || t < p.cut, open = p.close === null || t < p.close;
-      b[i] = rRef * c.fr * c.q; qq[i] = c.q;
-      d[i] = 1 / (p.tau * c.ftau) + (open ? p.mig : 0);
-      F[i] = (drive ? p.u * pool : 0) + (open ? p.I : 0);
-      const k = 1 / p.tauP + (drive ? p.u : 0), target = drive ? p.J / k : 0;
-      pool = target + (pool - target) * Math.exp(-k * h);
-    }
+    const b = new Float64Array(n + 1), d = pre.d, F = pre.F, qq = pre.q;
+    for (let i = 0; i <= n; i++) b[i] = rRef * pre.fr[i] * pre.q[i];
     const N = Math.max(1, Math.floor(qRef * p.K));
-    let u = new Float64Array(N + 2).fill(1); u[0] = 0; u[N + 1] = 1;
+    let u = new Float64Array(N + 2).fill(1), v = new Float64Array(N + 2).fill(1); u[0] = 0; v[0] = 0;   // u[N+1] = 1, u[0] = 0 for good
+    const lamA = new Float64Array(N + 1), muA = new Float64Array(N + 1);
     const piT = new Float64Array(n + 1);
     piT[n] = 1;
     for (let i = n - 1; i >= 0; i--) {
       // rates at the middle of the step; explicit sub-steps small enough for the fastest state
       const bb = (b[i] + b[i + 1]) / 2, dd = (d[i] + d[i + 1]) / 2, cap = (qq[i] + qq[i + 1]) / 2 * p.K;
       const maxRate = N * (bb + dd), sub = Math.max(1, Math.ceil(h * maxRate / (p.satStep || 0.3))), hs = h / sub;
+      for (let m = 1; m <= N; m++) { lamA[m] = m * bb * Math.max(0, 1 - m / cap); muA[m] = m * dd; }
       for (let s = 0; s < sub; s++) {
-        const v = new Float64Array(N + 2);
-        v[N + 1] = u[N + 1];
         for (let m = 1; m <= N; m++) {
-          const g = Math.max(0, 1 - m / cap), lam = m * bb * g, mu = m * dd;
-          v[m] = u[m] + hs * (lam * ((m < N ? u[m + 1] : u[m]) - u[m]) + mu * (u[m - 1] - u[m]));
+          const um = u[m];
+          v[m] = um + hs * (lamA[m] * ((m < N ? u[m + 1] : um) - um) + muA[m] * (u[m - 1] - um));
         }
-        v[0] = 0;
-        u = v;
+        const t = u; u = v; v = t;
       }
       piT[i] = u[1];
     }
@@ -342,37 +343,89 @@
   // arriving at F(t) from the pool (they are added whatever the room, as in the model). The forward Kolmogorov equation
   // from n = 0 gives P(the site holds a unit at t) directly; lineages need not be independent. Λ = ∫ F π is its limit
   // when founders are rare and the site far from full.
-  function sparkSiteChain(p, base, h) {
-    h = h || 0.05;
-    const n = Math.round(p.tEnd / h), qRef = p.qOverride != null ? p.qOverride : fidelity(p.m, p.k);
-    const rRef = Math.pow(10, base) / (qRef * p.tau);
-    const N = Math.max(1, Math.floor(qRef * p.K)) + 12;          // room above capacity for founders
-    let P = new Float64Array(N + 1); P[0] = 1;
-    const kept = new Float64Array(n + 1);
+  // The conditions at the middle of every step do not depend on the site: chainSteps computes them once (and the pool
+  // they give), and sites share them as `pre`.
+  function chainSteps(p, h) {
+    const n = Math.round(p.tEnd / h), steps = new Array(n);
     let pool = 0;
     for (let i = 0; i < n; i++) {
       const t = (i + 0.5) * h, c = conditions(p, t);
       const drive = p.cut === null || t < p.cut, open = p.close === null || t < p.close;
-      const b = rRef * c.fr * c.q, d = 1 / (p.tau * c.ftau) + (open ? p.mig : 0), cap = c.q * p.K;
       const k = 1 / p.tauP + (drive ? p.u : 0), target = drive ? p.J / k : 0;
       pool = target + (pool - target) * Math.exp(-k * h / 2);
-      const F = (drive ? p.u * pool : 0) + (open ? p.I : 0);
+      steps[i] = { fr: c.fr, q: c.q, ftau: c.ftau, open, F: (drive ? p.u * pool : 0) + (open ? p.I : 0) };
       pool = target + (pool - target) * Math.exp(-k * h / 2);
+    }
+    return { h, n, steps };
+  }
+
+  // Fext (optional): extra founders per unit time at each step, e.g. units arriving from neighbouring sites (Q-0017).
+  // pre (optional): chainSteps(p, h). Returns P(the site holds a unit) and the expected number of units at the end of
+  // every step. Explicit scheme with sub-steps, as before; the same additions in the same order, so the numbers are
+  // the same bit for bit, but with the rates of a step computed once, two buffers swapped instead of one allocated per
+  // sub-step, and the loops over the states that can hold probability only (the support grows by one state per sub-step).
+  function sparkSiteChain(p, base, h, Fext, pre) {
+    h = h || 0.05;
+    if (!pre || pre.h !== h) pre = chainSteps(p, h);
+    const n = pre.n, qRef = p.qOverride != null ? p.qOverride : fidelity(p.m, p.k);
+    const rRef = Math.pow(10, base) / (qRef * p.tau);
+    const N = Math.max(1, Math.floor(qRef * p.K)) + 12;          // room above capacity for founders
+    let P = new Float64Array(N + 1), Q = new Float64Array(N + 1);
+    P[0] = 1;
+    const lamA = new Float64Array(N + 1), muA = new Float64Array(N + 1);
+    const kept = new Float64Array(n + 1), meanN = new Float64Array(n + 1);
+    let hi = 0;                                                 // highest state that holds probability
+    for (let i = 0; i < n; i++) {
+      const c = pre.steps[i];
+      const b = rRef * c.fr * c.q, d = 1 / (p.tau * c.ftau) + (c.open ? p.mig : 0), cap = c.q * p.K;
+      const F = c.F + (Fext ? Fext[i] : 0);
       const maxRate = N * (b + d) + F, sub = Math.max(1, Math.ceil(h * maxRate / 0.3)), hs = h / sub;
+      for (let m = 0; m <= N; m++) { lamA[m] = m * b * Math.max(0, 1 - m / cap); muA[m] = m * d; }
       for (let s = 0; s < sub; s++) {
-        const Q = new Float64Array(N + 1);
-        for (let m = 0; m <= N; m++) {
-          if (!P[m]) continue;
-          const lam = m * b * Math.max(0, 1 - m / cap), mu = m * d, imm = m < N ? F : 0;
-          Q[m] -= hs * (lam + mu + imm) * P[m];
-          if (m < N) Q[m + 1] += hs * (lam + imm) * P[m];
-          if (m > 0) Q[m - 1] += hs * mu * P[m];
+        const top = Math.min(N, hi + 1);
+        let carry = 0;                                          // probability moving up from state m - 1
+        for (let m = 0; m <= top; m++) {
+          const pm = P[m], imm = m < N ? F : 0;
+          const out = hs * (lamA[m] + muA[m] + imm) * pm, down = m < N ? hs * muA[m + 1] * P[m + 1] : 0;
+          Q[m] = pm + ((carry - out) + down);
+          carry = hs * (lamA[m] + imm) * pm;
         }
-        for (let m = 0; m <= N; m++) P[m] += Q[m];
+        const T = P; P = Q; Q = T;                              // states above top are zero in both buffers
+        if (top > hi && P[top] !== 0) hi = top;
       }
       kept[i + 1] = 1 - P[0];
+      let mn = 0; for (let m = 1; m <= hi; m++) mn += m * P[m];
+      meanN[i + 1] = mn;
     }
-    return { h, n, kept };
+    return { h, n, kept, meanN };
+  }
+
+  // The grid as coupled chains (Q-0017): each site's founders include units moving in from its neighbours, at rate
+  // mig times the neighbour's expected number of units shared among the neighbour's neighbours, while sites are open.
+  // A mean-field approximation, iterated: it uses the neighbours' expected numbers, not their random states, so by
+  // Jensen's inequality it should overpredict the share of sites that keep a unit when exchange matters.
+  function sparkGridChain(p, h, iterations, tol) {
+    h = h || 0.25; iterations = iterations || 8; tol = tol || 0.002;
+    const bases = siteBases(p).map((s) => s.base), nb = bases.map((_, i) => neighbours(i)), pre = chainSteps(p, h), n = pre.n;
+    let chains = bases.map((b) => sparkSiteChain(p, b, h, null, pre));
+    let last = chains.map((c) => c.kept[c.n]);   // iterate until no site's share moves by more than tol
+    for (let it = 0; it < iterations && p.mig > 0; it++) {
+      chains = bases.map((b, i) => {
+        const Fext = new Float64Array(n);
+        for (let s = 0; s < n; s++) {
+          if (!pre.steps[s].open) continue;
+          let f = 0;
+          for (const j of nb[i]) f += p.mig * (chains[j].meanN[s] + chains[j].meanN[s + 1]) / 2 / nb[j].length;
+          Fext[s] = f;
+        }
+        return sparkSiteChain(p, b, h, Fext, pre);
+      });
+      let change = 0;
+      for (let i = 0; i < chains.length; i++) change = Math.max(change, Math.abs(chains[i].kept[chains[i].n] - last[i]));
+      last = chains.map((c) => c.kept[c.n]);
+      if (change < tol) break;
+    }
+    return { bases, chains };
   }
 
   // Defaults: the model's values come from the generated data file (I-0001, capacity K of I-0002); the rest are
@@ -389,7 +442,7 @@
     };
   }
 
-  const api = { simulate, siteBases, sparkTheory, sparkTheorySat, sparkSiteChain, rnaRate, conditions, effectiveShift, defaults, fidelity, SCENARIOS, REC, G, NS };
+  const api = { simulate, siteBases, neighbours, nodeConds, chainSteps, sparkTheory, sparkTheorySat, sparkSiteChain, sparkGridChain, rnaRate, conditions, effectiveShift, defaults, fidelity, SCENARIOS, REC, G, NS };
   if (typeof module !== "undefined" && module.exports) module.exports = api;
   else root.SPARK = api;
 })(this);

@@ -68,6 +68,8 @@ Why: far from saturation one unit gives birth at rate $b = r q$ and dies at rate
 
 Scope, as D-0012 states it: this holds for first-order production. For cooperative production a single arrival can establish even when $R$ is below one, and the probability of reaching the organised state takes the place of $\pi$. What is already published and cited, and what is possibly new, is listed in D-0012.
 
+The boundary, as D-0013 tested it: the term is **not** extended to exchange between sites or to influx. With exchange and influx switched on, the grid of coupled chains predicts the share of sites that keep a unit within 0.019 in all twenty cases and always on the high side (C-0036), but site by site it fails the 0.05 criterion in every configuration (C-0037). So what the term may be said to predict is how many sites hold a unit across an ensemble, not which sites do, and the criterion itself was later found not to discriminate between forms at this sample size: see [`the-bin-criterion.md`](the-bin-criterion.md).
+
 ## 5. Fidelity for compositional inheritance (D-0005)
 
 For a unit that inherits composition rather than sequence, with $k$ essential kinds and $m$ copies of each split at random at division,
@@ -104,13 +106,13 @@ p(s) = \frac{R-1}{R - e^{-(R-1)\,s/\tau}} \;\xrightarrow{\;s\to\infty\;}\; 1 - \
 
 <p align="center"><img src="figures/charts/parameters.svg" width="100%" alt="The parameters of the formula, with their units, roles and measurements"></p>
 
-D1 to D5 are the five measurements of I-0001. Which of them identify $r$, $q$ and $\tau$, and how well near $R = 1$, is in C-0008 to C-0012 and C-0034.
+D1 to D5 are the five measurements of I-0001. Which of them identify $r$, $q$ and $\tau$, and how well near $R = 1$, is in C-0008, C-0009, C-0010, C-0011, C-0034 and C-0035; the earlier C-0012 and C-0013 on the same question are withdrawn.
 
 ### Below the threshold a pattern lasts only while it is supplied
 
 <p align="center"><img src="figures/charts/stock-after-cut.svg" width="90%" alt="The stock of heritable units after the drive is cut"></p>
 
-The saturating test model of Q-0002 ([`analysis/q0002/fit_study.py`](../analysis/q0002/fit_study.py), $K = 40$, $q = 0.9$, $\tau = 10$), closed to influx, with the drive on for three lifetimes and then cut, at the four values of $R$ used in I-0001. At $R = 0.5$ the stock runs down to almost nothing within ten lifetimes; at $R = 2$ it settles at 18 units. At $R = 0.9$ and $1.1$ both curves still fall ten lifetimes after the cut, one towards zero and the other towards a small plateau: near one the two are slow to tell apart, which is what C-0012 measured for the fits.
+The saturating test model of Q-0002 ([`analysis/q0002/fit_study.py`](../analysis/q0002/fit_study.py), $K = 40$, $q = 0.9$, $\tau = 10$), closed to influx, with the drive on for three lifetimes and then cut, at the four values of $R$ used in I-0001. At $R = 0.5$ the stock runs down to almost nothing within ten lifetimes; at $R = 2$ it settles at 18 units. At $R = 0.9$ and $1.1$ both curves still fall ten lifetimes after the cut, one towards zero and the other towards a small plateau: near one the two are slow to tell apart, which is what C-0034 measures for the fits, restating the withdrawn C-0012 on independent random streams.
 
 ### One founder: the chance that its line lasts
 
@@ -132,4 +134,4 @@ The saturating test model of Q-0002 ([`analysis/q0002/fit_study.py`](../analysis
 
 ## Records
 
-[C-0001](../claims/C-0001.md) · [C-0002](../claims/C-0002.md) · [C-0003](../claims/C-0003.md) · [C-0032](../claims/C-0032.md) · [D-0002](../decisions/D-0002.md) · [D-0005](../decisions/D-0005.md) · [D-0011](../decisions/D-0011.md) · [D-0012](../decisions/D-0012.md)
+[C-0001](../claims/C-0001.md) · [C-0002](../claims/C-0002.md) · [C-0003](../claims/C-0003.md) · [C-0032](../claims/C-0032.md) · [C-0036](../claims/C-0036.md) · [C-0037](../claims/C-0037.md) · [D-0002](../decisions/D-0002.md) · [D-0005](../decisions/D-0005.md) · [D-0011](../decisions/D-0011.md) · [D-0012](../decisions/D-0012.md) · [D-0013](../decisions/D-0013.md)

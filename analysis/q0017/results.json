@@ -1,0 +1,777 @@
+{
+ "mode": "run",
+ "seeds": 200,
+ "seed0": 9400,
+ "configs": {
+  "A": {
+   "mig": 0.01,
+   "I": 0
+  },
+  "B": {
+   "mig": 0.03,
+   "I": 0
+  },
+  "C": {
+   "mig": 0,
+   "I": 0.02
+  },
+  "D": {
+   "mig": 0.01,
+   "I": 0.02
+  }
+ },
+ "h": 0.25,
+ "iterations": 8,
+ "tol": 0.002,
+ "seconds": 95,
+ "results": {
+  "A": {
+   "drying": {
+    "sites": 12800,
+    "predicted_keep": 0.4979,
+    "observed_keep": 0.4868,
+    "bins": [
+     {
+      "from": 0,
+      "sites": 5011,
+      "predicted": 0.0487,
+      "observed": 0.0463
+     },
+     {
+      "from": 0.2,
+      "sites": 1117,
+      "predicted": 0.2949,
+      "observed": 0.2874
+     },
+     {
+      "from": 0.4,
+      "sites": 866,
+      "predicted": 0.4969,
+      "observed": 0.4561
+     },
+     {
+      "from": 0.6,
+      "sites": 930,
+      "predicted": 0.7069,
+      "observed": 0.6656
+     },
+     {
+      "from": 0.8,
+      "sites": 4876,
+      "predicted": 0.9665,
+      "observed": 0.9565
+     }
+    ]
+   },
+   "cycles": {
+    "sites": 12800,
+    "predicted_keep": 0.1291,
+    "observed_keep": 0.1193,
+    "bins": [
+     {
+      "from": 0,
+      "sites": 10533,
+      "predicted": 0.0201,
+      "observed": 0.0157
+     },
+     {
+      "from": 0.2,
+      "sites": 678,
+      "predicted": 0.288,
+      "observed": 0.2434
+     },
+     {
+      "from": 0.4,
+      "sites": 380,
+      "predicted": 0.502,
+      "observed": 0.4868
+     },
+     {
+      "from": 0.6,
+      "sites": 357,
+      "predicted": 0.7035,
+      "observed": 0.6443
+     },
+     {
+      "from": 0.8,
+      "sites": 852,
+      "predicted": 0.9437,
+      "observed": 0.9178
+     }
+    ]
+   },
+   "mineral": {
+    "sites": 12800,
+    "predicted_keep": 0.5026,
+    "observed_keep": 0.4895,
+    "bins": [
+     {
+      "from": 0,
+      "sites": 4969,
+      "predicted": 0.0486,
+      "observed": 0.0463
+     },
+     {
+      "from": 0.2,
+      "sites": 1124,
+      "predicted": 0.2955,
+      "observed": 0.2633
+     },
+     {
+      "from": 0.4,
+      "sites": 845,
+      "predicted": 0.4981,
+      "observed": 0.4414
+     },
+     {
+      "from": 0.6,
+      "sites": 894,
+      "predicted": 0.7049,
+      "observed": 0.6678
+     },
+     {
+      "from": 0.8,
+      "sites": 4968,
+      "predicted": 0.9679,
+      "observed": 0.9599
+     }
+    ]
+   },
+   "copies": {
+    "sites": 12800,
+    "predicted_keep": 0.5097,
+    "observed_keep": 0.5015,
+    "bins": [
+     {
+      "from": 0,
+      "sites": 4901,
+      "predicted": 0.0486,
+      "observed": 0.0451
+     },
+     {
+      "from": 0.2,
+      "sites": 1106,
+      "predicted": 0.2944,
+      "observed": 0.2984
+     },
+     {
+      "from": 0.4,
+      "sites": 826,
+      "predicted": 0.495,
+      "observed": 0.4794
+     },
+     {
+      "from": 0.6,
+      "sites": 880,
+      "predicted": 0.7022,
+      "observed": 0.6625
+     },
+     {
+      "from": 0.8,
+      "sites": 5087,
+      "predicted": 0.9699,
+      "observed": 0.9611
+     }
+    ]
+   },
+   "fixed": {
+    "sites": 12800,
+    "predicted_keep": 0.5155,
+    "observed_keep": 0.5048,
+    "bins": [
+     {
+      "from": 0,
+      "sites": 4837,
+      "predicted": 0.0484,
+      "observed": 0.0432
+     },
+     {
+      "from": 0.2,
+      "sites": 1098,
+      "predicted": 0.2934,
+      "observed": 0.2632
+     },
+     {
+      "from": 0.4,
+      "sites": 828,
+      "predicted": 0.4954,
+      "observed": 0.4879
+     },
+     {
+      "from": 0.6,
+      "sites": 857,
+      "predicted": 0.7032,
+      "observed": 0.6639
+     },
+     {
+      "from": 0.8,
+      "sites": 5180,
+      "predicted": 0.9709,
+      "observed": 0.9633
+     }
+    ]
+   }
+  },
+  "B": {
+   "drying": {
+    "sites": 12800,
+    "predicted_keep": 0.5239,
+    "observed_keep": 0.509,
+    "bins": [
+     {
+      "from": 0,
+      "sites": 4630,
+      "predicted": 0.0546,
+      "observed": 0.0486
+     },
+     {
+      "from": 0.2,
+      "sites": 1154,
+      "predicted": 0.2946,
+      "observed": 0.2799
+     },
+     {
+      "from": 0.4,
+      "sites": 916,
+      "predicted": 0.4947,
+      "observed": 0.4672
+     },
+     {
+      "from": 0.6,
+      "sites": 940,
+      "predicted": 0.7018,
+      "observed": 0.6511
+     },
+     {
+      "from": 0.8,
+      "sites": 5160,
+      "predicted": 0.969,
+      "observed": 0.9548
+     }
+    ]
+   },
+   "cycles": {
+    "sites": 12800,
+    "predicted_keep": 0.127,
+    "observed_keep": 0.1165,
+    "bins": [
+     {
+      "from": 0,
+      "sites": 10541,
+      "predicted": 0.0214,
+      "observed": 0.0185
+     },
+     {
+      "from": 0.2,
+      "sites": 700,
+      "predicted": 0.2853,
+      "observed": 0.2614
+     },
+     {
+      "from": 0.4,
+      "sites": 405,
+      "predicted": 0.4972,
+      "observed": 0.4099
+     },
+     {
+      "from": 0.6,
+      "sites": 373,
+      "predicted": 0.7041,
+      "observed": 0.622
+     },
+     {
+      "from": 0.8,
+      "sites": 781,
+      "predicted": 0.9428,
+      "observed": 0.9155
+     }
+    ]
+   },
+   "mineral": {
+    "sites": 12800,
+    "predicted_keep": 0.5269,
+    "observed_keep": 0.5127,
+    "bins": [
+     {
+      "from": 0,
+      "sites": 4593,
+      "predicted": 0.0548,
+      "observed": 0.0459
+     },
+     {
+      "from": 0.2,
+      "sites": 1156,
+      "predicted": 0.2944,
+      "observed": 0.2777
+     },
+     {
+      "from": 0.4,
+      "sites": 915,
+      "predicted": 0.4954,
+      "observed": 0.4809
+     },
+     {
+      "from": 0.6,
+      "sites": 935,
+      "predicted": 0.7022,
+      "observed": 0.6471
+     },
+     {
+      "from": 0.8,
+      "sites": 5201,
+      "predicted": 0.9694,
+      "observed": 0.9587
+     }
+    ]
+   },
+   "copies": {
+    "sites": 12800,
+    "predicted_keep": 0.53,
+    "observed_keep": 0.5117,
+    "bins": [
+     {
+      "from": 0,
+      "sites": 4554,
+      "predicted": 0.055,
+      "observed": 0.0461
+     },
+     {
+      "from": 0.2,
+      "sites": 1151,
+      "predicted": 0.2938,
+      "observed": 0.2789
+     },
+     {
+      "from": 0.4,
+      "sites": 914,
+      "predicted": 0.4947,
+      "observed": 0.4442
+     },
+     {
+      "from": 0.6,
+      "sites": 937,
+      "predicted": 0.7022,
+      "observed": 0.6425
+     },
+     {
+      "from": 0.8,
+      "sites": 5244,
+      "predicted": 0.9697,
+      "observed": 0.9556
+     }
+    ]
+   },
+   "fixed": {
+    "sites": 12800,
+    "predicted_keep": 0.5321,
+    "observed_keep": 0.5214,
+    "bins": [
+     {
+      "from": 0,
+      "sites": 4515,
+      "predicted": 0.0548,
+      "observed": 0.0483
+     },
+     {
+      "from": 0.2,
+      "sites": 1153,
+      "predicted": 0.2921,
+      "observed": 0.2862
+     },
+     {
+      "from": 0.4,
+      "sites": 927,
+      "predicted": 0.4947,
+      "observed": 0.4671
+     },
+     {
+      "from": 0.6,
+      "sites": 933,
+      "predicted": 0.7032,
+      "observed": 0.6656
+     },
+     {
+      "from": 0.8,
+      "sites": 5272,
+      "predicted": 0.9698,
+      "observed": 0.9621
+     }
+    ]
+   }
+  },
+  "C": {
+   "drying": {
+    "sites": 12800,
+    "predicted_keep": 0.4812,
+    "observed_keep": 0.4709,
+    "bins": [
+     {
+      "from": 0,
+      "sites": 5212,
+      "predicted": 0.044,
+      "observed": 0.0443
+     },
+     {
+      "from": 0.2,
+      "sites": 1084,
+      "predicted": 0.2925,
+      "observed": 0.2648
+     },
+     {
+      "from": 0.4,
+      "sites": 857,
+      "predicted": 0.4967,
+      "observed": 0.4586
+     },
+     {
+      "from": 0.6,
+      "sites": 938,
+      "predicted": 0.7084,
+      "observed": 0.661
+     },
+     {
+      "from": 0.8,
+      "sites": 4709,
+      "predicted": 0.9604,
+      "observed": 0.955
+     }
+    ]
+   },
+   "cycles": {
+    "sites": 12800,
+    "predicted_keep": 0.1384,
+    "observed_keep": 0.1317,
+    "bins": [
+     {
+      "from": 0,
+      "sites": 10399,
+      "predicted": 0.0207,
+      "observed": 0.0191
+     },
+     {
+      "from": 0.2,
+      "sites": 676,
+      "predicted": 0.2904,
+      "observed": 0.2707
+     },
+     {
+      "from": 0.4,
+      "sites": 398,
+      "predicted": 0.4977,
+      "observed": 0.4548
+     },
+     {
+      "from": 0.6,
+      "sites": 371,
+      "predicted": 0.701,
+      "observed": 0.6334
+     },
+     {
+      "from": 0.8,
+      "sites": 956,
+      "predicted": 0.9439,
+      "observed": 0.9289
+     }
+    ]
+   },
+   "mineral": {
+    "sites": 12800,
+    "predicted_keep": 0.4848,
+    "observed_keep": 0.479,
+    "bins": [
+     {
+      "from": 0,
+      "sites": 5199,
+      "predicted": 0.0439,
+      "observed": 0.0477
+     },
+     {
+      "from": 0.2,
+      "sites": 1078,
+      "predicted": 0.293,
+      "observed": 0.2894
+     },
+     {
+      "from": 0.4,
+      "sites": 837,
+      "predicted": 0.4972,
+      "observed": 0.4564
+     },
+     {
+      "from": 0.6,
+      "sites": 910,
+      "predicted": 0.7081,
+      "observed": 0.6857
+     },
+     {
+      "from": 0.8,
+      "sites": 4776,
+      "predicted": 0.9633,
+      "observed": 0.9558
+     }
+    ]
+   },
+   "copies": {
+    "sites": 12800,
+    "predicted_keep": 0.4945,
+    "observed_keep": 0.4858,
+    "bins": [
+     {
+      "from": 0,
+      "sites": 5155,
+      "predicted": 0.0438,
+      "observed": 0.0429
+     },
+     {
+      "from": 0.2,
+      "sites": 1053,
+      "predicted": 0.296,
+      "observed": 0.2915
+     },
+     {
+      "from": 0.4,
+      "sites": 787,
+      "predicted": 0.4987,
+      "observed": 0.4778
+     },
+     {
+      "from": 0.6,
+      "sites": 850,
+      "predicted": 0.7064,
+      "observed": 0.6506
+     },
+     {
+      "from": 0.8,
+      "sites": 4955,
+      "predicted": 0.9684,
+      "observed": 0.9608
+     }
+    ]
+   },
+   "fixed": {
+    "sites": 12800,
+    "predicted_keep": 0.5028,
+    "observed_keep": 0.4953,
+    "bins": [
+     {
+      "from": 0,
+      "sites": 5118,
+      "predicted": 0.0436,
+      "observed": 0.0406
+     },
+     {
+      "from": 0.2,
+      "sites": 1017,
+      "predicted": 0.2976,
+      "observed": 0.2517
+     },
+     {
+      "from": 0.4,
+      "sites": 755,
+      "predicted": 0.4997,
+      "observed": 0.4874
+     },
+     {
+      "from": 0.6,
+      "sites": 792,
+      "predicted": 0.7056,
+      "observed": 0.7008
+     },
+     {
+      "from": 0.8,
+      "sites": 5118,
+      "predicted": 0.9718,
+      "observed": 0.9678
+     }
+    ]
+   }
+  },
+  "D": {
+   "drying": {
+    "sites": 12800,
+    "predicted_keep": 0.5123,
+    "observed_keep": 0.4996,
+    "bins": [
+     {
+      "from": 0,
+      "sites": 4819,
+      "predicted": 0.0496,
+      "observed": 0.0444
+     },
+     {
+      "from": 0.2,
+      "sites": 1141,
+      "predicted": 0.2941,
+      "observed": 0.2848
+     },
+     {
+      "from": 0.4,
+      "sites": 847,
+      "predicted": 0.4951,
+      "observed": 0.4652
+     },
+     {
+      "from": 0.6,
+      "sites": 905,
+      "predicted": 0.702,
+      "observed": 0.6541
+     },
+     {
+      "from": 0.8,
+      "sites": 5088,
+      "predicted": 0.9686,
+      "observed": 0.9572
+     }
+    ]
+   },
+   "cycles": {
+    "sites": 12800,
+    "predicted_keep": 0.1377,
+    "observed_keep": 0.1309,
+    "bins": [
+     {
+      "from": 0,
+      "sites": 10398,
+      "predicted": 0.0219,
+      "observed": 0.0203
+     },
+     {
+      "from": 0.2,
+      "sites": 692,
+      "predicted": 0.2893,
+      "observed": 0.2558
+     },
+     {
+      "from": 0.4,
+      "sites": 414,
+      "predicted": 0.4945,
+      "observed": 0.4565
+     },
+     {
+      "from": 0.6,
+      "sites": 384,
+      "predicted": 0.7008,
+      "observed": 0.6484
+     },
+     {
+      "from": 0.8,
+      "sites": 912,
+      "predicted": 0.9437,
+      "observed": 0.932
+     }
+    ]
+   },
+   "mineral": {
+    "sites": 12800,
+    "predicted_keep": 0.5152,
+    "observed_keep": 0.5056,
+    "bins": [
+     {
+      "from": 0,
+      "sites": 4798,
+      "predicted": 0.0498,
+      "observed": 0.05
+     },
+     {
+      "from": 0.2,
+      "sites": 1129,
+      "predicted": 0.2944,
+      "observed": 0.2666
+     },
+     {
+      "from": 0.4,
+      "sites": 852,
+      "predicted": 0.4958,
+      "observed": 0.4754
+     },
+     {
+      "from": 0.6,
+      "sites": 890,
+      "predicted": 0.7032,
+      "observed": 0.6708
+     },
+     {
+      "from": 0.8,
+      "sites": 5131,
+      "predicted": 0.9696,
+      "observed": 0.9606
+     }
+    ]
+   },
+   "copies": {
+    "sites": 12800,
+    "predicted_keep": 0.5197,
+    "observed_keep": 0.5134,
+    "bins": [
+     {
+      "from": 0,
+      "sites": 4761,
+      "predicted": 0.0501,
+      "observed": 0.055
+     },
+     {
+      "from": 0.2,
+      "sites": 1101,
+      "predicted": 0.2938,
+      "observed": 0.2788
+     },
+     {
+      "from": 0.4,
+      "sites": 863,
+      "predicted": 0.4953,
+      "observed": 0.4855
+     },
+     {
+      "from": 0.6,
+      "sites": 872,
+      "predicted": 0.7037,
+      "observed": 0.6491
+     },
+     {
+      "from": 0.8,
+      "sites": 5203,
+      "predicted": 0.9705,
+      "observed": 0.9643
+     }
+    ]
+   },
+   "fixed": {
+    "sites": 12800,
+    "predicted_keep": 0.5229,
+    "observed_keep": 0.5114,
+    "bins": [
+     {
+      "from": 0,
+      "sites": 4731,
+      "predicted": 0.0502,
+      "observed": 0.0431
+     },
+     {
+      "from": 0.2,
+      "sites": 1092,
+      "predicted": 0.2942,
+      "observed": 0.2921
+     },
+     {
+      "from": 0.4,
+      "sites": 856,
+      "predicted": 0.496,
+      "observed": 0.4579
+     },
+     {
+      "from": 0.6,
+      "sites": 867,
+      "predicted": 0.7036,
+      "observed": 0.669
+     },
+     {
+      "from": 0.8,
+      "sites": 5254,
+      "predicted": 0.9708,
+      "observed": 0.9614
+     }
+    ]
+   }
+  }
+ }
+}

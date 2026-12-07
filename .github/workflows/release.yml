@@ -31,6 +31,11 @@ jobs:
         with:
           python-version: "3.12"
 
+      # The release gate runs the same test suite as ci.yml, and its Node tests are skipped without this.
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
       - name: Identity for the tests that commit in a scratch repository
         run: |
           git config --global user.name "ci"

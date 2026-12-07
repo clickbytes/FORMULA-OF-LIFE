@@ -150,7 +150,7 @@ PARAMS = [
     (r"$s(a)$", "age weighting", "", "how making depends on the parent's age", "not in D1 to D5; one in the test model"),
     (r"$m(x)$", "scatter shape", "a distribution", "where products that do not keep the state land", "not needed for R"),
     (r"$R=r\,q\,\tau$", "the threshold number", "a count", "heritable units one unit makes in its life", "all five together"),
-    (r"$g(n),\ K$", "saturation, capacity", "0 to 1; units", "making slows as the setting fills", "fitted with K free (C-0012)"),
+    (r"$g(n),\ K$", "saturation, capacity", "0 to 1; units", "making slows as the setting fills", "fitted with K free (C-0034)"),
     (r"$F(t)$", "founder supply", "1 / time", "rate at which single founders appear", "not yet measured"),
     (r"$\pi$", "founder survival", "0 to 1", "chance that one founder's line lasts", "limiting dilution (Q-0015)"),
     (r"$\Lambda$", "expected lasting lines", "a number", r"$\int F\,\pi\,dt$", "from F and π"),
@@ -227,7 +227,7 @@ def chart_stock():
     ax.set_ylabel("heritable units N")
     foot(fig, "Computed, not measured: the saturating test model of Q-0002 (analysis/q0002/fit_study.py, capacity K = 40, "
          "q = 0.9),\nwith influx set to zero. Near one the run-down and the settling are slow: this is why R = 0.9 and 1.1 "
-         "are hard to tell apart (C-0012).")
+         "are hard to tell apart (C-0034).")
     save(fig, "stock-after-cut")
 
 

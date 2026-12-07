@@ -34,11 +34,23 @@ Generated from the question records in `questions/`: where the thinking forks, w
 
 **What would close it.** A two-type chain on one site (the lineage being followed and all the others) or a direct simulation of the first lasting lineage's founding time against a form that includes the others' occupancy, with its prediction fixed before the run, on the seeds and capacities of I-0011.
 
-## Q-0017 · Does the origin term hold with exchange between neighbouring sites and with influx, when founders come from outside the site?
+## Q-0019 · Which supplies must be cut for a setting to count as self-maintaining: rung by rung, or all at once?
 
-**Status:** open · **Needs:** data · [record](questions/Q-0017.md)
+**Status:** open · **Needs:** author · [record](questions/Q-0019.md)
 
-**What would close it.** The site chain extended with immigration from neighbours (coupled sites, or a mean-field flux) and from influx, its prediction fixed before rerunning the ensembles of I-0011 with exchange and influx switched on.
+**What would close it.** A decision, by the author, that states the closure rung by rung: for a stated rung, which classes of material may keep arriving (supply J of lower rungs), which must be cut (influx I at or above the rung), and how the threshold R = r q tau and the origin term of D-0012 are read when only part of the inventory is closed. It has to keep the falsifier of D-0002 usable: the measurement of R on one unit must stay possible under the closure it names, and the five designs of I-0001 must still be the designs. An answer that cuts the other way is also an answer: that the term stays all-or-nothing and the project says so, naming what it then cannot speak about.
+
+## Q-0020 · Does the generation limit of a fed synthetic cell follow from the dilution of a kind it does not make?
+
+**Status:** open · **Needs:** data · [record](questions/Q-0020.md)
+
+**What would close it.** The numbers of the full preprint (T-0004): the initial copy number per cell of each kind the cell does not make, in particular ribosomes; the number of divisions per cell; and the generation at which protein synthesis stops, with its spread over cells. Then the prediction of C-0014 and C-0015 computed for that k and that starting stock, fixed before the comparison, and set against the observed generation. Agreement within the spread would make the dilution law the explanation and give q for this cell. A generation limit that does not move with the starting copy number, or that is reached earlier than halving allows, would name a mechanism outside the law: assembly that fails for a reason other than a missing part, or damage that accumulates. The authors' own attribution to ribosome assembly is the competing reading and has to be weighed, not assumed away.
+
+## Q-0021 · Does the origin term hold when the setting's capacity grows, as it does for a compartment fed with material that adds volume but not the copied kind?
+
+**Status:** open · **Needs:** data · [record](questions/Q-0021.md)
+
+**What would close it.** The site chain run with K(t) rising on a schedule instead of a constant K, its prediction fixed before the run, against the scene's model with the same growth. The forms are in `maquette/spark-model.js` and the growth is one line in both; the work is in choosing the schedule honestly and in fixing the prediction first. Three outcomes. If substituting K(t) predicts the share and the bins as well as a constant K does on independent sites, growth is a reparametrisation and the question closes for the term. If it predicts the share but not the sites, it has the same shape of failure as D-0013 found for exchange, and the two should be read together. If it predicts neither, then the rate's dependence on concentration has to enter the formulation explicitly, which is a decision about C-0002 and not about the origin term.
 
 ## Settled
 
@@ -53,4 +65,5 @@ Generated from the question records in `questions/`: where the thinking forks, w
 - [Q-0012](questions/Q-0012.md) · With a converged optimiser, do the earlier fit studies stand: can the five designed measurements separate R 0.9 from 1.1 at 10 percent noise after all? · answered by D-0010
 - [Q-0013](questions/Q-0013.md) · Does the spark function, founders times the probability of establishment, predict where and when lineages that keep themselves are founded? · answered by C-0025, C-0026
 - [Q-0014](questions/Q-0014.md) · Does the spark function with the quasi-extinction of a saturated population predict which sites keep a lineage? · answered by D-0011
+- [Q-0017](questions/Q-0017.md) · Does the origin term hold with exchange between neighbouring sites and with influx, when founders come from outside the site? · answered by D-0013
 - [Q-0018](questions/Q-0018.md) · Do the fit studies' shares hold when every replicate has an independent random stream? · answered by C-0034, C-0035

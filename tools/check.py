@@ -21,6 +21,14 @@ import records as R  # noqa: E402
 # Prose in which a mention of a record's id must name a record that exists.
 PROSE = ["HYPOTHESIS.md", "CHANGELOG.md", "analysis/README.md"]
 
+# What a reader meets first: the equations page, the generators of its figures, and the figures drawn.
+# A claim that has been withdrawn or refuted was found wrong, and may be named there only on a line that
+# says so. A decision that has been superseded was restated, not found wrong, so it may be named when
+# the line also names what superseded it. The rest of docs/ is left out on purpose: it legitimately
+# names the records of the sibling projects, whose identifiers are not this project's.
+FACE = ["docs/formula.md", "docs/figures/**/*.py", "docs/figures/**/*.svg"]
+WRONG = ("withdrawn", "refuted")
+
 import generate  # noqa: E402
 
 MARKERS = generate.MARKERS
@@ -268,6 +276,28 @@ def check_ids(s):
                 s.err("ids", where, "mentions %s, and no such record exists" % m.group(0))
 
 
+def check_face(s):
+    """The public face cites no record that was found wrong, and no superseded decision without its successor."""
+    import glob
+    wrong = {r["id"]: str(r["fields"].get("status")) for r in s.records
+             if str(r["fields"].get("status", "")) in WRONG}
+    later = {r["id"]: str(r["fields"].get("superseded_by") or "") for r in s.records
+             if str(r["fields"].get("status", "")) == "superseded"}
+    root = R.path(".")
+    files = sorted({os.path.relpath(f, root).replace(os.sep, "/")
+                    for pattern in FACE for f in glob.glob(os.path.join(root, pattern), recursive=True)})
+    for where in files:
+        for n, line in enumerate(R.read_text(R.path(where)).splitlines(), 1):
+            for m in R.ID_RE.finditer(line):
+                i = m.group(0)
+                if i in wrong and not any(w in line.lower() for w in WRONG):
+                    s.err("face", "%s:%d" % (where, n),
+                          "cites %s, which is %s, on a line that does not say so; cite what replaced it" % (i, wrong[i]))
+                elif i in later and (not later[i] or later[i] not in line):
+                    s.err("face", "%s:%d" % (where, n),
+                          "cites %s, which is superseded, without naming %s" % (i, later[i] or "what superseded it"))
+
+
 def check_version(s):
     """One version number, stated alike in every file; released or in progress, which the changelog decides."""
     v = R.version()
@@ -404,6 +434,7 @@ CHECKS = [
     ("evidence", check_evidence),
     ("sources", check_sources),
     ("ids", check_ids),
+    ("face", check_face),
     ("version", check_version),
     ("branch", check_branch),
     ("changelog", check_changelog),

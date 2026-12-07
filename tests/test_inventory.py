@@ -5,6 +5,9 @@ import subprocess
 import sys
 import unittest
 
+sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
+import restore  # noqa: E402
+
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 RES = ROOT / "analysis" / "results"
 
@@ -17,6 +20,7 @@ class Inventory(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
         saved = {f: (RES / f).read_text(encoding="utf-8") for f in ("balance_params.json", "balance_model.json")}
+        restore.keep(cls, *(RES / f for f in saved))
         run("balance_inventory.py")
         run("balance_model.py")
         cls.regenerated = {f: (RES / f).read_text(encoding="utf-8") for f in saved}

@@ -4,7 +4,7 @@
 
 Paweł Potępa
 
-**Version 0.12.0** · a research programme, not peer reviewed
+**Version 0.13.0** · a research programme, not peer reviewed
 
 ## Abstract
 
@@ -28,6 +28,7 @@ Paweł Potępa
 | [D-0009](../decisions/D-0009.md) | Fit studies use 1,000 Nelder-Mead iterations and five starts with a convergence check, and shares computed with the old budget are provisional until rerun | 2026-12-07 |
 | [D-0010](../decisions/D-0010.md) | The falsifier applies at the threshold itself for designs with at most 2 percent noise at 10 readings, by the rule of D-0008 applied to converged fits | 2026-12-07 |
 | [D-0012](../decisions/D-0012.md) | The origin term stands as D-0011 stated it, with its novelty narrowed to what a forward-citation check did not find published | 2026-12-07 |
+| [D-0013](../decisions/D-0013.md) | The origin term is not extended to exchange or influx: the mean-field grid of coupled chains is not adopted | 2026-12-07 |
 
 ## 2. Claims and their evidence
 
@@ -70,6 +71,8 @@ Every claim of this paper is listed here with its type, its status, whether it w
 | [C-0033](../claims/C-0033.md) | Treating lineages one by one with saturation places the founding of lasting lineages too early, by 2 to 57 time units, most on small sites | computation | computed | unknown | not compared |
 | [C-0034](../claims/C-0034.md) | With an independent random stream per replicate, 10 readings separate R 0.9 from 1.1 in at least 80 percent of replicates only at 2 percent noise; at 5 percent five seeds average 0.77 and 0.79 | computation | computed | unknown | not compared |
 | [C-0035](../claims/C-0035.md) | Across five independent seeds the share at 5 percent noise and 10 readings varies by 0.025 and 0.018, more than one binomial standard error: a single run's share is uncertain by about 0.02 | computation | computed | unknown | not compared |
+| [C-0036](../claims/C-0036.md) | With exchange and influx, the grid of coupled chains predicts the share of sites keeping a unit within 0.019 in all twenty cases, one-sidedly high | computation | computed | unknown | not compared |
+| [C-0037](../claims/C-0037.md) | The same prediction fails site by site: in every configuration, including influx without exchange, a bin of at least 200 sites is off by more than 0.05, up to 0.087 | computation | computed | unknown | not compared |
 
 ## 3. What is open
 
@@ -82,4 +85,6 @@ The questions this work has not settled, each with what would close it and what 
 | [Q-0010](../questions/Q-0010.md) | Does a single-vesicle record of the FR2 transfers show which vesicles carry the donor's state and which do not? | open | data, laboratory | Imaging or sorting of single vesicles before and after a transfer, with the donor state labelled, and the share of recipient vesicles that keep it compared with (1 − 2^−m)^k at the measured copy number. It needs laborat… |
 | [Q-0015](../questions/Q-0015.md) | Does the share of single-founder compartments in which a replicator takes off equal 1 - 1/R, with R measured independently from growth and decay? | open | laboratory | A paired measurement on one replicator system, for example a cross-catalytic RNA ligase pair (Lincoln and Joyce 2009) or a Qβ replicase template: R from growth and decay curves, π̂ from limiting dilution, at two or more… |
 | [Q-0016](../questions/Q-0016.md) | When was the lineage that lasts founded: does a form with competition between lineages on one site place its founding time? | open | data | A two-type chain on one site (the lineage being followed and all the others) or a direct simulation of the first lasting lineage's founding time against a form that includes the others' occupancy, with its prediction fi… |
-| [Q-0017](../questions/Q-0017.md) | Does the origin term hold with exchange between neighbouring sites and with influx, when founders come from outside the site? | open | data | The site chain extended with immigration from neighbours (coupled sites, or a mean-field flux) and from influx, its prediction fixed before rerunning the ensembles of I-0011 with exchange and influx switched on. |
+| [Q-0019](../questions/Q-0019.md) | Which supplies must be cut for a setting to count as self-maintaining: rung by rung, or all at once? | open | author | A decision, by the author, that states the closure rung by rung: for a stated rung, which classes of material may keep arriving (supply J of lower rungs), which must be cut (influx I at or above the rung), and how the t… |
+| [Q-0020](../questions/Q-0020.md) | Does the generation limit of a fed synthetic cell follow from the dilution of a kind it does not make? | open | data | The numbers of the full preprint (T-0004): the initial copy number per cell of each kind the cell does not make, in particular ribosomes; the number of divisions per cell; and the generation at which protein synthesis s… |
+| [Q-0021](../questions/Q-0021.md) | Does the origin term hold when the setting's capacity grows, as it does for a compartment fed with material that adds volume but not the copied kind? | open | data | The site chain run with K(t) rising on a schedule instead of a constant K, its prediction fixed before the run, against the scene's model with the same growth. The forms are in `maquette/spark-model.js` and the growth i… |

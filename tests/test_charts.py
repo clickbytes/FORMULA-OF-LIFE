@@ -7,6 +7,9 @@ import subprocess
 import sys
 import unittest
 
+sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
+import restore  # noqa: E402
+
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 RES = ROOT / "docs" / "figures" / "charts" / "charts.json"
 
@@ -20,6 +23,7 @@ class Charts(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
         cls.saved = RES.read_text(encoding="utf-8")
+        restore.keep(cls, RES)
         subprocess.run([sys.executable, "-I", str(ROOT / "docs" / "figures" / "charts" / "simulate.py")],
                        check=True, capture_output=True)
         cls.d = json.loads(RES.read_text(encoding="utf-8"))

@@ -1,6 +1,6 @@
 # FORMULA-OF-LIFE: the hypothesis
 
-**Version:** 0.12.0
+**Version:** 0.13.0
 
 **Status:** a research programme, not a confirmed theory. Unpublished and not peer reviewed.
 
@@ -34,9 +34,10 @@ Written on 2026-12-06, before any measurement of a natural setting (D-0002):
 
 ## What remains
 
-1. Q-0017: the origin term with exchange between settings and influx, founders from outside the site.
-2. Q-0016: when the lasting lineage was founded, with competition between lineages.
+1. Q-0016: when the lasting lineage was founded, with competition between lineages. It keeps its own merits; the reason I-0013 gave for recommending it does not hold, and no mechanism for the bin failure is named here (see the changelog for 0.13.0).
+2. Q-0019: which supplies must be cut for a setting to count as self-maintaining, rung by rung. A fed cell replicates its genome by its own encoded functions yet takes its ribosomes from outside (S-0008), so the term read strictly excludes every cell. It needs the author, and it bears on what influx a falsifier may allow.
 3. Q-0015: establishment measured in the laboratory by limiting dilution against an independently measured R.
-4. Q-0010: single vesicles in a transfer, to read the FR2 split directly. It needs laboratory data.
-5. Q-0003: which natural setting can carry the measurements on one unit, now at a stated precision (at most 2 percent at 10 readings; 5 percent may do with 20 or more, not yet adopted).
-6. Q-0004: additive or multiplicative production, on a graded series.
+4. Q-0020: whether the generation limit of a fed cell follows from the compositional-fidelity law of C-0014 and C-0015.
+5. Q-0010: single vesicles in a transfer, to read the FR2 split directly. It needs laboratory data.
+6. Q-0003: which natural setting can carry the measurements on one unit, now at a stated precision (at most 2 percent at 10 readings; 5 percent may do with 20 or more, not yet adopted).
+7. Q-0004: additive or multiplicative production, on a graded series.

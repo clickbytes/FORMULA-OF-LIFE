@@ -5,6 +5,14 @@
 
 This is a research compendium. What the project knows is held in records, one file each: claims with their evidence and status, open questions with what would close them, decisions, sources with how far each was read, and outstanding work. Evidence is append-only; a claim changes status and is never reworded to earn one; a wrong claim stays, marked as refuted. Every statement below the title is either a fixed description of this form or computed from those records.
 
+## The formula in pictures
+
+![How the balance works: supply feeds a pool, the pool assembles heritable units, units make new units with fidelity q or error copies, everything is lost after its lifetime, and the threshold is R = r q tau](docs/figures/balance.svg)
+
+![The spark in time for one site of a drying pool: R rises and crosses one, founders keep arriving, each keeps itself only with probability pi, and the chance that a lasting lineage has been founded accumulates after the threshold](docs/figures/origin.svg)
+
+The figures are drawn from the model and the saved results by `node analysis/figures/make_figures.js`; the step-by-step account of the formula, and what its tests found, follow below.
+
 ## What the project proposes
 
 Organised material of every kind the lab's projects study, from one-carbon compounds to lineages, obeys one balance: what is present at each organisation rung and age is what was supplied fresh, what arrived already old, and what existing material made, less what was lost (C-0001). The origin of a self-maintaining organisation is the crossing, on some rung and in a setting closed to influx, of the threshold R = r·q·τ above one, where r is the rate at which existing units make new ones, q the fidelity with which they keep their state, and τ their lifetime (C-0002, D-0002). Below the threshold a pattern lasts only as long as it is supplied; above it, it keeps itself. How probably a setting holds self-maintaining material by a time T is P(n(T) > 0) for the birth–death–immigration process of its organised units: founders arriving at a rate F(t), each unit making a heritable unit at rate r q g(n) with saturation g(n), and units lost at 1/τ (D-0011, restated with its sources and scope by D-0012; C-0032). For rare founders far from saturation this is 1 − e^(−Λ), with Λ = ∫ F π dt and π the time-varying survival of one founder, 1 − 1/R when the rates are constant; this holds for first-order production, and for cooperative production the probability of reaching the organised state takes the place of π (D-0012).
@@ -56,17 +64,17 @@ Every symbol of the formula: what it is, its unit, its role, and which of the fi
 
 ## State
 
-**Version 0.12.0**, released 2026-12-07.
+**Version 0.13.0**, released 2026-12-07.
 
 ## What is happening now
 
-- Last closed iteration: [I-0012](iterations/I-0012.md) Do the fit studies' shares hold when every replicate has an independent random stream?
-  - Question: [Q-0018](questions/Q-0018.md) Do the fit studies' shares hold when every replicate has an independent random stream?
-  - Decision: By the rules fixed before the run: C-0031 is withdrawn and restated with independent streams as C-0034; the five-seed mean at 5 percent noise does not reach 0.80 at both values, so D-0010 stands; 2 percent noise still qualifies.
-  - Direction of its changes: neutral
-- Recommended next: [Q-0017](questions/Q-0017.md) Does the origin term hold with exchange between neighbouring sites and with influx, when founders come from outside the site?
+- Last closed iteration: [I-0013](iterations/I-0013.md) Does the origin term hold with exchange between neighbouring sites and with influx, when founders come from outside the site?
+  - Question: [Q-0017](questions/Q-0017.md) Does the origin term hold with exchange between neighbouring sites and with influx, when founders come from outside the site?
+  - Decision: By the rule fixed before the run, D-0013: the origin term of D-0012 is **not** extended to settings with exchange or with influx, and the mean-field grid of coupled chains is not adopted.
+  - Direction of its changes: against
+- Recommended next: [Q-0016](questions/Q-0016.md) When was the lineage that lasts founded: does a form with competition between lineages on one site place its founding time?
   - Needs: data
-  - To be worked on the branch `version/0.13`
+  - To be worked on the branch `version/0.14`
 
 ## What has been overturned
 
@@ -81,7 +89,7 @@ Every symbol of the formula: what it is, its unit, its role, and which of the fi
 
 ## What stands
 
-29 claims stand: 3 assumed, 1 reported, 25 computed.
+31 claims stand: 3 assumed, 1 reported, 27 computed.
 
 No claim is derived yet.
 
@@ -114,26 +122,82 @@ No claim is derived yet.
 - [C-0033](claims/C-0033.md) · computation, computed · On the same sites, the median founding time of the first lineage that lasts to the end, predicted by a lineage alone on a saturating site against observed: | Scenario | K = 20 | K = 40 | K = 80 | | --- | --- | --- | --- | | drying | 127.4…
 - [C-0034](claims/C-0034.md) · computation, computed · With all five designs, a window of 12 lifetimes, the saturating fitted model, a converged fit (1,000 iterations, five starts) and an independent random stream per replicate (hashed seeds), the share of replicates on the correct side of one…
 - [C-0035](claims/C-0035.md) · computation, computed · Five independent runs of 1,000 replicates each, at 5 percent noise, 10 readings and a window of 12 lifetimes, give shares on the correct side of 0.774, 0.780, 0.805, 0.765, 0.737 at R = 0.9 (standard deviation 0.025) and 0.773, 0.814, 0.80…
+- [C-0036](claims/C-0036.md) · computation, computed · On 12,800 independent sites per scenario and configuration (the model of the 3D scene, capacity K = 40, drive cut and closure at 20 lifetimes, end at 30, fresh seeds 9400 to 9599), with exchange between neighbouring sites and with influx s…
+- [C-0037](claims/C-0037.md) · computation, computed · On the same sites and runs as C-0036, grouped into bins of the chain's predicted probability (0 to 0.2, …, 0.8 to 1) and counting only bins holding at least 200 sites, the prediction fails the 0.05 criterion in **every** configuration, inc…
 
 ## What is open, and who has to move it
 
 | Needs | Open |
 | --- | --- |
-| data (the project can do these unaided) | Q-0003 Which natural setting can carry the five measurements on one and the same unit?<br>Q-0004 In a graded series from sterile brine to biofilm, does an additive production term or the multiplicative rate model of recurrent-abiogenesis fit better?<br>Q-0010 Does a single-vesicle record of the FR2 transfers show which vesicles carry the donor's state and which do not?<br>Q-0016 When was the lineage that lasts founded: does a form with competition between lineages on one site place its founding time?<br>Q-0017 Does the origin term hold with exchange between neighbouring sites and with influx, when founders come from outside the site? |
+| data (the project can do these unaided) | Q-0003 Which natural setting can carry the five measurements on one and the same unit?<br>Q-0004 In a graded series from sterile brine to biofilm, does an additive production term or the multiplicative rate model of recurrent-abiogenesis fit better?<br>Q-0010 Does a single-vesicle record of the FR2 transfers show which vesicles carry the donor's state and which do not?<br>Q-0016 When was the lineage that lasts founded: does a form with competition between lineages on one site place its founding time?<br>Q-0020 Does the generation limit of a fed synthetic cell follow from the dilution of a kind it does not make?<br>Q-0021 Does the origin term hold when the setting's capacity grows, as it does for a compartment fed with material that adds volume but not the copied kind? |
 | laboratory | Q-0010 Does a single-vesicle record of the FR2 transfers show which vesicles carry the donor's state and which do not?<br>Q-0015 Does the share of single-founder compartments in which a replicator takes off equal 1 - 1/R, with R measured independently from growth and decay? |
 | field | Q-0003 Which natural setting can carry the five measurements on one and the same unit? |
+| author | Q-0019 Which supplies must be cut for a setting to count as self-maintaining: rung by rung, or all at once? |
 
 ## Recent versions
 
 | Version | Released | Iteration | Question | Decision | Formulation changed | Cut | Tag | Release |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| 0.13.0 | 2026-12-07 | [I-0013](iterations/I-0013.md) | Q-0017 Does the origin term hold with exchange between neighbouring sites and with influx, when founders come from outside the site? | By the rule fixed before the run, D-0013: the origin term of D-0012 is **not** extended to settings with exchange or with influx, and the mean-field grid of coupled chains is not adopted. | no | against | [v0.13.0](https://github.com/clickbytes/FORMULA-OF-LIFE/tree/v0.13.0) | [notes](https://github.com/clickbytes/FORMULA-OF-LIFE/releases/tag/v0.13.0) |
 | 0.12.0 | 2026-12-07 | [I-0012](iterations/I-0012.md) | Q-0018 Do the fit studies' shares hold when every replicate has an independent random stream? | By the rules fixed before the run: C-0031 is withdrawn and restated with independent streams as C-0034; the five-seed mean at 5 percent noise does not reach 0.80 at both values, so D-0010 stands; 2 percent noise still qualifies. | no | neutral | [v0.12.0](https://github.com/clickbytes/FORMULA-OF-LIFE/tree/v0.12.0) | [notes](https://github.com/clickbytes/FORMULA-OF-LIFE/releases/tag/v0.12.0) |
 | 0.11.0 | 2026-12-07 | [I-0011](iterations/I-0011.md) | Q-0014 Does the spark function with the quasi-extinction of a saturated population predict which sites keep a lineage? | By the rule fixed before the run, D-0011 adds the origin term to the formulation (`formulation: changed`): the probability that a setting holds self-maintaining material by T is that of the birth–death–immigration process with saturation,… | yes | for | [v0.11.0](https://github.com/clickbytes/FORMULA-OF-LIFE/tree/v0.11.0) | [notes](https://github.com/clickbytes/FORMULA-OF-LIFE/releases/tag/v0.11.0) |
 | 0.10.0 | 2026-12-07 | [I-0010](iterations/I-0010.md) | Q-0012 With a converged optimiser, do the earlier fit studies stand: can the five designed measurements separate R 0.9 from 1.1 at 10 percent noise after all? | By the rules fixed before the run: C-0012, C-0013 and C-0021 are withdrawn and replaced by C-0030, C-0029 and C-0031 with converged numbers; D-0010 supersedes D-0008 and restates the noise limit as the cheapest that reaches 0.80 at 10 read… | yes | against | [v0.10.0](https://github.com/clickbytes/FORMULA-OF-LIFE/tree/v0.10.0) | [notes](https://github.com/clickbytes/FORMULA-OF-LIFE/releases/tag/v0.10.0) |
 | 0.9.0 | 2026-12-07 | [I-0009](iterations/I-0009.md) | Q-0013 Does the spark function, founders times the probability of establishment, predict where and when lineages that keep themselves are founded? | By the rule fixed before the run, part 3 failed, so the spark function does not enter the formulation; the formulation is unchanged. | no | against | [v0.9.0](https://github.com/clickbytes/FORMULA-OF-LIFE/tree/v0.9.0) | [notes](https://github.com/clickbytes/FORMULA-OF-LIFE/releases/tag/v0.9.0) |
-| 0.8.0 | 2026-12-07 | [I-0008](iterations/I-0008.md) | Q-0011 Why do more readings at low noise lower the share on the correct side: the optimiser's iteration cap, or the model? | By the rule fixed before the run, C-0022 is withdrawn as an artefact of the method. | no | for | [v0.8.0](https://github.com/clickbytes/FORMULA-OF-LIFE/tree/v0.8.0) | [notes](https://github.com/clickbytes/FORMULA-OF-LIFE/releases/tag/v0.8.0) |
 
-The 5 newest of 12. All of them: [VERSIONS.md](VERSIONS.md).
+The 5 newest of 13. All of them: [VERSIONS.md](VERSIONS.md).
+
+## The formula, step by step
+
+**First, the balance.** Organised material of each kind is counted by its state x and its age a. It changes by ageing, it is lost at a rate λ, and it arrives in three ways: fresh supply J at age zero, influx I of material that is already organised and old, and production β by material that is already there.
+
+```math
+\frac{\partial n}{\partial t} + \frac{\partial n}{\partial a} = -\lambda(x, a, E)\, n + I(x, a, E), \qquad
+n(x, 0, t) = J(x, E) + \iint \beta(x \mid x', a', E)\, n(x', a', t)\, dx'\, da'
+```
+
+**Second, production by what exists.** A unit makes new units at a rate r. A share q of them inherit its pattern; the rest are copies with errors, which cannot copy themselves.
+
+```math
+\beta(x \mid x', a', E) = r(x', E)\, s(a') \left[\, q\, \delta(x - x') + (1 - q)\, m(x) \,\right]
+```
+
+**Third, the threshold.** Over its lifetime τ a unit leaves R heritable units. Below one, a pattern lasts only while it is supplied; above one, it keeps itself when the supply is cut and the setting is closed to influx. With several kinds of unit that make each other, R is the largest eigenvalue of the matrix K of offspring per lifetime. For compartments that inherit their composition, q is the chance that a daughter gets at least one copy of each of k essential kinds when each is present m times.
+
+```math
+R = r\, q\, \tau, \qquad R = \rho(K) \;\text{for several kinds}, \qquad q = \left(1 - 2^{-m}\right)^{k}
+```
+
+**Fourth, the origin term.** The threshold says whether a pattern can keep itself, not how probably one arises. That is the probability that a setting holds self-maintaining units at a time T: its units form a birth–death–immigration process, with founders arriving at a rate F(t), each unit making a heritable unit at rate r q g(n), where g(n) shrinks as the setting fills, and each unit lost after its lifetime.
+
+```math
+P_{\text{origin}}(T) = \Pr\left[\, n(T) > 0 \,\right], \qquad
+n \to n + 1 \;\text{at}\; F(t) + n\, r\, q\, g(n), \qquad
+n \to n - 1 \;\text{at}\; n / \tau, \qquad
+g(n) = 1 - \frac{n}{qK}
+```
+
+**Fifth, the spark.** When founders are rare and the setting far from full, the origin term becomes a sum of chances. A founder born at time s keeps itself with probability π(s), which depends on the whole future of the rates (Kendall); the expected number of founders that do so is Λ, and the origin has happened by T unless none of them did. With constant rates π is one minus the inverse of R, so the spark lags the threshold: founders must add up before one succeeds.
+
+```math
+\pi(s) = \left[\, e^{-\rho(s, T)} + \int_s^T b(u)\, e^{-\rho(s, u)}\, du \,\right]^{-1},\quad
+\rho(s, u) = \int_s^u \left(b - d\right) dv,\quad b = r q,\; d = \frac{1}{\tau}
+```
+
+```math
+\Lambda(T) = \int_0^T F(t)\, \pi(t)\, dt, \qquad
+P_{\text{origin}}(T) \approx 1 - e^{-\Lambda(T)}, \qquad
+\pi = 1 - \frac{1}{R} \;\text{when the rates are constant}
+```
+
+**What its tests found.** The linear form, founders times survival, overpredicted which sites keep a lineage; the missing piece was saturation, and the site as one chain, with saturation, predicted the share on fresh seeds and on capacities never simulated before. Both tests are inside the model that made the data.
+
+![Calibration of the origin term: the linear form failed, the site chain with saturation passed](docs/figures/tested.svg)
+
+**What would refute it.** Close a setting to influx, cut its supply, and measure R on the same units. A pattern that persists while R is below one, or decays while R is above one, refutes the formulation. Telling a value just below one from one just above takes precise readings:
+
+![Share of simulated experiments that place R on the correct side of one, against the number of readings, at three levels of noise](docs/figures/falsifier.svg)
+
+The mathematics of the spark is that of evolutionary rescue and seasonal disease emergence, and supply times establishment has been written for an organised chemical state before; the records say what the project may claim as its own and what it cites. The current state of every statement is in the sections above, computed from the records.
 
 ## What to read
 

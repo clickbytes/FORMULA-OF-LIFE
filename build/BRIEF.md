@@ -2,19 +2,19 @@
 
 # Brief
 
-**Version 0.12.0** · a research programme, not peer reviewed
+**Version 0.13.0** · a research programme, not peer reviewed
 
 The state of the project in computed numbers, for a reviewer or an agent that starts cold. Nothing here is typed by hand.
 
 | | |
 | --- | --- |
-| Claims | 35: 3 assumed, 1 reported, 25 computed, 6 withdrawn |
-| Questions | 6 open or proposed, of 18 |
-| Decisions | 10 in force, 2 superseded |
-| Iterations | 12: 12 closed |
-| Sources | 7: 7 extract |
+| Claims | 37: 3 assumed, 1 reported, 27 computed, 6 withdrawn |
+| Questions | 8 open or proposed, of 21 |
+| Decisions | 11 in force, 2 superseded |
+| Iterations | 13: 13 closed |
+| Sources | 8: 1 fulltext, 7 extract |
 | Open tasks | 0, of which 0 wait for a decision or for someone outside |
-| Changes, by the way each cut | 8 against, 5 for, 10 neutral |
+| Changes, by the way each cut | 10 against, 5 for, 13 neutral |
 
 ## What has been overturned
 
@@ -58,6 +58,8 @@ The state of the project in computed numbers, for a reviewer or an agent that st
 - [C-0033](../claims/C-0033.md) · computation, computed · On the same sites, the median founding time of the first lineage that lasts to the end, predicted by a lineage alone on a saturating site against observed: | Scenario | K = 20 | K = 40 | K = 80 | | --- | --- | --- | --- | | drying | 127.4 / 139.1 | 125.1 / 13…
 - [C-0034](../claims/C-0034.md) · computation, computed · With all five designs, a window of 12 lifetimes, the saturating fitted model, a converged fit (1,000 iterations, five starts) and an independent random stream per replicate (hashed seeds), the share of replicates on the correct side of one (R = 0.9 / R = 1.1)…
 - [C-0035](../claims/C-0035.md) · computation, computed · Five independent runs of 1,000 replicates each, at 5 percent noise, 10 readings and a window of 12 lifetimes, give shares on the correct side of 0.774, 0.780, 0.805, 0.765, 0.737 at R = 0.9 (standard deviation 0.025) and 0.773, 0.814, 0.803, 0.778, 0.804 at R…
+- [C-0036](../claims/C-0036.md) · computation, computed · On 12,800 independent sites per scenario and configuration (the model of the 3D scene, capacity K = 40, drive cut and closure at 20 lifetimes, end at 30, fresh seeds 9400 to 9599), with exchange between neighbouring sites and with influx switched on, the shar…
+- [C-0037](../claims/C-0037.md) · computation, computed · On the same sites and runs as C-0036, grouped into bins of the chain's predicted probability (0 to 0.2, …, 0.8 to 1) and counting only bins holding at least 200 sites, the prediction fails the 0.05 criterion in **every** configuration, including the one with…
 
 ## Open questions
 
@@ -68,7 +70,9 @@ The state of the project in computed numbers, for a reviewer or an agent that st
 | [Q-0010](../questions/Q-0010.md) | Does a single-vesicle record of the FR2 transfers show which vesicles carry the donor's state and which do not? | open | data, laboratory | Imaging or sorting of single vesicles before and after a transfer, with the donor state labelled, and the share of recipient vesicles that keep it compared with (1 − 2^−m)^k at the measured copy number. It needs laborat… |
 | [Q-0015](../questions/Q-0015.md) | Does the share of single-founder compartments in which a replicator takes off equal 1 - 1/R, with R measured independently from growth and decay? | open | laboratory | A paired measurement on one replicator system, for example a cross-catalytic RNA ligase pair (Lincoln and Joyce 2009) or a Qβ replicase template: R from growth and decay curves, π̂ from limiting dilution, at two or more… |
 | [Q-0016](../questions/Q-0016.md) | When was the lineage that lasts founded: does a form with competition between lineages on one site place its founding time? | open | data | A two-type chain on one site (the lineage being followed and all the others) or a direct simulation of the first lasting lineage's founding time against a form that includes the others' occupancy, with its prediction fi… |
-| [Q-0017](../questions/Q-0017.md) | Does the origin term hold with exchange between neighbouring sites and with influx, when founders come from outside the site? | open | data | The site chain extended with immigration from neighbours (coupled sites, or a mean-field flux) and from influx, its prediction fixed before rerunning the ensembles of I-0011 with exchange and influx switched on. |
+| [Q-0019](../questions/Q-0019.md) | Which supplies must be cut for a setting to count as self-maintaining: rung by rung, or all at once? | open | author | A decision, by the author, that states the closure rung by rung: for a stated rung, which classes of material may keep arriving (supply J of lower rungs), which must be cut (influx I at or above the rung), and how the t… |
+| [Q-0020](../questions/Q-0020.md) | Does the generation limit of a fed synthetic cell follow from the dilution of a kind it does not make? | open | data | The numbers of the full preprint (T-0004): the initial copy number per cell of each kind the cell does not make, in particular ribosomes; the number of divisions per cell; and the generation at which protein synthesis s… |
+| [Q-0021](../questions/Q-0021.md) | Does the origin term hold when the setting's capacity grows, as it does for a compartment fed with material that adds volume but not the copied kind? | open | data | The site chain run with K(t) rising on a schedule instead of a constant K, its prediction fixed before the run, against the scene's model with the same growth. The forms are in `maquette/spark-model.js` and the growth i… |
 
 ## Iterations under way
 
@@ -80,8 +84,10 @@ Nothing.
 
 ## Latest released changes
 
-**0.12.0 (2026-12-07)**
+**0.13.0 (2026-12-07)**
 
-- [neutral] Every fit study had drawn neighbouring replicates from one random stream shifted by a draw (found with the new exact engine `simulations/sparkcore`). With independent streams the shares hold within sampling error except one, which moved by 0.039 (C-0031 withdrawn, restated as C-0034); at 5 percent noise and 10 readings five independent seeds average 0.77 and 0.79, so D-0010's limit of 2 percent stands; a single run's share is uncertain by about 0.02 (C-0035). One part of the prediction could not be tested as designed: its five seeds shared their replicates, and were rerun far apart.
-- [neutral] D-0012 restates the origin term with its novelty narrowed: a forward-citation check found supply times establishment already written and tested for an organised chemical state (Martínez-Reyes and Turyshev 2026) and the time-varying hazard and founding-time density in evolutionary rescue (Uecker and Hermisson 2011); what the project may claim is the time-varying survival for replicators tied to the persistence threshold, the hazard of a whole setting, and the paired limiting-dilution measurement. Its scope: first-order production.
-- [neutral] The maquette is one page with a small framework (timeline, lamps, controls, layouts, 3D view); the 3D scene fills the window with the spark as its main panel; Enceladus is an environment of the scene, its vents on the rocky core, with the plume, the E ring and the moons it coats; the spark in hindsight marks the founding of every lineage that lasts. `simulations/sparkcore` simulates the scene's model exactly and agrees with the site chain within sampling error.
+- [against] The origin term does not extend to exchange between sites or to influx, and the mean-field grid of coupled chains is not adopted (D-0013, answering Q-0017). The share of sites that keep a unit is predicted within 0.019 in all twenty cases and one-sidedly high, as Jensen's inequality says a mean field should be (C-0036); but site by site it fails, with 12 of 100 bins off by more than 0.05 and the worst at 0.087, in every configuration including influx with no exchange, which the prediction expected to hold (C-0037). The failed bins sit in the middle of the range, where more than one lineage is likely present, which points at Q-0016. The iteration also shows the 0.05 criterion was already at the edge: independent sites met it at 0.048.
+- [against] Corrected before release, and recorded rather than quietly fixed: I-0013's *What it opens* blames the bin failure on several lineages being present on one site, and that cannot be the mechanism. `sparkGridChain` iterates only while exchange is on (`maquette/spark-model.js:412`), so configuration C, which has exchange off, is the plain site chain with no coupling to fail. Q-0016 keeps its own merits and no mechanism is named in its place. Whether the 0.05 bin criterion can discriminate between forms at all is the question I-0013 leaves to the author, and it is the first thing to settle; the scans that bear on it were run after this version closed and belong to 0.14.
+- [neutral] The synthetic cell of Gaut et al. 2026 is recorded (S-0008, read in full from the author's saved copy; no text of it is kept, the pages forbid reuse). It forces two questions: which supplies a self-maintaining setting may keep, rung by rung, since a fed cell replicates its genome by its own functions yet takes ribosomes from outside (Q-0019, needs the author); and whether its generation limit follows from the compositional-fidelity law (Q-0020). Six sibling repositories were given the source and the question it raises there, each in its own format and each on a branch for the author to merge.
+- [neutral] Two questions sharpened by reading that source in full, and one raised. The copy number Q-0020 needed is in the methods after all, not in the figures: 10 nM of each plasmid in a compartment of 1.77 fL is 10.7 copies, and the law of C-0014 then predicts 97.9 percent of cells keep all seven plasmids over five generations against the 30 percent reported, underpredicting the loss 33-fold (`analysis/q0020/dilution.py`, run after the result and so not a prediction). Four of the five designed measurements of I-0001 turn out to sit in that one paper on one kind of unit, with closure as a control, which turns Q-0003 from a search for a natural setting into a question about the length of a built one. Q-0021 asks whether the origin term holds when the setting's capacity grows, as it does for a compartment fed material that adds volume but not the copied kind.
+- [neutral] The spark model's chain and theory forms are about five times faster with output identical bit for bit, the analysis drivers run on a worker pool, and the test suite went from 68 to 17 seconds.
