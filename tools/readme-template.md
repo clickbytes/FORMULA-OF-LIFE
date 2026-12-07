@@ -1,12 +1,14 @@
 # FORMULA-OF-LIFE
 
+![The balance, the threshold, the origin term and fidelity by copies, as equations](docs/figures/formula.svg)
+
 This is a research compendium. What the project knows is held in records, one file each: claims with their evidence and status, open questions with what would close them, decisions, sources with how far each was read, and outstanding work. Evidence is append-only; a claim changes status and is never reworded to earn one; a wrong claim stays, marked as refuted. Every statement below the title is either a fixed description of this form or computed from those records.
 
 ## What the project proposes
 
 <!-- statement -->
 
-The full formulation, with what is assumed and what would refute it, is in [`HYPOTHESIS.md`](HYPOTHESIS.md).
+The full formulation, with what is assumed and what would refute it, is in [`HYPOTHESIS.md`](HYPOTHESIS.md). The same formulation written as equations, symbol by symbol, is in [`docs/formula.md`](docs/formula.md).
 
 ## State
 
@@ -37,6 +39,7 @@ The full formulation, with what is assumed and what would refute it, is in [`HYP
 | File | What it is |
 | --- | --- |
 | [`HYPOTHESIS.md`](HYPOTHESIS.md) | the current formulation |
+| [`docs/formula.md`](docs/formula.md) | the formulation as equations, with the record behind each |
 | [`build/BRIEF.md`](build/BRIEF.md) | the whole state on one page, leading with what was overturned. Start here to review or to resume |
 | [`build/paper.md`](build/paper.md) | the paper, assembled from `manuscript/` and the records |
 | [`claims/`](claims/README.md) | every claim with its type, status and evidence |
