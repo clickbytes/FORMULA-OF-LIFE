@@ -50,27 +50,37 @@ async function main() {
     jobs.push({ scenario, I, seed: SEED0 + j });
   const t0 = Date.now();
   const rows = await POOL.run(__filename, jobs, { progress: (d, n) => { if (d % 500 === 0) console.error(d, "/", n); } });
+  // Binned per scenario, as C-0037 bins them. Pooling the scenarios averages the structure away:
+  // a first run of this scan pooled them and found no bin over 0.05, which was not comparable.
   const out = {};
   for (const I of INFLUX) {
-    const sites = [];
-    for (const r of rows) if (r.I === I) r.pred.forEach((P, i) => sites.push({ P, kept: r.obs[i] }));
-    const bins = [];
-    for (let k = 0; k < BINS.length - 1; k++) {
-      const b = sites.filter((s) => s.P >= BINS[k] && s.P < BINS[k + 1]);
-      if (!b.length) { bins.push(null); continue; }
-      const pr = b.reduce((a, s) => a + s.P, 0) / b.length, ob = b.reduce((a, s) => a + s.kept, 0) / b.length;
-      bins.push({ from: BINS[k], sites: b.length, predicted: r4(pr), observed: r4(ob), gap: r4(pr - ob) });
+    const per = {}, big = [];
+    for (const scenario of SCENARIOS) {
+      const sites = [];
+      for (const r of rows) if (r.I === I && r.scenario === scenario) r.pred.forEach((P, i) => sites.push({ P, kept: r.obs[i] }));
+      const bins = [];
+      for (let k = 0; k < BINS.length - 1; k++) {
+        const b = sites.filter((s) => s.P >= BINS[k] && s.P < BINS[k + 1]);
+        if (!b.length) continue;
+        const pr = b.reduce((a, s) => a + s.P, 0) / b.length, ob = b.reduce((a, s) => a + s.kept, 0) / b.length;
+        const row = { scenario, from: BINS[k], sites: b.length, predicted: r4(pr), observed: r4(ob), gap: r4(pr - ob) };
+        bins.push(row);
+        if (b.length >= 200) big.push(row);
+      }
+      per[scenario] = {
+        sites: sites.length,
+        share_predicted: r4(sites.reduce((a, s) => a + s.P, 0) / sites.length),
+        share_observed: r4(sites.reduce((a, s) => a + s.kept, 0) / sites.length),
+        bins,
+      };
     }
-    const big = bins.filter((b) => b && b.sites >= 200);
     const worst = big.reduce((a, b) => (Math.abs(b.gap) > Math.abs(a.gap) ? b : a), big[0]);
     out["I" + I] = {
-      influx: I, sites: sites.length,
-      share_predicted: r4(sites.reduce((a, s) => a + s.P, 0) / sites.length),
-      share_observed: r4(sites.reduce((a, s) => a + s.kept, 0) / sites.length),
+      influx: I, per_scenario: per,
       bins_over_005: big.filter((b) => Math.abs(b.gap) > 0.05).length, bins_counted: big.length,
       worst_bin: worst, all_overpredictions: big.every((b) => b.gap >= 0),
     };
-    console.error("influx", I, JSON.stringify({ worst: worst.gap, over: out["I" + I].bins_over_005 }));
+    console.error("influx", I, JSON.stringify({ worst: worst.gap, at: worst.scenario + "@" + worst.from, over: out["I" + I].bins_over_005 }));
   }
   const meta = { seeds: SEEDS, seed0: SEED0, mig: 0, influx: INFLUX, h: 0.25, seconds: Math.round((Date.now() - t0) / 1000) };
   fs.writeFileSync(path.join(process.env.OUT || __dirname, "influx_scan.json"),
