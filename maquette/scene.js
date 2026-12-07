@@ -284,8 +284,11 @@
     }
     const first = (f) => ign.find(f) || null;
     const cross = series.find((s) => s.above > 0);
+    // known only at the end: when the earliest lineage still alive on each site was founded (the spark in hindsight)
+    const lasting = sites.map((s) => { const u = s.parts.filter((x) => x.type === 1); return u.length ? Math.min(...u.map((x) => x.rootBirth)) : null; });
+    const lastingFirst = lasting.reduce((b, v, si) => (v !== null && (b === null || v < b.t) ? { t: v, site: si } : b), null);
     return {
-      series, ign, outs, bySite, firstCross: cross ? cross.t : null,
+      series, ign, outs, bySite, lasting, lastingFirst, firstCross: cross ? cross.t : null,
       firstOwn: first((e) => e.kind === "own"), firstCaught: first((e) => e.kind === "caught"),
       firstSeeded: first((e) => e.kind === "seeded"), firstChance: first((e) => e.chance),
     };
@@ -335,7 +338,12 @@
     } else if (after(p.cut)) {
       head = "Drive cut, sites still open";
       sub = "No new pool and no new founders made on the sites. Units still arrive from neighbours and from outside, so a site can look alive because it is fed (C-0009). Close the sites to see what keeps itself.";
-    } else if (lastOwn && dt(lastOwn) < FLASH * 1.5) {
+    } else if (A.lastingFirst && Math.abs(t - A.lastingFirst.t) < FLASH) {
+      const lf = A.lastingFirst, Rnow = Math.pow(10, res.sites[lf.site].base + snapAt(lf.t).shift);
+      head = `In hindsight: site ${siteName(lf.site)}, t = ${fmtT(lf.t)}`;
+      sub = `The founder that appears here starts the first lineage that lasts to the end. Nothing marks it now: R on this site is ${Rnow.toFixed(2)}` +
+        (A.firstCross === null || lf.t < A.firstCross ? ", and no site has yet crossed one. It survives because conditions improve before it dies out: what decides is the whole future of R, not R now." : ".");
+} else if (lastOwn && dt(lastOwn) < FLASH * 1.5) {
       const crossed = A.firstCross;
       head = `Spark on site ${siteName(lastOwn.site)}`;
       sub = `A lineage founded there reached ${gens} made on the site.` + (lastOwn.chance ? ` This site has ${Rword} ≤ 1: the lineage got deep by chance and will die out.` : crossed !== null ? ` R first passed one at t = ${fmtT(crossed)}; between the threshold and a spark lie chance (each founder dies out with probability 1/R) and ${gens}, about ${p.gspark} lifetimes.` : "");
@@ -397,6 +405,7 @@
     if (A.firstOwn) list.push([A.firstOwn.t, `first spark, site ${siteName(A.firstOwn.site)}`, A.firstOwn.site]);
     if (A.firstCaught) list.push([A.firstCaught.t, `first caught from a neighbour, site ${siteName(A.firstCaught.site)}`, A.firstCaught.site]);
     if (A.firstSeeded) list.push([A.firstSeeded.t, `first seeded by influx, site ${siteName(A.firstSeeded.site)}`, A.firstSeeded.site]);
+    if (A.lastingFirst) list.push([A.lastingFirst.t, `first founding of a lineage that lasts, site ${siteName(A.lastingFirst.site)} (known only at the end)`, A.lastingFirst.site]);
     if (A.firstChance) list.push([A.firstChance.t, `first ignition where ${periodic() ? "R̄" : "R"} ≤ 1, site ${siteName(A.firstChance.site)}`, A.firstChance.site]);
     if (p.cut !== null) list.push([p.cut, "drive cut", null]);
     if (p.close !== null) list.push([p.close, "sites closed", null]);
@@ -546,6 +555,12 @@
       else if (TH) {
         const P = TH.sites[si][Math.min(TH.sites[si].length - 1, Math.round(t / p.snap))];
         if (P > 0.02) glow.push(cx + HALF, Y_LAMP, cz + HALF, 0.75, 0.85, 1.0, 0.75 * P, 6 + 12 * P);
+      }
+      const lf = A.lasting[si];
+      if (lf !== null && Math.abs(t - lf) < FLASH / 2) {
+        const w = 1 - Math.abs(t - lf) / (FLASH / 2);
+        glow.push(cx, Y_U0, cz, 1.0, 0.8, 0.25, w, 22 * w + 6);
+        ring(lines, si, HALF + 0.18, 0.03, [1.0, 0.8, 0.25], w);
       }
       if (flash) {
         lines.push(cx, 0.05, cz, 1, 1, 1, flash, cx, 9.5, cz, 1, 1, 1, 0.15 * flash);
@@ -716,6 +731,7 @@
       `R now ${Rnow.toFixed(2)}` + (periodic() ? ` · R̄ ${Reff.toFixed(2)}` : "") + ` · at the reference ${Math.pow(10, s.base).toFixed(2)}`,
       lit >= 0 ? `holds an established lineage (${KIND[lit]})` : "no established lineage now",
       firstIgn ? `first ignition at t = ${fmtT(firstIgn.t)} (${firstIgn.kind}${firstIgn.chance ? ", by chance" : ""})` : "no ignition yet",
+      A.lasting[si] !== null ? `the lineage that lasts to the end was founded at t = ${fmtT(A.lasting[si])} (known only at the end)` : "no lineage lasts to the end",
       `units ${units} (deepest generation ${deepest < 0 ? "–" : deepest}) · copies ${copies} · pool ${snap.pool[si]}`,
       Reff > 1 ? `a founder establishes with probability 1 − 1/R = ${(100 * (1 - 1 / Reff)).toFixed(0)} % (linear; less on a small site)` : "below one: every lineage dies out in the end",
       TH ? `the site as one chain (formula, no exchange): P(holds a unit now) = ${(100 * TH.sites[si][Math.min(TH.sites[si].length - 1, Math.round(t / p.snap))]).toFixed(0)} %; observed: ${units ? "yes" : "no"}` : "formula not computed for these rates",
@@ -800,6 +816,8 @@
       c.fillRect(X(e.t) - 0.75, E0, 1.5, E1 - E0);
       if (e.chance) { c.fillStyle = "#ff5d5d"; c.beginPath(); c.arc(X(e.t), E1 + 5, 2.5, 0, 2 * Math.PI); c.fill(); }
     }
+    c.fillStyle = "#ffcc40";
+    A.lasting.forEach((v) => { if (v === null) return; const x = X(v), y = E1 + 12; c.beginPath(); c.moveTo(x, y - 4); c.lineTo(x + 3, y); c.lineTo(x, y + 4); c.lineTo(x - 3, y); c.fill(); });
     c.strokeStyle = "#ff5d5d"; c.lineWidth = 1.2;
     for (const e of A.outs) { const x = X(e.t); c.beginPath(); c.moveTo(x - 3, E1 + 9); c.lineTo(x + 3, E1 + 15); c.moveTo(x + 3, E1 + 9); c.lineTo(x - 3, E1 + 15); c.stroke(); }
     // threshold crossed and first spark, with the gap between them
