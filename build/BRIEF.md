@@ -2,7 +2,7 @@
 
 # Brief
 
-**Version 0.9.0** · a research programme, not peer reviewed
+**Version 0.10.0** · a research programme, not peer reviewed
 
 The state of the project in computed numbers, for a reviewer or an agent that starts cold. Nothing here is typed by hand.
 
@@ -11,7 +11,7 @@ The state of the project in computed numbers, for a reviewer or an agent that st
 | Claims | 26: 3 assumed, 1 reported, 21 computed, 1 withdrawn |
 | Questions | 6 open or proposed, of 15 |
 | Decisions | 9 in force, 0 superseded |
-| Iterations | 9: 9 closed |
+| Iterations | 10: 1 running, 9 closed |
 | Sources | 7: 7 extract |
 | Open tasks | 1, of which 0 wait for a decision or for someone outside |
 | Changes, by the way each cut | 6 against, 4 for, 6 neutral |
@@ -61,7 +61,7 @@ The state of the project in computed numbers, for a reviewer or an agent that st
 
 ## Iterations under way
 
-None.
+- [I-0010](../iterations/I-0010.md) · running · With a converged optimiser, do the earlier fit studies stand: can the five designed measurements separate R 0.9 from 1.1 at 10 percent noise after all? · on Q-0012
 
 ## What waits for a decision or for someone outside
 

@@ -11,7 +11,7 @@ The full formulation, with what is assumed and what would refute it, is in [`HYP
 
 ## State
 
-**Version 0.9.0**, released 2026-12-07.
+**Version 0.10.0**, in progress, draft: this is not a release. The last released version is 0.9.0, on 2026-12-07.
 
 ## What is happening now
 
@@ -19,9 +19,10 @@ The full formulation, with what is assumed and what would refute it, is in [`HYP
   - Question: [Q-0013](questions/Q-0013.md) Does the spark function, founders times the probability of establishment, predict where and when lineages that keep themselves are founded?
   - Decision: By the rule fixed before the run, part 3 failed, so the spark function does not enter the formulation; the formulation is unchanged.
   - Direction of its changes: against
+- Under way: [I-0010](iterations/I-0010.md) With a converged optimiser, do the earlier fit studies stand: can the five designed measurements separate R 0.9 from 1.1 at 10 percent noise after all? · running · on the branch `version/0.10`
 - Recommended next: [Q-0014](questions/Q-0014.md) Does the spark function with the quasi-extinction of a saturated population predict which sites keep a lineage?
   - Needs: data
-  - To be worked on the branch `version/0.10`
+  - To be worked on the branch `version/0.11`
 
 ## What has been overturned
 
