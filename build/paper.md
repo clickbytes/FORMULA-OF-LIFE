@@ -25,6 +25,7 @@ Paweł Potępa
 | [D-0005](../decisions/D-0005.md) | Fidelity for compositional inheritance is defined by copy number: q = (1 - 2^-m)^k | 2026-12-07 |
 | [D-0006](../decisions/D-0006.md) | FR2 shows loss of donor dependence in a discrete share of transfers, not the all-or-none loss to background that copy-number fidelity predicts | 2026-12-07 |
 | [D-0007](../decisions/D-0007.md) | The FR2 loss of donor dependence is read as a discrete event of the transfer, partly tied to the pre-feed reading | 2026-12-07 |
+| [D-0008](../decisions/D-0008.md) | The falsifier returns to the threshold itself for designs whose measurement noise is at most 5 percent | 2026-12-07 |
 
 ## 2. Claims and their evidence
 
@@ -52,6 +53,8 @@ Every claim of this paper is listed here with its type, its status, whether it w
 | [C-0018](../claims/C-0018.md) | In the Project LIFE FR2 wells, recipient readings split into a donor-tracking share of 63 to 73 percent and a donor-independent share, which fits better than a heavy-tailed regression | computation | computed | unknown | not compared |
 | [C-0019](../claims/C-0019.md) | The donor-independent FR2 readings do not fall to the generation-0 background: they lose the donor's signal, not the state | computation | computed | unknown | not compared |
 | [C-0020](../claims/C-0020.md) | No recorded covariate removes the FR2 mixture: with the pre-feed reading the BIC margin falls from 18 and 37 to 12, and the donor-independent share from about a third to 14 percent | computation | computed | unknown | not compared |
+| [C-0021](../claims/C-0021.md) | Halving measurement noise lets the drive-cut measurements separate R 0.9 from 1.1: at 5 percent noise 83 and 80 percent of replicates fall on the correct side, at 2 percent 86 and 88 | computation | computed | unknown | not compared |
+| [C-0022](../claims/C-0022.md) | More readings after the drive cut do not help: at 2 percent noise 64 readings separate R 0.9 from 1.1 worse than 10 | computation | computed | unknown | not compared |
 
 ## 3. What is open
 
@@ -61,5 +64,5 @@ The questions this work has not settled, each with what would close it and what 
 | --- | --- | --- | --- | --- |
 | [Q-0003](../questions/Q-0003.md) | Which natural setting can carry the five measurements on one and the same unit? | open | data, field | For each candidate, a written measurement plan saying which of the five measurements is possible on one unit and at what cost, or why it is not. |
 | [Q-0004](../questions/Q-0004.md) | In a graded series from sterile brine to biofilm, does an additive production term or the multiplicative rate model of recurrent-abiogenesis fit better? | open | data | A graded series searched with one detector, the appearance rate of new units plotted against biological density with closure and fresh supply subtracted: a rate that rises from zero where p0 is zero favours the additive… |
-| [Q-0007](../questions/Q-0007.md) | Which added observable separates R just below one from just above it: more readings per window, lower noise, the age distribution of the stock, or replicate settings? | open | data | For each candidate, the compiled fit study with that observable added and a prediction fixed first; the first that reaches 80 percent at both values with a cost that a real measurement could meet closes it for, and none… |
 | [Q-0010](../questions/Q-0010.md) | Does a single-vesicle record of the FR2 transfers show which vesicles carry the donor's state and which do not? | open | data, laboratory | Imaging or sorting of single vesicles before and after a transfer, with the donor state labelled, and the share of recipient vesicles that keep it compared with (1 − 2^−m)^k at the measured copy number. It needs laborat… |
+| [Q-0011](../questions/Q-0011.md) | Why do more readings at low noise lower the share on the correct side: the optimiser's iteration cap, or the model? | open | data | The same grid with a larger budget (for example 2,000 iterations and ten starts). If the share then rises or stays flat with readings, it was the optimiser; if it still falls, it is the model, and the reason has to be f… |

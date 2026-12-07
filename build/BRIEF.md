@@ -8,13 +8,13 @@ The state of the project in computed numbers, for a reviewer or an agent that st
 
 | | |
 | --- | --- |
-| Claims | 20: 3 assumed, 1 reported, 16 computed |
-| Questions | 4 open or proposed, of 10 |
-| Decisions | 7 in force, 0 superseded |
-| Iterations | 7: 1 running, 6 closed |
+| Claims | 22: 3 assumed, 1 reported, 18 computed |
+| Questions | 4 open or proposed, of 11 |
+| Decisions | 8 in force, 0 superseded |
+| Iterations | 7: 7 closed |
 | Sources | 7: 7 extract |
 | Open tasks | 0, of which 0 wait for a decision or for someone outside |
-| Changes, by the way each cut | 4 against, 2 for, 5 neutral |
+| Changes, by the way each cut | 5 against, 3 for, 5 neutral |
 
 ## What has been overturned
 
@@ -42,6 +42,8 @@ Nothing yet.
 - [C-0018](../claims/C-0018.md) · computation, computed · In the Project LIFE FR2 data (960 donor-to-recipient transfers per arm, generations 1 to 10), the recipient's final absorbance given its donor's is described better by a mixture than by a regression with heavy-tailed noise. In the mixture, a share of 0.726 (a…
 - [C-0019](../claims/C-0019.md) · computation, computed · The donor-independent component of C-0018 does not lie at the background of fresh wells. Generation-0 wells have a median of 0.097 (D) and 0.091 (S). The donor-independent level is 0.441 and 0.512, and the 5th percentile of all recipient readings is 0.252 and…
 - [C-0020](../claims/C-0020.md) · computation, computed · On the 864 FR2 transfers per arm that have a pre-feed reading (generations 1 to 9), the mixture of a donor-tracking and a donor-independent share still beats a heavy-tailed regression with covariate-dependent scale by more than 10 in BIC with each recorded co…
+- [C-0021](../claims/C-0021.md) · computation, computed · With all five designs, a window of 12 lifetimes, the saturating fitted model and 1,000 replicates per condition, the share of replicates on the correct side of one (R = 0.9 / R = 1.1) is: | Readings | noise 0.10 | noise 0.05 | noise 0.02 | | --- | --- | --- |…
+- [C-0022](../claims/C-0022.md) · computation, computed · In the same grid more readings do not raise the share on the correct side, and at 2 percent noise they lower it: 0.882 with 10 readings, 0.835 with 20, 0.824 with 40 and 0.802 with 64 at R = 1.1.
 
 ## Open questions
 
@@ -49,12 +51,12 @@ Nothing yet.
 | --- | --- | --- | --- | --- |
 | [Q-0003](../questions/Q-0003.md) | Which natural setting can carry the five measurements on one and the same unit? | open | data, field | For each candidate, a written measurement plan saying which of the five measurements is possible on one unit and at what cost, or why it is not. |
 | [Q-0004](../questions/Q-0004.md) | In a graded series from sterile brine to biofilm, does an additive production term or the multiplicative rate model of recurrent-abiogenesis fit better? | open | data | A graded series searched with one detector, the appearance rate of new units plotted against biological density with closure and fresh supply subtracted: a rate that rises from zero where p0 is zero favours the additive… |
-| [Q-0007](../questions/Q-0007.md) | Which added observable separates R just below one from just above it: more readings per window, lower noise, the age distribution of the stock, or replicate settings? | open | data | For each candidate, the compiled fit study with that observable added and a prediction fixed first; the first that reaches 80 percent at both values with a cost that a real measurement could meet closes it for, and none… |
 | [Q-0010](../questions/Q-0010.md) | Does a single-vesicle record of the FR2 transfers show which vesicles carry the donor's state and which do not? | open | data, laboratory | Imaging or sorting of single vesicles before and after a transfer, with the donor state labelled, and the share of recipient vesicles that keep it compared with (1 − 2^−m)^k at the measured copy number. It needs laborat… |
+| [Q-0011](../questions/Q-0011.md) | Why do more readings at low noise lower the share on the correct side: the optimiser's iteration cap, or the model? | open | data | The same grid with a larger budget (for example 2,000 iterations and ten starts). If the share then rises or stays flat with readings, it was the optimiser; if it still falls, it is the model, and the reason has to be f… |
 
 ## Iterations under way
 
-- [I-0007](../iterations/I-0007.md) · running · Do more readings or less measurement noise separate R just below one from just above it? · on Q-0007
+None.
 
 ## What waits for a decision or for someone outside
 
