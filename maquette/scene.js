@@ -298,6 +298,11 @@
     }
     upload(bPts, pts);
     const lines = staticLines.slice();
+    if (selected !== null) {
+      const [cx, cz] = centre(selected), h = HALF + 0.12, y = 0.03;
+      const r = [[cx - h, y, cz - h], [cx + h, y, cz - h], [cx + h, y, cz + h], [cx - h, y, cz + h]];
+      for (let k = 0; k < 4; k++) lines.push(...r[k], 1, 1, 1, 1, ...r[(k + 1) % 4], 1, 1, 1, 1);
+    }
     for (let i = 0; i < snap.n; i++) {
       const o = i * REC, parent = snap.a[o + 4], age = snap.t - snap.a[o + 2];
       if (parent < 0 || age > 6) continue;
@@ -330,16 +335,64 @@
   const cross = (a, b) => [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]];
   const norm = (a) => { const l = Math.hypot(...a) || 1; return [a[0] / l, a[1] / l, a[2] / l]; };
 
-  let drag = null;
-  canvas.addEventListener("pointerdown", (e) => { drag = [e.clientX, e.clientY]; canvas.setPointerCapture(e.pointerId); });
+  let drag = null, moved = 0, lastMvp = null, selected = null;
+  canvas.addEventListener("pointerdown", (e) => { drag = [e.clientX, e.clientY]; moved = 0; canvas.setPointerCapture(e.pointerId); });
   canvas.addEventListener("pointermove", (e) => {
     if (!drag) return;
+    moved += Math.abs(e.clientX - drag[0]) + Math.abs(e.clientY - drag[1]);
     cam.az -= (e.clientX - drag[0]) * 0.008;
     cam.el = Math.max(0.08, Math.min(1.45, cam.el + (e.clientY - drag[1]) * 0.006));
     drag = [e.clientX, e.clientY];
     draw();
   });
-  canvas.addEventListener("pointerup", () => { drag = null; });
+  canvas.addEventListener("pointerup", (e) => {
+    drag = null;
+    if (moved > 4 || !lastMvp) return;
+    // pick the site whose floor centre projects nearest to the click
+    const rect = canvas.getBoundingClientRect(), mx = e.clientX - rect.left, my = e.clientY - rect.top;
+    let best = null, bestD = 40;
+    sites.forEach((s, si) => {
+      const [cx, cz] = centre(si), m = lastMvp;
+      const X = m[0] * cx + m[8] * cz + m[12], Y = m[1] * cx + m[9] * cz + m[13], Wc = m[3] * cx + m[11] * cz + m[15];
+      const sx = (X / Wc * 0.5 + 0.5) * rect.width, sy = (1 - (Y / Wc * 0.5 + 0.5)) * rect.height;
+      const d = Math.hypot(sx - mx, sy - my);
+      if (d < bestD) { bestD = d; best = si; }
+    });
+    selected = best;
+    showTime();
+  });
+  function showSite() {
+    const box = $("siteinfo");
+    if (selected === null) { box.hidden = true; return; }
+    const s = sites[selected], snap = snaps[Math.min(snaps.length - 1, Math.round(state.t / SNAP))];
+    const ages = [];
+    let units = 0, copies = 0, pool = 0, recent = 0, inf = 0;
+    for (let i = 0; i < snap.n; i++) {
+      const o = i * REC;
+      if (snap.a[o] !== selected) continue;
+      const ty = snap.a[o + 1];
+      if (ty === 0) pool++; else if (ty === 2) copies++; else {
+        units++; ages.push(snap.t - snap.a[o + 2]);
+        if (snap.a[o + 4] >= 0 && snap.t - snap.a[o + 2] < 6) recent++;
+        if (snap.a[o + 5]) inf++;
+      }
+    }
+    box.replaceChildren();
+    const x = Object.assign(document.createElement("button"), { className: "close", textContent: "×", type: "button" });
+    x.addEventListener("click", () => { selected = null; showSite(); });
+    const h = document.createElement("h3");
+    h.textContent = `site ${selected % G + 1},${Math.floor(selected / G) + 1}: R = ${s.R.toFixed(2)}`;
+    const p = document.createElement("div");
+    p.textContent = `${s.R > 1 ? "above" : "below"} threshold · units ${units} (${inf} by influx) · copies ${copies} · pool ${pool} · births in the last 6: ${recent} · establishment ${s.R > 1 ? (100 * (1 - 1 / s.R)).toFixed(0) + " %" : "none"}`;
+    const cv = Object.assign(document.createElement("canvas"), { width: 230, height: 70 });
+    const c = cv.getContext("2d"), bins = new Array(12).fill(0);
+    for (const a of ages) bins[Math.min(11, Math.floor(Math.log10(a + 1) / 2 * 12))]++;
+    const mx = Math.max(1, ...bins);
+    bins.forEach((b, i) => { c.fillStyle = "rgb(" + ageColour(Math.pow(10, (i + 0.5) / 6) - 1).map((v) => Math.round(v * 255)).join(",") + ")"; c.fillRect(i * 19 + 2, 60 - 52 * b / mx, 16, 52 * b / mx); });
+    c.fillStyle = "#8a93a3"; c.font = "9px system-ui"; c.fillText("age of units: 0 → 100", 2, 69);
+    box.append(x, h, p, cv);
+    box.hidden = false;
+  }
   canvas.addEventListener("wheel", (e) => { e.preventDefault(); cam.dist = Math.max(8, Math.min(45, cam.dist * (1 + Math.sign(e.deltaY) * 0.08))); draw(); }, { passive: false });
 
   function draw() {
@@ -355,6 +408,7 @@
     const eye = [cam.target[0] + cam.dist * Math.cos(cam.el) * Math.sin(cam.az), cam.target[1] + cam.dist * Math.sin(cam.el),
       cam.target[2] + cam.dist * Math.cos(cam.el) * Math.cos(cam.az)];
     const mvp = mul(mat4Persp(0.78, canvas.width / canvas.height, 0.1, 200), mat4LookAt(eye, cam.target, [0, 1, 0]));
+    lastMvp = mvp;
     gl.useProgram(progFlat);
     gl.uniformMatrix4fv(gl.getUniformLocation(progFlat, "mvp"), false, new Float32Array(mvp));
     gl.bindVertexArray(bTiles.vao); gl.drawArrays(gl.TRIANGLES, 0, bTiles.count);
@@ -374,6 +428,7 @@
     buildFrame(snap);
     readout(snap);
     drawTrace();
+    if (selected !== null) showSite();
     draw();
   }
   function rebuild() { simulate(); buildTrace(); staticLines = buildStatic(); showTime(); }
@@ -403,6 +458,7 @@
     if (k === "t") state.t = +v;
     if (k === "cut") state.cut = +v;
     if (k === "close") state.close = +v;
+    if (k === "site") selected = Math.max(0, Math.min(NS - 1, +v));
   }
   slider.value = state.t;
   rebuild();

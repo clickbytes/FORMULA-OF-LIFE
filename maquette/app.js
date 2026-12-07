@@ -33,6 +33,10 @@
     });
   });
 
+  // a link such as index.html#gen opens that tab
+  const wanted = location.hash.slice(1);
+  if (wanted && $("tab-" + wanted)) show("tab-" + wanted);
+
   /* ---------- simulator: the test model of I-0001 ---------- */
   const T = F.model.true;
   const R0 = 1.1;
@@ -171,6 +175,78 @@
     $("identnote").textContent = `R just below and just above one differ by ${fmt(gap, 2)} in log R. With supply and influx unknown, D2+D3+D4 gives a standard error of log R of ${fmt(b.logR, 2)}, all five designs ${fmt(a.logR, 2)}: closure and the stock are what make the threshold measurable.`;
   }
   ident();
+
+  /* ---------- entities against the threshold ---------- */
+  (function () {
+    const svg = $("linechart"), rungs = F.rungs, nonR = F.entities.filter((e) => e.log10_R === null).length;
+    const W = 1040, X0 = 70, X1 = W - 20, Y0 = 20, Y1 = 330, H = Y1 + 44 + nonR * 18;
+    svg.setAttribute("viewBox", `0 0 ${W} ${H}`);
+    const LO = -7, HI = 2;
+    const x = (r) => X0 + (rungs.indexOf(r) + 0.5) * (X1 - X0) / rungs.length;
+    const y = (v) => Y0 + (HI - v) / (HI - LO) * (Y1 - Y0);
+    for (let v = LO; v <= HI; v++) {
+      el("line", { x1: X0, x2: X1, y1: y(v), y2: y(v), class: v === 0 ? "thr" : "grid" }, svg);
+      el("text", { class: "lbl", x: X0 - 8, y: y(v) + 4, "text-anchor": "end" }, svg).textContent = v === 0 ? "R = 1" : "10^" + v;
+    }
+    rungs.forEach((r) => {
+      el("text", { class: "lbl", x: x(r), y: Y1 + 18, "text-anchor": "middle" }, svg).textContent = r;
+    });
+    let row = 0;
+    F.entities.forEach((e) => {
+      const cx = x(e.rung), right = cx > (X0 + X1) / 2;
+      if (e.log10_R !== null) {
+        el("circle", { cx, cy: y(e.log10_R), r: 7, class: "pt s2" }, svg);
+        el("text", { class: "lbl", x: right ? cx - 12 : cx + 12, y: y(e.log10_R) - 9, "text-anchor": right ? "end" : "start" }, svg).textContent = e.name;
+      } else {
+        const yy = Y1 + 36 + row * 18;
+        row += 1;
+        el("line", { x1: cx, x2: cx, y1: Y1 + 24, y2: yy - 4, class: "grid" }, svg);
+        el("rect", { x: cx - 5, y: yy - 9, width: 10, height: 10, class: "pt s1" }, svg);
+        el("text", { class: "lbl", x: right ? cx - 10 : cx + 10, y: yy, "text-anchor": right ? "end" : "start" }, svg).textContent = e.name + ": " + e.kind;
+      }
+      const li = document.createElement("li");
+      li.textContent = `${e.name} (${e.rung}): ${e.log10_R !== null ? "log10 R = " + fmt(e.log10_R, 1) + "; " : ""}${e.note}. Source: ${e.source}.`;
+      $("linelist").appendChild(li);
+    });
+  })();
+
+  /* ---------- FR2 genealogy ---------- */
+  (function () {
+    let arm = "D";
+    const cv = $("genchart");
+    function drawGen() {
+      const c = cv.getContext("2d"), W = cv.width, H = cv.height, nodes = F.genealogy[arm];
+      c.clearRect(0, 0, W, H);
+      c.fillStyle = "#0d1016"; c.fillRect(0, 0, W, H);
+      const wells = [...new Set(nodes.map((n) => n[1]))].sort((a, b) => (a[0] + a.slice(1).padStart(2, "0")).localeCompare(b[0] + b.slice(1).padStart(2, "0")));
+      const pos = (g, w) => [40 + g * (W - 80) / 10, 12 + wells.indexOf(w) * (H - 24) / (wells.length - 1)];
+      const order = nodes.filter((n) => n[0] > 0 && n[4] !== null).sort((p, q) => q[4] - p[4]);   // donor-independent drawn last, on top
+      for (const n of order) {
+        const a = pos(n[0] - 1, n[2]), b = pos(n[0], n[1]), p = n[4];
+        c.strokeStyle = `rgba(${Math.round(79 + (224 - 79) * p)},${Math.round(143 + (164 - 143) * p)},${Math.round(214 + (58 - 214) * p)},0.55)`;
+        c.lineWidth = 1;
+        c.beginPath(); c.moveTo(a[0], a[1]); c.lineTo(b[0], b[1]); c.stroke();
+      }
+      for (const n of nodes) {
+        const [px, py] = pos(n[0], n[1]);
+        c.fillStyle = "#d9dde5";
+        c.beginPath(); c.arc(px, py, 0.8 + 2.2 * Math.min(1, n[3] / 0.9), 0, 2 * Math.PI); c.fill();
+      }
+      c.fillStyle = "#8a93a3"; c.font = "12px system-ui";
+      for (let g = 0; g <= 10; g++) c.fillText("gen " + g, pos(g, wells[0])[0] - 14, H - 2);
+      const posts = nodes.filter((n) => n[4] !== null).map((n) => n[4]);
+      const tracked = posts.filter((p) => p > 0.5).length;
+      $("gennote").textContent = `Arm ${arm}: ${tracked} of ${posts.length} transfers more likely to track their donor than not (posterior above one half). The mixture is the fitted model of I-0005; a covariate check (I-0006) did not remove it.`;
+    }
+    ["D", "S"].forEach((a) => {
+      const b = document.createElement("button");
+      b.type = "button"; b.className = "chip"; b.textContent = "arm " + a;
+      b.setAttribute("aria-pressed", String(a === arm));
+      b.addEventListener("click", () => { arm = a; $("armchips").querySelectorAll("button").forEach((x) => x.setAttribute("aria-pressed", String(x === b))); drawGen(); });
+      $("armchips").appendChild(b);
+    });
+    drawGen();
+  })();
 
   /* ---------- how many parameters ---------- */
   const L = F.levels, inv = F.inventory;
