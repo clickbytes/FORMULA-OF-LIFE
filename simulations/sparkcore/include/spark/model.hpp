@@ -10,6 +10,8 @@
 #pragma once
 #include <cmath>
 #include <cstdint>
+#include <cstdio>
+#include <cstdlib>
 #include <string>
 #include <vector>
 
@@ -79,6 +81,18 @@ inline Cond conditions(const Params& p, double t) {
 inline double frMax(const Params&) { return 1.0; }
 inline double ftauMin(const Params& p) { return p.scenario == "mineral" ? std::pow(10.0, -0.824) : 1.0; }
 
+// Thinning is exact only while the candidate rate bounds the true rate. The bounds above are right for the five scenarios
+// here (fr peaks at exactly 1 in drying and cycles, ftau bottoms at its minimum in mineral). A scenario ported from the
+// JavaScript model could break that: its 'env' scenario has fr = a cycle's concentration, which exceeds 1. Then the
+// acceptance probability would pass 1 and the simulation would be wrong without a sign, so it stops instead.
+inline void require_bound(double rate, double bound, const char* what) {
+    if (rate > bound * (1 + 1e-9)) {
+        std::fprintf(stderr, "sparkcore: the %s rate %.9g exceeds its thinning bound %.9g; the scenario needs a larger bound\n",
+                     what, rate, bound);
+        std::abort();
+    }
+}
+
 struct Unit { int gen; float rootBirth; };
 
 struct SiteResult {
@@ -109,6 +123,7 @@ inline SiteResult run_site(const Params& p, double base, uint64_t seed) {
         double x = rng.uniform() * total;
         if ((x -= wDeath) < 0) {                       // a unit or a copy is lost
             const Cond c = conditions(p, t);
+            require_bound(1.0 / (p.tau * c.ftau), dMax, "loss");
             if (rng.uniform() * dMax >= 1.0 / (p.tau * c.ftau)) continue;
             const double pick = rng.uniform() * (U + C);
             if (pick < U) { size_t i = (size_t)pick; units[i] = units.back(); units.pop_back(); }
@@ -116,6 +131,7 @@ inline SiteResult run_site(const Params& p, double base, uint64_t seed) {
         } else if ((x -= wBirth) < 0) {                // a unit makes a new one
             const Cond c = conditions(p, t);
             const double g = std::fmax(0.0, 1.0 - (U + C) / p.K);
+            require_bound(rRef * c.fr * g, bMax, "birth");
             if (rng.uniform() * bMax >= rRef * c.fr * g) continue;
             const Unit& parent = units[(size_t)(rng.uniform() * U)];
             if (rng.uniform() < c.q) {
