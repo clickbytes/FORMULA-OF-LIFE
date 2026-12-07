@@ -8,13 +8,13 @@ The state of the project in computed numbers, for a reviewer or an agent that st
 
 | | |
 | --- | --- |
-| Claims | 37: 3 assumed, 1 reported, 27 computed, 6 withdrawn |
-| Questions | 8 open or proposed, of 21 |
-| Decisions | 12 in force, 2 superseded |
-| Iterations | 14: 1 running, 13 closed |
+| Claims | 42: 3 assumed, 1 reported, 32 computed, 6 withdrawn |
+| Questions | 7 open or proposed, of 21 |
+| Decisions | 14 in force, 2 superseded |
+| Iterations | 14: 14 closed |
 | Sources | 8: 1 fulltext, 7 extract |
 | Open tasks | 0, of which 0 wait for a decision or for someone outside |
-| Changes, by the way each cut | 10 against, 5 for, 13 neutral |
+| Changes, by the way each cut | 11 against, 5 for, 15 neutral |
 
 ## What has been overturned
 
@@ -60,6 +60,11 @@ The state of the project in computed numbers, for a reviewer or an agent that st
 - [C-0035](../claims/C-0035.md) · computation, computed · Five independent runs of 1,000 replicates each, at 5 percent noise, 10 readings and a window of 12 lifetimes, give shares on the correct side of 0.774, 0.780, 0.805, 0.765, 0.737 at R = 0.9 (standard deviation 0.025) and 0.773, 0.814, 0.803, 0.778, 0.804 at R…
 - [C-0036](../claims/C-0036.md) · computation, computed · On 12,800 independent sites per scenario and configuration (the model of the 3D scene, capacity K = 40, drive cut and closure at 20 lifetimes, end at 30, fresh seeds 9400 to 9599), with exchange between neighbouring sites and with influx switched on, the shar…
 - [C-0037](../claims/C-0037.md) · computation, computed · On the same sites and runs as C-0036, grouped into bins of the chain's predicted probability (0 to 0.2, …, 0.8 to 1) and counting only bins holding at least 200 sites, the prediction fails the 0.05 criterion in **every** configuration, including the one with…
+- [C-0038](../claims/C-0038.md) · computation, computed · On 12,800 independent sites per scenario (exchange off, influx off, K = 40, h = 0.25 exact per site, fresh seeds 9800 to 9999, the model of the 3D scene), the site chain's share of sites that keep a unit is within **0.0119** of the observed in all five scenar…
+- [C-0039](../claims/C-0039.md) · computation, computed · On the same sites and seeds as C-0038, with the capacity growing from K = 40 to 160 between 2 and 14 lifetimes (`Kgrow = 4`, in the chain and in the simulation alike), the site chain's share of sites that keep a unit is within **0.0152** in all five scenarios…
+- [C-0040](../claims/C-0040.md) · computation, computed · With exchange and influx both off, on fresh seeds 9700 to 9849, the site chain fails the 0.05 bin criterion at the old floor of 200 sites: 2 of 25 bins are over it and the worst is **0.0648** (drying, bin 0.6 to 0.8, 763 sites). The worst bin error does not r…
+- [C-0041](../claims/C-0041.md) · computation, computed · A strand-copying replicator makes only the other strand, so its next-generation matrix is [[0, b], [a, 0]] and by C-0027 its threshold is the spectral radius, the geometric mean √(ab). With the (+) step of C-0028, R = 1.8 × 10⁻⁴, and its (−) step, about 6 × 1…
+- [C-0042](../claims/C-0042.md) · computation, computed · The cell of S-0008 holds a genome across seven plasmids at 10 nM each in compartments of 1.77 fL (the volume its own Table S8 assumes), which is **10.7 copies** of each. With independent binomial splitting and copies restored before each division the law of C…
 
 ## Open questions
 
@@ -70,13 +75,12 @@ The state of the project in computed numbers, for a reviewer or an agent that st
 | [Q-0010](../questions/Q-0010.md) | Does a single-vesicle record of the FR2 transfers show which vesicles carry the donor's state and which do not? | open | data, laboratory | Imaging or sorting of single vesicles before and after a transfer, with the donor state labelled, and the share of recipient vesicles that keep it compared with (1 − 2^−m)^k at the measured copy number. It needs laborat… |
 | [Q-0015](../questions/Q-0015.md) | Does the share of single-founder compartments in which a replicator takes off equal 1 - 1/R, with R measured independently from growth and decay? | open | laboratory | A paired measurement on one replicator system, for example a cross-catalytic RNA ligase pair (Lincoln and Joyce 2009) or a Qβ replicase template: R from growth and decay curves, π̂ from limiting dilution, at two or more… |
 | [Q-0016](../questions/Q-0016.md) | When was the lineage that lasts founded: does a form with competition between lineages on one site place its founding time? | open | data | A two-type chain on one site (the lineage being followed and all the others) or a direct simulation of the first lasting lineage's founding time against a form that includes the others' occupancy, with its prediction fi… |
-| [Q-0019](../questions/Q-0019.md) | Which supplies must be cut for a setting to count as self-maintaining: rung by rung, or all at once? | open | author | A decision, by the author, that states the closure rung by rung: for a stated rung, which classes of material may keep arriving (supply J of lower rungs), which must be cut (influx I at or above the rung), and how the t… |
 | [Q-0020](../questions/Q-0020.md) | Does the generation limit of a fed synthetic cell follow from the dilution of a kind it does not make? | open | data | The numbers of the full preprint (T-0004): the initial copy number per cell of each kind the cell does not make, in particular ribosomes; the number of divisions per cell; and the generation at which protein synthesis s… |
 | [Q-0021](../questions/Q-0021.md) | Does the origin term hold when the setting's capacity grows, as it does for a compartment fed with material that adds volume but not the copied kind? | open | data | The site chain run with K(t) rising on a schedule instead of a constant K, its prediction fixed before the run, against the scene's model with the same growth. The forms are in `maquette/spark-model.js` and the growth i… |
 
 ## Iterations under way
 
-- [I-0014](../iterations/I-0014.md) · running · Does the origin term hold when the setting's capacity grows, as it does for a compartment fed with material that adds volume but not the copied kind? · on Q-0021
+None.
 
 ## What waits for a decision or for someone outside
 
