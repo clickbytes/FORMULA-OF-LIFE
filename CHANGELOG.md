@@ -6,6 +6,8 @@ Version numbers: `0.Y.Z`, where `Y` is the iteration and `Z` an erratum to it. W
 
 ## Unreleased
 
+## 0.6.0 (2026-12-07)
+
 - [neutral] No recorded covariate removes the FR2 split into donor-tracking and donor-independent transfers (C-0020); the pre-feed reading comes within two BIC points and halves the donor-independent share. Read as a discrete event of the transfer (D-0007); one prediction failed narrowly (pre-feed was expected to explain it). Whether single vesicles carry the state is Q-0010.
 ## 0.5.0 (2026-12-07)
 
