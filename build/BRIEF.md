@@ -9,11 +9,11 @@ The state of the project in computed numbers, for a reviewer or an agent that st
 | | |
 | --- | --- |
 | Claims | 35: 3 assumed, 1 reported, 25 computed, 6 withdrawn |
-| Questions | 6 open or proposed, of 18 |
+| Questions | 8 open or proposed, of 20 |
 | Decisions | 10 in force, 2 superseded |
 | Iterations | 13: 1 running, 12 closed |
-| Sources | 7: 7 extract |
-| Open tasks | 0, of which 0 wait for a decision or for someone outside |
+| Sources | 8: 1 abstract, 7 extract |
+| Open tasks | 1, of which 1 wait for a decision or for someone outside |
 | Changes, by the way each cut | 8 against, 5 for, 10 neutral |
 
 ## What has been overturned
@@ -69,6 +69,8 @@ The state of the project in computed numbers, for a reviewer or an agent that st
 | [Q-0015](../questions/Q-0015.md) | Does the share of single-founder compartments in which a replicator takes off equal 1 - 1/R, with R measured independently from growth and decay? | open | laboratory | A paired measurement on one replicator system, for example a cross-catalytic RNA ligase pair (Lincoln and Joyce 2009) or a Qβ replicase template: R from growth and decay curves, π̂ from limiting dilution, at two or more… |
 | [Q-0016](../questions/Q-0016.md) | When was the lineage that lasts founded: does a form with competition between lineages on one site place its founding time? | open | data | A two-type chain on one site (the lineage being followed and all the others) or a direct simulation of the first lasting lineage's founding time against a form that includes the others' occupancy, with its prediction fi… |
 | [Q-0017](../questions/Q-0017.md) | Does the origin term hold with exchange between neighbouring sites and with influx, when founders come from outside the site? | open | data | The site chain extended with immigration from neighbours (coupled sites, or a mean-field flux) and from influx, its prediction fixed before rerunning the ensembles of I-0011 with exchange and influx switched on. |
+| [Q-0019](../questions/Q-0019.md) | Which supplies must be cut for a setting to count as self-maintaining: rung by rung, or all at once? | open | author | A decision, by the author, that states the closure rung by rung: for a stated rung, which classes of material may keep arriving (supply J of lower rungs), which must be cut (influx I at or above the rung), and how the t… |
+| [Q-0020](../questions/Q-0020.md) | Does the generation limit of a fed synthetic cell follow from the dilution of a kind it does not make? | open | data | The numbers of the full preprint (T-0004): the initial copy number per cell of each kind the cell does not make, in particular ribosomes; the number of divisions per cell; and the generation at which protein synthesis s… |
 
 ## Iterations under way
 
@@ -76,7 +78,7 @@ The state of the project in computed numbers, for a reviewer or an agent that st
 
 ## What waits for a decision or for someone outside
 
-Nothing.
+- [T-0004](../tasks/T-0004.md) · work · needs access · Read the full text of the SpudCell preprint and record its numbers
 
 ## Latest released changes
 

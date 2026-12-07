@@ -14,7 +14,7 @@ Nothing.
 
 ## Work that needs someone or something outside
 
-Nothing.
+- [T-0004](tasks/T-0004.md) · Read the full text of the SpudCell preprint and record its numbers · needs access · raised in 0.13.0
 
 ## Blocked
 

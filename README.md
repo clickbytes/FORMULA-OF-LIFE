@@ -128,9 +128,11 @@ No claim is derived yet.
 
 | Needs | Open |
 | --- | --- |
-| data (the project can do these unaided) | Q-0003 Which natural setting can carry the five measurements on one and the same unit?<br>Q-0004 In a graded series from sterile brine to biofilm, does an additive production term or the multiplicative rate model of recurrent-abiogenesis fit better?<br>Q-0010 Does a single-vesicle record of the FR2 transfers show which vesicles carry the donor's state and which do not?<br>Q-0016 When was the lineage that lasts founded: does a form with competition between lineages on one site place its founding time?<br>Q-0017 Does the origin term hold with exchange between neighbouring sites and with influx, when founders come from outside the site? |
+| data (the project can do these unaided) | Q-0003 Which natural setting can carry the five measurements on one and the same unit?<br>Q-0004 In a graded series from sterile brine to biofilm, does an additive production term or the multiplicative rate model of recurrent-abiogenesis fit better?<br>Q-0010 Does a single-vesicle record of the FR2 transfers show which vesicles carry the donor's state and which do not?<br>Q-0016 When was the lineage that lasts founded: does a form with competition between lineages on one site place its founding time?<br>Q-0017 Does the origin term hold with exchange between neighbouring sites and with influx, when founders come from outside the site?<br>Q-0020 Does the generation limit of a fed synthetic cell follow from the dilution of a kind it does not make? |
+| access | T-0004 Read the full text of the SpudCell preprint and record its numbers |
 | laboratory | Q-0010 Does a single-vesicle record of the FR2 transfers show which vesicles carry the donor's state and which do not?<br>Q-0015 Does the share of single-founder compartments in which a replicator takes off equal 1 - 1/R, with R measured independently from growth and decay? |
 | field | Q-0003 Which natural setting can carry the five measurements on one and the same unit? |
+| author | Q-0019 Which supplies must be cut for a setting to count as self-maintaining: rung by rung, or all at once? |
 
 ## Recent versions
 

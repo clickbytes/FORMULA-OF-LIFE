@@ -40,6 +40,18 @@ Generated from the question records in `questions/`: where the thinking forks, w
 
 **What would close it.** The site chain extended with immigration from neighbours (coupled sites, or a mean-field flux) and from influx, its prediction fixed before rerunning the ensembles of I-0011 with exchange and influx switched on.
 
+## Q-0019 · Which supplies must be cut for a setting to count as self-maintaining: rung by rung, or all at once?
+
+**Status:** open · **Needs:** author · [record](questions/Q-0019.md)
+
+**What would close it.** A decision, by the author, that states the closure rung by rung: for a stated rung, which classes of material may keep arriving (supply J of lower rungs), which must be cut (influx I at or above the rung), and how the threshold R = r q tau and the origin term of D-0012 are read when only part of the inventory is closed. It has to keep the falsifier of D-0002 usable: the measurement of R on one unit must stay possible under the closure it names, and the five designs of I-0001 must still be the designs. An answer that cuts the other way is also an answer: that the term stays all-or-nothing and the project says so, naming what it then cannot speak about.
+
+## Q-0020 · Does the generation limit of a fed synthetic cell follow from the dilution of a kind it does not make?
+
+**Status:** open · **Needs:** data · [record](questions/Q-0020.md)
+
+**What would close it.** The numbers of the full preprint (T-0004): the initial copy number per cell of each kind the cell does not make, in particular ribosomes; the number of divisions per cell; and the generation at which protein synthesis stops, with its spread over cells. Then the prediction of C-0014 and C-0015 computed for that k and that starting stock, fixed before the comparison, and set against the observed generation. Agreement within the spread would make the dilution law the explanation and give q for this cell. A generation limit that does not move with the starting copy number, or that is reached earlier than halving allows, would name a mechanism outside the law: assembly that fails for a reason other than a missing part, or damage that accumulates. The authors' own attribution to ribosome assembly is the competing reading and has to be weighed, not assumed away.
+
 ## Settled
 
 - [Q-0001](questions/Q-0001.md) · What is the hypothesis, stated so that an observation could refute it? · answered by D-0002
