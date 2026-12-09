@@ -9,6 +9,6 @@ abstract: >-
 authors:
   - name: "Paweł Potępa"
 repository-code: "https://github.com/clickbytes/FORMULA-OF-LIFE"
-license: CC-BY-4.0
+license: CC0-1.0
 version: "0.13.0"
 date-released: "2026-12-07"
